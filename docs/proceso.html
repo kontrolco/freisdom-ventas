@@ -1,0 +1,631 @@
+<title>FREISDOM · Flujo de ventas</title>
+<style>
+  :root {
+    --ground:   #faf9fc;
+    --surface:  #ffffff;
+    --sunken:   #f3f1f7;
+    --ink:      #1a1626;
+    --muted:    #6b6480;
+    --faint:    #928bA6;
+    --border:   #e5e1ec;
+    --rule:     #d8d3e4;
+    --morado:   #6c2bd9;
+    --morado-bg:#f2ecfd;
+    --azul:     #1e40af;
+    --azul-bg:  #e9eefc;
+    --rojo:     #b42318;
+    --rojo-bg:  #fdeceb;
+    --verde:    #067647;
+    --verde-bg: #e6f5ee;
+    --ambar:    #92610a;
+    --ambar-bg: #fdf3e0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:   #131118;
+      --surface:  #1c1926;
+      --sunken:   #232030;
+      --ink:      #edeaf4;
+      --muted:    #a8a1b8;
+      --faint:    #837c95;
+      --border:   #2e2940;
+      --rule:     #3a3450;
+      --morado:   #b193f7;
+      --morado-bg:#2a2141;
+      --azul:     #8fabf7;
+      --azul-bg:  #1c2440;
+      --rojo:     #f59189;
+      --rojo-bg:  #3a1f1e;
+      --verde:    #6ed3a4;
+      --verde-bg: #14301f;
+      --ambar:    #e0b46a;
+      --ambar-bg: #332714;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:   #131118;
+    --surface:  #1c1926;
+    --sunken:   #232030;
+    --ink:      #edeaf4;
+    --muted:    #a8a1b8;
+    --faint:    #837c95;
+    --border:   #2e2940;
+    --rule:     #3a3450;
+    --morado:   #b193f7;
+    --morado-bg:#2a2141;
+    --azul:     #8fabf7;
+    --azul-bg:  #1c2440;
+    --rojo:     #f59189;
+    --rojo-bg:  #3a1f1e;
+    --verde:    #6ed3a4;
+    --verde-bg: #14301f;
+    --ambar:    #e0b46a;
+    --ambar-bg: #332714;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0;
+    padding: 0 20px 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .envoltura { max-width: 1080px; margin: 0 auto; }
+
+  /* ---------- Cabecera ---------- */
+
+  header { padding: 64px 0 40px; border-bottom: 1px solid var(--rule); }
+
+  .marca {
+    font-size: 12px; font-weight: 700; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--morado); margin: 0 0 18px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 5vw, 46px); font-weight: 650; letter-spacing: -.022em;
+    line-height: 1.1; margin: 0 0 16px; text-wrap: balance;
+  }
+
+  .entrada { font-size: 17px; color: var(--muted); max-width: 60ch; margin: 0; }
+
+  /* ---------- La cuenta ---------- */
+
+  .cuenta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+    border-radius: 4px; overflow: hidden; margin: 40px 0 8px;
+  }
+  .cuenta > div { background: var(--surface); padding: 20px 22px; }
+  .cuenta dt {
+    font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--faint); margin: 0 0 8px;
+  }
+  .cuenta dd {
+    margin: 0; font-size: 27px; font-weight: 650; letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .cuenta small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 5px; letter-spacing: 0; }
+
+  .nota-cuenta { font-size: 13.5px; color: var(--muted); margin: 0 0 56px; }
+  .nota-cuenta b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Secciones ---------- */
+
+  h2 {
+    font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--faint); margin: 0 0 24px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ---------- Las etapas ---------- */
+
+  .etapa {
+    display: grid; grid-template-columns: 64px 1fr; gap: 0 24px;
+    padding-bottom: 34px; position: relative;
+  }
+  /* La línea vertical: el proceso es una secuencia real, no una lista suelta. */
+  .etapa::before {
+    content: ""; position: absolute; left: 21px; top: 46px; bottom: 0;
+    width: 2px; background: var(--rule);
+  }
+  .etapa:last-of-type::before { display: none; }
+
+  .numero {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums;
+    background: var(--morado-bg); color: var(--morado);
+    border: 2px solid var(--morado); position: relative; z-index: 1;
+  }
+
+  .cuerpo {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 5px; padding: 22px 24px; margin-top: 0;
+  }
+
+  .titulo-fila {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px;
+    margin-bottom: 6px;
+  }
+  .titulo-fila h3 {
+    font-size: 21px; font-weight: 620; letter-spacing: -.015em; margin: 0;
+  }
+
+  .plazo {
+    font-size: 11.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ambar); background: var(--ambar-bg); border-radius: 3px;
+    padding: 3px 8px; white-space: nowrap;
+  }
+
+  .definicion { color: var(--muted); font-size: 15px; margin: 0 0 16px; max-width: 68ch; }
+
+  .obligatorio {
+    display: flex; gap: 10px; align-items: baseline;
+    background: var(--sunken); border-left: 3px solid var(--morado);
+    padding: 10px 14px; border-radius: 0 3px 3px 0; margin-bottom: 18px;
+  }
+  .obligatorio .et {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--faint); white-space: nowrap;
+  }
+  .obligatorio .tx { font-size: 14.5px; font-weight: 550; }
+
+  .pregunta {
+    font-size: 16.5px; font-weight: 600; margin: 0 0 14px;
+    padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  .pregunta::before {
+    content: "Pregunta de avance"; display: block;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 7px;
+  }
+
+  /* ---------- Las respuestas y su ruta ---------- */
+
+  .respuestas { display: flex; flex-direction: column; gap: 8px; }
+
+  .r {
+    display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 4px 18px;
+    align-items: baseline; padding: 11px 14px; border-radius: 4px;
+    border: 1px solid var(--border); background: var(--surface);
+  }
+  .r .dicho { font-size: 14.5px; font-weight: 550; }
+  .r .ruta { font-size: 13.5px; color: var(--muted); }
+
+  .r.avanza  { border-color: var(--morado); background: var(--morado-bg); }
+  .r.queda   { background: var(--sunken); }
+  .r.perdido { border-color: var(--rojo); background: var(--rojo-bg); }
+
+  .destino {
+    font-weight: 650; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .r.avanza  .destino { color: var(--morado); }
+  .r.queda   .destino { color: var(--azul); }
+  .r.perdido .destino { color: var(--rojo); }
+
+  .exige {
+    margin-top: 16px; padding: 12px 14px; border-radius: 4px;
+    background: var(--azul-bg); font-size: 13.5px; color: var(--ink);
+  }
+  .exige b { color: var(--azul); }
+
+  .alerta {
+    margin-top: 16px; padding: 12px 14px; border-radius: 4px;
+    background: var(--rojo-bg); border: 1px solid var(--rojo);
+    font-size: 13.5px;
+  }
+  .alerta b { color: var(--rojo); }
+
+  /* ---------- Terminales ---------- */
+
+  .terminales { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .terminal {
+    border: 1px solid var(--border); border-radius: 5px; padding: 20px 22px;
+    background: var(--surface); border-top: 3px solid var(--rule);
+  }
+  .terminal.ganado  { border-top-color: var(--verde); }
+  .terminal.perdido { border-top-color: var(--rojo); }
+  .terminal h3 { margin: 0 0 8px; font-size: 19px; font-weight: 620; }
+  .terminal.ganado h3  { color: var(--verde); }
+  .terminal.perdido h3 { color: var(--rojo); }
+  .terminal p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+  ol.motivos { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: m; }
+  ol.motivos li {
+    counter-increment: m; font-size: 14px; padding: 7px 0 7px 30px;
+    position: relative; border-top: 1px solid var(--border);
+  }
+  ol.motivos li::before {
+    content: counter(m); position: absolute; left: 0; top: 7px;
+    font-size: 11.5px; font-weight: 700; color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Reglas y cierre ---------- */
+
+  .reglas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .regla {
+    border: 1px solid var(--border); border-radius: 5px;
+    padding: 18px 20px; background: var(--surface);
+  }
+  .regla h4 {
+    margin: 0 0 7px; font-size: 11px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--morado);
+  }
+  .regla p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  section { margin-bottom: 64px; }
+
+  .pendientes {
+    border: 1px solid var(--rule); border-radius: 5px;
+    padding: 24px 26px; background: var(--sunken);
+  }
+  .pendientes ul { margin: 0; padding-left: 20px; }
+  .pendientes li { font-size: 14.5px; margin-bottom: 10px; color: var(--muted); }
+  .pendientes li b { color: var(--ink); font-weight: 600; }
+  .pendientes li:last-child { margin-bottom: 0; }
+
+  footer {
+    border-top: 1px solid var(--rule); padding-top: 24px;
+    font-size: 13px; color: var(--faint);
+  }
+
+  @media (max-width: 640px) {
+    .etapa { grid-template-columns: 1fr; gap: 12px; }
+    .etapa::before { display: none; }
+    .r { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="envoltura">
+
+  <header>
+    <p class="marca">Freisdom · Proceso comercial</p>
+    <h1>Cómo se mueve un negocio, de la primera llamada al acuerdo de pago</h1>
+    <p class="entrada">
+      Cinco etapas y dos finales. Un negocio vive en una sola etapa a la vez, y avanza
+      cuando cambia el estado del <em>cliente</em>, no cuando el vendedor hizo algo.
+    </p>
+  </header>
+
+  <dl class="cuenta">
+    <div>
+      <dt>Meta de resultado</dt>
+      <dd>10<small>cierres al mes</small></dd>
+    </div>
+    <div>
+      <dt>Cadena completa</dt>
+      <dd>7,8 %<small>60% elevado a cinco pasos</small></dd>
+    </div>
+    <div>
+      <dt>Hacen falta arriba</dt>
+      <dd>129<small>contactos nuevos al mes</small></dd>
+    </div>
+    <div>
+      <dt>Meta de gestión</dt>
+      <dd>6<small>contactos nuevos al día</small></dd>
+    </div>
+  </dl>
+  <p class="nota-cuenta">
+    129 contactos ÷ 22 días hábiles ÷ 1 vendedor = 6 al día.
+    <b>Ese 6 se reparte, no se multiplica:</b> con cinco vendedores la meta por persona
+    baja a 1,2, no sube a 30.
+  </p>
+
+  <section>
+    <h2>Las cinco etapas</h2>
+
+    <!-- 1 -->
+    <div class="etapa">
+      <div class="numero">1</div>
+      <div class="cuerpo">
+        <div class="titulo-fila">
+          <h3>Contactado</h3>
+          <span class="plazo">Plazo 2 días</span>
+        </div>
+        <p class="definicion">
+          El cliente está aquí cuando ya habló contigo al menos una vez y sabe qué es FREISDOM.
+        </p>
+        <div class="obligatorio">
+          <span class="et">Acción obligatoria</span>
+          <span class="tx">Identificar quién decide</span>
+        </div>
+        <p class="pregunta">¿Te dijo qué necesita controlar y de qué tamaño?</p>
+        <div class="respuestas">
+          <div class="r avanza">
+            <span class="dicho">Sí, me dio el qué y el cuánto</span>
+            <span class="ruta"><span class="destino">Avanza</span> a Necesidad conocida</span>
+          </div>
+          <div class="r queda">
+            <span class="dicho">Habló en general, sin números</span>
+            <span class="ruta"><span class="destino">Se queda</span> · Pedir el número de activos y qué módulos necesita · revisar en 2 días</span>
+          </div>
+          <div class="r queda">
+            <span class="dicho">Solo pidió precio</span>
+            <span class="ruta"><span class="destino">Se queda</span> · Ofrecer ver el sistema antes de dar precio · revisar en 2 días</span>
+          </div>
+          <div class="r queda">
+            <span class="dicho">No contestó</span>
+            <span class="ruta"><span class="destino">Se queda</span> · Segundo intento por otro canal · revisar en 2 días</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="etapa">
+      <div class="numero">2</div>
+      <div class="cuerpo">
+        <div class="titulo-fila">
+          <h3>Necesidad conocida</h3>
+          <span class="plazo">Plazo 3 días</span>
+        </div>
+        <p class="definicion">
+          El cliente está aquí cuando ya te dijo qué necesita controlar, de qué tamaño y con qué módulos.
+        </p>
+        <div class="obligatorio">
+          <span class="et">Acción obligatoria</span>
+          <span class="tx">Preparar la demo con sus datos</span>
+        </div>
+        <div class="exige">
+          <b>Para entrar hace falta:</b> los módulos que pidió, cuántos activos tiene y
+          cómo controlan hoy (Excel, papel, otro software o nada). El sistema no deja
+          avanzar sin esos tres.
+        </div>
+        <p class="pregunta">¿Quedó fecha para ver el sistema?</p>
+        <div class="respuestas">
+          <div class="r avanza">
+            <span class="dicho">Sí, con fecha</span>
+            <span class="ruta"><span class="destino">Avanza</span> a Solución vista</span>
+          </div>
+          <div class="r queda">
+            <span class="dicho">Sí, pero sin fecha</span>
+            <span class="ruta"><span class="destino">Se queda</span> · Proponer dos fechas concretas · revisar en 3 días</span>
+          </div>
+          <div class="r queda">
+            <span class="dicho">Quiere solo precio sin ver</span>
+            <span class="ruta"><span class="destino">Se queda</span> · Enviar rango condicionado a ver el sistema · revisar en 3 días</span>
+          </div>
+          <div class="r perdido">
+            <span class="dicho">No responde</span>
+            <span class="ruta"><span class="destino">Perdido</span> · Se enfrió: dejó de responder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="etapa">
+      <div class="numero">3</div>
+      <div class="cuerpo">
+        <div class="titulo-fila">
+          <h3>Solución vista</h3>
+          <span class="plazo">Plazo 5 días</span>
+        </div>
+        <p class="definicion">
+          El cliente está aquí cuando ya vio FREISDOM funcionando, no cuando se lo contaron.
+        </p>
+        <div class="obligatorio">
+          <span class="et">Acción obligatoria</span>
+          <span class="tx">Definir el alcance del piloto</span>
+        </div>
+        <p class="pregunta">¿Quién firma el sí para arrancar el piloto?</p>
+        <div class="respuestas">
+          <div class="r avanza">
+            <span class="dicho">El que vio la demo, él decide</span>
+            <span class="ruta"><span class="destino">Avanza</span> a Piloto activo</span>
+          </div>
+          <div class="r queda">
+            <span class="dicho">Él más alguien de arriba</span>
+            <span class="ruta"><span class="destino">Se queda</span> · Pedir reunión con esa persona · revisar en 5 días</span>
+          </div>
+          <div class="r perdido">
+            <span class="dicho">Nadie se hace cargo</span>
+            <span class="ruta"><span class="destino">Perdido</span> · Sin responsable que lo asuma adentro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="etapa">
+      <div class="numero">4</div>
+      <div class="cuerpo">
+        <div class="titulo-fila">
+          <h3>Piloto activo</h3>
+          <span class="plazo">Plazo 15 días</span>
+        </div>
+        <p class="definicion">
+          El cliente está aquí cuando tiene sus propios datos cargados en el sistema y lo está usando.
+          Es la etapa más larga del embudo, y la única donde el cliente trabaja tanto como tú.
+        </p>
+        <div class="obligatorio">
+          <span class="et">Acción obligatoria</span>
+          <span class="tx">Revisar el uso con el usuario</span>
+        </div>
+        <p class="pregunta">¿Cargaron sus datos y hay alguien entrando cada semana?</p>
+        <div class="respuestas">
+          <div class="r avanza">
+            <span class="dicho">Cargaron y lo usan</span>
+            <span class="ruta"><span class="destino">Avanza</span> a Cotizado</span>
+          </div>
+          <div class="r queda">
+            <span class="dicho">Cargaron pero nadie entra</span>
+            <span class="ruta"><span class="destino">Se queda</span> · Agendar sesión de uso con el usuario real · revisar en 7 días</span>
+          </div>
+          <div class="r queda">
+            <span class="dicho">Ni cargaron</span>
+            <span class="ruta"><span class="destino">Se queda</span> · Cargar con ellos un primer lote de datos · revisar en 7 días</span>
+          </div>
+          <div class="r perdido">
+            <span class="dicho">Dijeron que no siguen</span>
+            <span class="ruta"><span class="destino">Perdido</span> · El piloto no los convenció</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="etapa">
+      <div class="numero">5</div>
+      <div class="cuerpo">
+        <div class="titulo-fila">
+          <h3>Cotizado</h3>
+          <span class="plazo">Plazo 7 días</span>
+        </div>
+        <p class="definicion">
+          El cliente está aquí cuando tiene el precio y las condiciones por escrito en la mano.
+        </p>
+        <div class="obligatorio">
+          <span class="et">Acción obligatoria</span>
+          <span class="tx">Enviar precio y condiciones por escrito</span>
+        </div>
+        <div class="exige">
+          <b>Para entrar hace falta:</b> el valor del negocio en pesos. Sin ese número no hay
+          forma de saber cuánto falta para los 10 cierres del mes ni a quién llamar primero.
+        </div>
+        <p class="pregunta">¿Qué falta exactamente para cerrar?</p>
+        <div class="respuestas">
+          <div class="r avanza">
+            <span class="dicho">Nada, va a pagar</span>
+            <span class="ruta"><span class="destino">Avanza</span> a Ganado</span>
+          </div>
+          <div class="r queda">
+            <span class="dicho">Falta que decida otro</span>
+            <span class="ruta"><span class="destino">Se queda</span> · Conseguir reunión con quien decide · revisar en 7 días</span>
+          </div>
+          <div class="r queda">
+            <span class="dicho">Espera presupuesto</span>
+            <span class="ruta"><span class="destino">Se queda</span> · Preguntar la fecha del presupuesto y agendar seguimiento · revisar en 7 días</span>
+          </div>
+          <div class="r perdido">
+            <span class="dicho">El precio no le sirve</span>
+            <span class="ruta"><span class="destino">Perdido</span> · El precio no le sirve</span>
+          </div>
+        </div>
+        <div class="alerta">
+          <b>Esta etapa todavía no se puede ejecutar.</b> No existe precio ni lista de precios.
+          Hasta que exista, un negocio no puede llegar aquí de verdad — y las dos últimas
+          respuestas de esta lista son imposibles de contestar con honestidad.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Los dos finales</h2>
+    <div class="terminales">
+      <div class="terminal ganado">
+        <h3>Ganado</h3>
+        <p>El cliente aceptó las condiciones y hay acuerdo de pago.</p>
+      </div>
+      <div class="terminal perdido">
+        <h3>Perdido</h3>
+        <p>
+          El cliente no compra en este ciclo. El motivo es obligatorio y sale de una lista
+          cerrada, sin opción «Otro»: un cajón con el 40% de las pérdidas adentro no dice
+          nada y no se puede corregir.
+        </p>
+        <ol class="motivos">
+          <li>Se enfrió: dejó de responder</li>
+          <li>Sin responsable que lo asuma adentro</li>
+          <li>El piloto no los convenció</li>
+          <li>El precio no le sirve</li>
+          <li>No hubo presupuesto este año</li>
+          <li>Se quedó con lo que ya tiene (Excel o su software actual)</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Las reglas que el sistema hace cumplir solo</h2>
+    <div class="reglas">
+      <div class="regla">
+        <h4>Nada sin plazo</h4>
+        <p>
+          Si un negocio lleva más días en su etapa que el plazo de esa etapa, sale en rojo
+          como «en riesgo». O avanza, o se pierde, o el plazo estaba mal.
+        </p>
+      </div>
+      <div class="regla">
+        <h4>No se mueve sin contestar</h4>
+        <p>
+          Al pasar de etapa, la pregunta de avance aparece como campo obligatorio y la
+          respuesta se guarda con su fecha. De ahí sale la conversión real.
+        </p>
+      </div>
+      <div class="regla">
+        <h4>Perdido lleva motivo</h4>
+        <p>
+          Marcar un negocio como perdido sin elegir motivo es imposible: lo impide la base
+          de datos, no solo la pantalla.
+        </p>
+      </div>
+      <div class="regla">
+        <h4>El reloj se reinicia solo</h4>
+        <p>
+          Cambiar de etapa reinicia el conteo de días. Registrar una actividad actualiza
+          la fecha del último contacto sin que nadie la escriba.
+        </p>
+      </div>
+      <div class="regla">
+        <h4>Adopción por encima del 70%</h4>
+        <p>
+          Porcentaje de negocios abiertos con actividad en los últimos 2 días. Si baja de
+          70%, los informes ya no sirven para decidir.
+        </p>
+      </div>
+      <div class="regla">
+        <h4>Un dueño por negocio</h4>
+        <p>
+          Cada negocio tiene un vendedor asignado. El vendedor ve lo suyo, el jefe ve su
+          equipo, el super lo ve todo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lo que todavía no está medido</h2>
+    <div class="pendientes">
+      <ul>
+        <li>
+          <b>No hay precio.</b> Es el pendiente número uno. La etapa 5 no se puede ejecutar
+          hasta que exista.
+        </li>
+        <li>
+          <b>Ninguna conversión está medida.</b> Las cinco están en 60% porque se aplicó el
+          mismo número a todos los pasos. El embudo del tablero ya muestra la real al lado
+          de la esperada: donde más se separen, ahí está el problema del trimestre.
+        </li>
+        <li>
+          <b>Los plazos son propuestos.</b> 2, 3, 5, 15 y 7 días salieron de una conversación,
+          no de un histórico.
+        </li>
+        <li>
+          <b>No hay valor promedio de un negocio.</b> Falta el monto típico de un contrato.
+        </li>
+        <li>
+          <b>Todo el proceso salió de un solo caso:</b> un piloto interno, presentado por la
+          misma persona que lo vende. Falta validarlo con un cliente externo que haya pagado.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Todo lo de esta página es editable desde la pantalla de Configuración de la herramienta:
+    nombres de etapa, plazos, preguntas, respuestas, rutas, conversiones esperadas, metas,
+    vendedores y motivos de pérdida. Nada de esto exige tocar código.
+  </footer>
+
+</div>

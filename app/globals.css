@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Marca FREISDOM. Morado principal, azul secundario, sin degradados.
+   Los hex están marcados como "propuesto" en el documento del proceso: si
+   aparece el definitivo, se cambia aquí y cambia toda la aplicación. */
+@theme {
+  --color-marca-50:  #f5f3ff;
+  --color-marca-100: #ede9fe;
+  --color-marca-200: #ddd6fe;
+  --color-marca-500: #7c3aed;
+  --color-marca-600: #6c2bd9;
+  --color-marca-700: #5b21b6;
+
+  --color-azul-50:  #eff6ff;
+  --color-azul-100: #dbeafe;
+  --color-azul-600: #1d4ed8;
+  --color-azul-700: #1e40af;
+}
+
+html, body {
+  background-color: var(--color-slate-50);
+  color: var(--color-slate-900);
+}
+
+/* El foco tiene que verse: la herramienta se usa a diario y con teclado. */
+:focus-visible {
+  outline: 2px solid var(--color-marca-600);
+  outline-offset: 2px;
+}
