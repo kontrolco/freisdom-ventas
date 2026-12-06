@@ -5,169 +5,201 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FREISDOM · Cuadro de control</title>
 <style>
-/* VOICE: sobrio, de trabajo; el veredicto primero y luego qué hacer.
-   IDEA: la hoja de ruta de un comité: once pasos en fila, cada uno con su estado.
-   PICTURE: la ruta de once paradas con el avance real, arriba, grande.
-   COLOUR and TYPE: los de la marca (morado #6c2bd9, azul #1e40af), igual que docs/proceso.html.
-   LAYOUT: veredicto y ruta; luego condiciones marcables; luego cada paso con su comando. */
+/* VOICE: de trabajo y honesto: el veredicto primero, luego por qué, luego qué hacer.
+   IDEA: el tablero de un comité de inversión: cuatro pruebas, los números y la lista de tareas.
+   PICTURE: las cuatro pruebas del veredicto y la comparación del panel antes/después, arriba.
+   COLOUR and TYPE: los de la marca (morado #6c2bd9, azul #1e40af), como docs/proceso.html.
+   LAYOUT: veredicto; números; panel; precio; tareas; condiciones; los 11 pasos. */
 :root{color-scheme:light dark;
 --bg:light-dark(#faf9fc,#131118);--sf:light-dark(#fff,#1c1926);--sk:light-dark(#f3f1f7,#232030);
 --ink:light-dark(#1a1626,#edeaf4);--mu:light-dark(#6b6480,#a8a1b8);--bd:light-dark(#e5e1ec,#2e2940);
 --mo:light-dark(#6c2bd9,#b193f7);--mobg:light-dark(#f2ecfd,#2a2141);--az:light-dark(#1e40af,#8fabf7);
---am:light-dark(#92610a,#e0b46a);--ambg:light-dark(#fdf3e0,#332714);--ve:light-dark(#067647,#6ed3a4);--vebg:light-dark(#e6f5ee,#14301f)}
+--am:light-dark(#92610a,#e0b46a);--ambg:light-dark(#fdf3e0,#332714);--ve:light-dark(#067647,#6ed3a4);--vebg:light-dark(#e6f5ee,#14301f);
+--ro:light-dark(#b42318,#f59189);--robg:light-dark(#fdeceb,#3a1f1e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",ui-sans-serif,system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
 .w{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
-header{padding:40px 0 24px;border-bottom:1px solid var(--bd)}
+header{padding:36px 0 26px;border-bottom:1px solid var(--bd)}
 .marca{font-size:13px;font-weight:700;color:var(--mo);margin:0 0 10px}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-.lead{color:var(--mu);font-size:17px;max-width:62ch;margin:0}
-h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 6px}
-.sub{color:var(--mu);margin:0 0 18px;max-width:66ch}
-.votos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:24px 0 0}
-.voto{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:16px 18px}
-.voto b{display:block;font-size:14px;color:var(--mu);font-weight:600}
-.voto .n{font-size:32px;font-weight:650;font-variant-numeric:tabular-nums}
-.voto .n small{font-size:15px;color:var(--mu);font-weight:400}
-.tag{display:inline-block;font-size:12.5px;font-weight:650;border-radius:3px;padding:2px 8px;white-space:nowrap;background:var(--ambg);color:var(--am)}
-.voto.prom{background:var(--mobg);border-color:var(--mo)}
-.ruta{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:0;margin:28px 0 6px;position:relative}
-.ruta::before{content:"";position:absolute;left:4.5%;right:4.5%;top:21px;height:3px;background:var(--bd)}
-.ruta .bar{position:absolute;left:4.5%;top:21px;height:3px;background:var(--mo);transition:width .4s}
-.p{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative;z-index:1;text-decoration:none;color:inherit}
-.p i{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:650;background:var(--sf);border:2px solid var(--bd);color:var(--mu);font-variant-numeric:tabular-nums}
-.p.hecho i{background:var(--mo);border-color:var(--mo);color:#fff}
-.p.sig i{border-color:var(--mo);color:var(--mo);background:var(--mobg)}
-.p span{font-size:13px;line-height:1.2}
-.leyenda{font-size:14px;color:var(--mu);margin:8px 0 0}
-.box{background:var(--sf);border:1px solid var(--bd);border-radius:6px}
-.cond{list-style:none;margin:0;padding:0}
-.cond li{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;padding:12px 16px;border-top:1px solid var(--bd)}
-.cond li:first-child{border-top:0}
-.cond input{width:24px;height:24px;margin:2px 0 0 4px;accent-color:var(--mo);cursor:pointer}
-.cond label{cursor:pointer;font-weight:600}
-.cond .q{grid-column:2;font-size:14.5px;color:var(--mu)}
-.cond .q code{color:var(--az)}
-.cond li.ok label{text-decoration:line-through;color:var(--mu)}
-.prog{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--sk);border-radius:6px 6px 0 0;border-bottom:1px solid var(--bd);font-size:15px}
+.lead{color:var(--mu);font-size:17px;max-width:64ch;margin:0}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 6px;scroll-margin-top:16px}
+.sub{color:var(--mu);margin:0 0 16px;max-width:68ch}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;margin:0}
+.nav a{flex:none;font-size:14px;color:var(--az);text-decoration:none;border:1px solid var(--bd);border-radius:20px;padding:6px 12px;background:var(--sf)}
+.ver{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:14px;margin-top:22px}
+.big{background:var(--robg);border:1px solid var(--ro);border-radius:8px;padding:20px 22px;display:flex;flex-direction:column;justify-content:center}
+.big b{font-size:14px;color:var(--ro)}.big .v{font-size:clamp(30px,5vw,40px);font-weight:700;line-height:1.1;margin:4px 0 6px}
+.big span{font-size:14.5px;color:var(--mu)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ck{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:14px 16px;border-left:4px solid var(--ve)}
+.ck.no{border-left-color:var(--ro)}
+.ck b{display:block;font-size:14px;color:var(--mu);font-weight:600}
+.ck .n{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums;margin:2px 0}
+.ck span{font-size:14px;color:var(--mu)}
+.tag{display:inline-block;font-size:12.5px;font-weight:650;border-radius:3px;padding:2px 8px;white-space:nowrap}
+.t-ok{background:var(--vebg);color:var(--ve)}.t-no{background:var(--robg);color:var(--ro)}.t-mid{background:var(--ambg);color:var(--am)}.t-mo{background:var(--mobg);color:var(--mo)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.num{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:14px 16px}
+.num b{display:block;font-size:13.5px;color:var(--mu);font-weight:600}
+.num .n{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.aviso{font-size:14px;color:var(--am);background:var(--ambg);border-radius:6px;padding:10px 14px;margin:12px 0 0}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:8px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cmp .box{padding:18px 20px}
+.cmp h3{margin:0 0 4px;font-size:17px}
+.bar{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:12px 0 8px}
+.bar i{height:22px;border-radius:3px;background:var(--sk)}.bar i.c{background:var(--mo)}
+.cmp p{margin:6px 0 0;font-size:14.5px;color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--bd);vertical-align:top}
+th{font-size:13px;color:var(--mu);font-weight:600;border-top:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.tension{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.tension .box{padding:14px 16px}.tension b{display:block;font-size:13.5px;color:var(--mu)}.tension .n{font-size:22px;font-weight:650;white-space:nowrap}
+.tareas{list-style:none;margin:0;padding:0}
+.tareas li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:12px 16px;border-top:1px solid var(--bd)}
+.tareas li:first-child{border-top:0}
+.tareas input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--mo);cursor:pointer}
+.tareas label{cursor:pointer;font-weight:600}
+.tareas .q{grid-column:2/4;font-size:14px;color:var(--mu)}
+.tareas .f{font-size:13px;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tareas li.ok label{text-decoration:line-through;color:var(--mu)}
+.prog{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--sk);border-radius:8px 8px 0 0;border-bottom:1px solid var(--bd);font-size:15px}
 .prog .m{flex:1;height:8px;background:var(--bd);border-radius:4px;overflow:hidden}
 .prog .m div{height:100%;background:var(--ve);width:0;transition:width .3s}
-.pasos{display:grid;gap:10px}
-.paso{display:grid;grid-template-columns:52px 1fr;gap:0 14px;padding:16px 18px;scroll-margin-top:16px}
-.paso>i{grid-row:span 3;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:650;background:var(--sk);color:var(--mu)}
-.paso.hecho>i{background:var(--mo);color:#fff}
-.paso.sig{border-color:var(--mo)}.paso.sig>i{background:var(--mobg);color:var(--mo)}
-.paso h3{margin:0;font-size:18px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
-.paso p{margin:4px 0 0;color:var(--mu);font-size:15px}
-.st{font-size:12px;font-weight:650;border-radius:3px;padding:2px 8px;white-space:nowrap}
-.st.h{background:var(--vebg);color:var(--ve)}.st.s{background:var(--mobg);color:var(--mo)}.st.f{background:var(--sk);color:var(--mu)}
-.cmd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.cmd code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--sk);padding:6px 10px;border-radius:4px}
-button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--bd);background:var(--sf);color:var(--ink);cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--mo);outline-offset:2px}
-.riesgos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
-.riesgos .box{padding:14px 16px}.riesgos b{display:block}.riesgos span{color:var(--mu);font-size:14.5px}
-.fuerte{background:var(--mobg);border-left:4px solid var(--mo);padding:18px 20px;border-radius:0 6px 6px 0;max-width:78ch}
+.cond td:first-child{width:40%}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.paso{padding:14px 16px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 12px}
+.paso>i{grid-row:span 3;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:650;background:var(--mo);color:#fff;font-size:14px}
+.paso h3{margin:0;font-size:16px}
+.paso p{margin:2px 0 0;font-size:14.5px;color:var(--mu)}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--az);overflow-wrap:anywhere}
+.nav a:focus-visible,input:focus-visible{outline:3px solid var(--mo);outline-offset:2px}
 footer{margin:48px 0 40px;padding-top:16px;border-top:1px solid var(--bd);color:var(--mu);font-size:14px}
-@media(max-width:700px){
- .ruta{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:18px}.ruta::before,.ruta .bar{display:none}
- .p span{font-size:12px}}
+@media(max-width:760px){.ver,.cmp{grid-template-columns:minmax(0,1fr)}.tension{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.checks{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}th,td{padding:8px}.tareas li{grid-template-columns:36px minmax(0,1fr)}.tareas .f{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="w">
 <header>
- <p class="marca">FREISDOM · Paquete Founder</p>
- <h1>FREISDOM: «Todavía no». Los 11 pasos están hechos; falta el primer cliente que pague</h1>
- <p class="lead">El plan calcula «Todavía no»: el año 1 pierde ~70 millones con costos estimados y solo 3 de 20 compradores simulados compran con la oferta nueva. Lo siguiente es una prueba real: 3 pilotos pagados entre febrero y marzo de 2027.</p>
- <div class="votos">
-  <div class="voto prom"><b>Promedio de la junta</b><div class="n">3,7 <small>/ 10</small></div><span class="tag">3 FUND IF · 0 PASS</span></div>
-  <div class="voto"><b>Lente Offers</b><div class="n">4 <small>/ 10</small></div><span class="tag">FUND IF</span></div>
-  <div class="voto"><b>Lente Monopoly</b><div class="n">3 <small>/ 10</small></div><span class="tag">FUND IF</span></div>
-  <div class="voto"><b>Lente Product</b><div class="n">4 <small>/ 10</small></div><span class="tag">FUND IF</span></div>
+ <p class="marca">FREISDOM · Paquete Founder · 6 de diciembre de 2026</p>
+ <h1>Todavía no: el problema es real, pero falta el primer cliente que pague</h1>
+ <p class="lead">Los 11 pasos están hechos. El veredicto lo calcula la herramienta del plan con los números, no se escribe a mano. Lo siguiente no es más análisis: son 3 pilotos pagados con empresas reales entre febrero y marzo de 2027.</p>
+ <nav class="nav"><a href="#numeros">Números</a><a href="#panel">Panel</a><a href="#precio">Precio</a><a href="#tareas">Qué hacer</a><a href="#condiciones">Junta</a><a href="#pasos">Los 11 pasos</a></nav>
+ <div class="ver">
+  <div class="big"><b>Veredicto del plan</b><div class="v">Todavía no</div><span>Pasan 2 de 4 pruebas. Lo que falla se arregla con clientes reales y costos reales.</span></div>
+  <div class="checks" id="checks"></div>
  </div>
 </header>
 
-<h2>La ruta</h2>
-<p class="sub">Once pasos, en este orden. Cada uno lee lo que dejaron los anteriores en la carpeta <code>founder/</code>. Toca un paso para ver qué hace.</p>
-<nav class="ruta" id="ruta"></nav>
-<p class="leyenda" id="leyenda"></p>
+<h2 id="numeros">Los números</h2>
+<p class="sub">De la herramienta del CFO, con precio de 900.000 COP por cliente al mes, sin IVA.</p>
+<div class="nums" id="nums"></div>
+<p class="aviso"><b>Todos los costos son supuestos</b>: no había salarios, facturas ni cotizaciones en el proyecto. Cámbialos en <code>founder/numbers.json</code> y vuelve a correr <code>/founder-cfo</code> y <code>/founder-plan</code>.</p>
 
-<h2>Condiciones de la junta</h2>
-<p class="sub">Lo que la junta pide antes de financiar. Márcalas a medida que se cumplan; se guardan en este navegador.</p>
-<div class="box">
- <div class="prog"><span id="cuenta">0 de 10</span><div class="m"><div id="barra"></div></div></div>
- <ul class="cond" id="cond"></ul>
+<h2 id="panel">El panel de 20 compradores</h2>
+<p class="sub">Los mismos 20 compradores simulados vieron dos ofertas. Son simulados y tienden a ser amables: léelo como un techo, no como un pronóstico.</p>
+<div class="cmp">
+ <div class="box"><h3>Oferta original <span class="tag t-no">1 de 20 · 5 %</span></h3><div class="bar" id="b1"></div><p>Precio escondido hasta después del piloto y carga de datos a cargo del cliente. 19 de 20 se quejaron del precio al final.</p></div>
+ <div class="box"><h3>«Control en 15 días, sin digitar» <span class="tag t-mid">3 de 20 · 15 %</span></h3><div class="bar" id="b2"></div><p>Precio publicado, carga hecha por FREISDOM, garantía y mes a mes. Los 3 que compran acaban de tener un faltante o un vehículo sin mantenimiento.</p></div>
+</div>
+<div class="box scroll" style="margin-top:14px">
+<table><thead><tr><th>Por qué no compran</th><th class="r">Original</th><th class="r">Nueva</th><th>Qué lo arregla</th></tr></thead><tbody id="motivos"></tbody></table>
 </div>
 
-<h2>Riesgos que vio más de un miembro</h2>
-<div class="riesgos" id="riesgos"></div>
+<h2 id="precio">La tensión del precio</h2>
+<p class="sub">Con el precio escondido, los compradores aceptaban hasta ~2,5 millones. Con números concretos en la mano, el rango cayó a ~200.000–900.000.</p>
+<div class="tension">
+ <div class="box"><b>Lo que aceptan por un módulo</b><div class="n">~450.000</div><span class="tag t-mid">punto de indiferencia, panel nuevo</span></div>
+ <div class="box"><b>Lo que necesita el negocio</b><div class="n">~900.000</div><span class="tag t-mo">promedio por cliente, costos supuestos</span></div>
+ <div class="box"><b>A 600.000 por cliente</b><div class="n">33 clientes</div><span class="tag t-no">para no perder plata; año 1 −100,6 M</span></div>
+</div>
+<p class="sub" style="margin-top:12px">Salidas: bajar los costos fijos al arrancar (el fundador vende y da soporte), venderle a pymes medianas que paguen el plan Operación, y quitar el límite de activos de cada plan, que sacó a 4 compradores.</p>
 
-<h2>La versión más fuerte que ve la junta</h2>
-<p class="fuerte">No es «software de control para pymes». Es <b>un módulo que resuelve el dolor más caro de una sola industria</b>, con precio publicado y un piloto donde FREISDOM importa el Excel del cliente y le muestra su primer resultado el mismo día. Con tres clientes externos que paguen, el costo de cambio de tener los datos cargados juega a favor; solo entonces conviene abrir los otros módulos y la meta de 10 cierres al mes.</p>
-<p class="sub" style="margin-top:12px"><b>Desacuerdo que vale la pena:</b> para Monopoly, el piloto con datos del cliente es la semilla de una ventaja duradera; para Offers y Product es la mayor barrera de entrada. Las dos cosas son ciertas si la carga la hace FREISDOM y no el cliente.</p>
+<h2 id="tareas">Qué hacer, en orden</h2>
+<p class="sub">Del plan de lanzamiento. Márcalas a medida que las hagas; se guardan en este navegador.</p>
+<div class="box">
+ <div class="prog"><span id="cuenta">0 de 0</span><div class="m"><div id="barra"></div></div></div>
+ <ul class="tareas" id="lista-tareas"></ul>
+</div>
 
-<h2>Paso a paso</h2>
-<p class="sub">Para correr un paso, escribe el comando en una sesión de Claude Code con el proyecto <b>freisdom-ventas</b>.</p>
-<div class="pasos" id="pasos"></div>
+<h2 id="condiciones">Las condiciones de la junta</h2>
+<p class="sub">La junta votó 3 «financiar si…» (promedio 3,7 de 10). Así van sus condiciones después de los 11 pasos.</p>
+<div class="box scroll"><table class="cond"><thead><tr><th>Condición</th><th>Estado</th><th>Qué falta</th></tr></thead><tbody id="cond"></tbody></table></div>
 
-<footer>Generado con el paquete Founder; todo está en la carpeta <code>founder/</code> (plan completo en <code>business-plan.md</code>). Los costos son estimados y el panel es de compradores simulados. Lo que no estaba en el repositorio (precio, competidores, costos) queda como pregunta abierta: nada se inventó. La junta aplica marcos publicados; no habla por sus autores.</footer>
+<h2 id="pasos">Los 11 pasos</h2>
+<p class="sub">Todos hechos. Cada uno dejó su archivo en <code>founder/</code>; vuelve a correrlo cuando tengas datos reales.</p>
+<div class="pasos" id="lista-pasos"></div>
+
+<footer>Plan completo en <code>founder/business-plan.md</code>, resumen en <code>founder/summary.md</code> y versión de una página en <code>founder/one-pager.md</code>. Compradores simulados y proyecciones con costos supuestos: los clientes reales y las cotizaciones reales los confirman. La junta aplica marcos publicados y no habla por sus autores. No es asesoría financiera, legal ni tributaria.</footer>
 </div>
 
 <script>
 {
-const HECHOS=11; // pasos terminados (actualizar al avanzar)
-const pasos=[
- ['board','Junta directiva','Tres lentes puntúan la idea, nombran lo que la mataría y votan.','founder/board.md','Hecho: 3 FUND IF, promedio 3,7.'],
- ['competitors','Competidores','Quién más le vende control de activos a pymes colombianas, a qué precio y de qué se quejan sus clientes. Responde si el mercado está lleno y cuál es la brecha.','founder/competitors.md','Hecho: nadie junta los seis módulos, pero cada uno tiene un especialista barato.'],
- ['consumer','Panel de compradores','100 compradores simulados (dueños, gerentes, administradores) ven el pitch: quién compra, quién no y por qué. Ayuda a elegir industria y módulo.','founder/panel/','Hecho: 1 de 20 compra; con la oferta nueva, 3 de 20. Freno principal: confianza.'],
- ['pricing','Precio','Rango de precio aceptable según el panel, contra competidores y margen. Es el pendiente número uno: sin esto no existe la etapa «Cotizado».','founder/pricing.md','Hecho: rango aceptado ~200.000–900.000 con precio publicado; el negocio necesita ~900.000.'],
- ['offer','Oferta','Garantía, bonos de puesta en marcha, urgencia real y carga de datos hecha por FREISDOM; se vuelve a probar en el panel.','founder/offer.md','Hecho: «Control en 15 días, sin digitar». Subió de 5 % a 15 %.'],
- ['cfo','Finanzas (CFO)','Margen por cliente, punto de equilibrio, año 1 mes a mes y cuánto se puede pagar por conseguir un cliente.','founder/cfo.md','Hecho (costos estimados): equilibrio 18 clientes, año 1 −70 M, caja ~88 M.'],
- ['marketing','Marketing','Posicionamiento para el nicho elegido, canales, campaña de 30 días y los primeros diez ganchos.','founder/marketing.md','Hecho: primero las pymes «apagando incendios», vía contadores y contacto directo.'],
- ['brand','Marca','Voz, promesa en una frase y guía visual coherente con el posicionamiento.','founder/brand.md','Hecho: promesa, voz y revisiones de marca y dominio pendientes.'],
- ['ops','Operaciones','Cómo se hace la carga de datos del piloto, soporte, rutinas y registro de riesgos; los costos vuelven al CFO.','founder/ops.md','Hecho: rutinas de carga y piloto, riesgos y protección de datos.'],
- ['launch','Lanzamiento','Prueba real barata primero (pilotos pagados con precio real) y luego el lanzamiento con fechas.','founder/launch.md','Hecho: 3 pilotos pagados entre el 1 de feb y el 31 de mar de 2027.'],
- ['plan','Plan de negocio','Reúne todo y calcula el veredicto: Rentable, Todavía no o Incompleto.','founder/business-plan.md','Hecho: veredicto «Todavía no».']
-];
-const cond=[
- ['Elegir un nicho: una industria y un módulo líder, por escrito','/founder-competitors, /founder-consumer'],
- ['Propuesta en una frase, probada con prospectos reales','/founder-consumer, /founder-marketing'],
- ['Mapa de competidores con precios reales y la brecha concreta','/founder-competitors'],
- ['Precio publicado antes de abrir pilotos nuevos','/founder-pricing'],
- ['Margen y costo de conseguir un cliente contra el valor de un negocio','/founder-cfo'],
- ['Piloto sin esfuerzo: FREISDOM carga el Excel del cliente y hay resultado el día uno','/founder-offer, /founder-ops'],
- ['Oferta completa: garantía medible, bonos y urgencia real','/founder-offer'],
- ['3 clientes externos que paguen, con su resultado en cifras','/founder-launch'],
- ['Conversiones medidas en cada etapa del embudo','herramienta de ventas (ya lo permite)'],
- ['Ventaja durable a 12 meses, nombrada','/founder-plan']
-];
-const riesgos=[
- ['Falta de foco','Seis módulos para diez industrias. Los tres miembros.'],
- ['Cero prueba','Ningún cliente externo ha pagado. Los tres miembros.'],
- ['No hay precio','La etapa «Cotizado» no existe; se compite contra Excel gratis. Los tres miembros.'],
- ['El piloto cansa al cliente','Cargar cientos de activos y entrar cada semana. Offers y Product.'],
- ['Distribución sin números','Un vendedor y conversiones supuestas. Offers y Monopoly.']
-];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const est=i=>i<HECHOS?'hecho':i===HECHOS?'sig':'';
-const ruta=document.getElementById('ruta');
-ruta.innerHTML='<div class="bar" style="width:'+Math.min(91,91*HECHOS/(pasos.length-1)).toFixed(1)+'%"></div>'+pasos.map((p,i)=>`<a class="p ${est(i)}" href="#paso-${p[0]}"><i>${i+1}</i><span>${esc(p[1])}</span></a>`).join('');
-document.getElementById('leyenda').textContent=`${HECHOS} de ${pasos.length} pasos hechos. Siguiente: ${pasos[HECHOS]?pasos[HECHOS][1]:'ninguno'}.`;
-document.getElementById('pasos').innerHTML=pasos.map((p,i)=>{const e=est(i);const tag=e==='hecho'?'<span class="st h">Hecho</span>':e==='sig'?'<span class="st s">Siguiente</span>':'<span class="st f">Pendiente</span>';
- return `<div class="box paso ${e}" id="paso-${p[0]}"><i>${i+1}</i><h3>${esc(p[1])} ${tag}</h3><p>${esc(p[2])}${p[4]?' <b>'+esc(p[4])+'</b>':''}</p><div class="cmd"><code>/founder-${p[0]}</code><button type="button" data-c="/founder-${p[0]}">Copiar</button><span class="leyenda" style="margin:0">Deja: ${esc(p[3])}</span></div></div>`}).join('');
-document.getElementById('riesgos').innerHTML=riesgos.map(r=>`<div class="box"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('');
-const K='freisdom-condiciones';let marcadas=[];
-try{marcadas=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
-const ul=document.getElementById('cond');
-ul.innerHTML=cond.map((c,i)=>`<li id="c${i}"><input type="checkbox" id="k${i}"><label for="k${i}">${esc(c[0])}</label><span class="q">Lo responde: <code>${esc(c[1])}</code></span></li>`).join('');
-const pintar=()=>{let n=0;cond.forEach((c,i)=>{const on=marcadas.includes(i);document.getElementById('k'+i).checked=on;document.getElementById('c'+i).classList.toggle('ok',on);if(on)n++});
- document.getElementById('cuenta').textContent=`${n} de ${cond.length} cumplidas`;document.getElementById('barra').style.width=(100*n/cond.length)+'%'};
-ul.addEventListener('change',e=>{const i=+e.target.id.slice(1);marcadas=e.target.checked?[...new Set([...marcadas,i])]:marcadas.filter(x=>x!==i);try{localStorage.setItem(K,JSON.stringify(marcadas))}catch(e){}pintar()});
+const checks=[
+ [true,'Cada cliente deja plata','643.000','71 % de lo que paga, antes de los costos fijos'],
+ [false,'Año 1','−70,0 M','pérdida de operación con la rampa supuesta'],
+ [true,'Equilibrio cabe en la capacidad','18 de 60','clientes pagando al mes'],
+ [false,'Compradores que compran','5 %','1 de 20; la barra es 25 % (15 % con la oferta nueva)']];
+document.getElementById('checks').innerHTML=checks.map(c=>`<div class="ck ${c[0]?'':'no'}"><b>${c[0]?'Pasa':'Falla'} · ${esc(c[1])}</b><div class="n">${esc(c[2])}</div><span>${esc(c[3])}</span></div>`).join('');
+const nums=[['Precio por cliente','900.000','al mes'],['Lo que deja cada cliente','643.000','71 %'],['Equilibrio','18','clientes al mes'],['Año 1, operación','−70,0 M','COP'],['Caja necesaria','88,4 M','antes de que se pague solo'],['Inversión inicial','17,5 M','supuesta']];
+document.getElementById('nums').innerHTML=nums.map(n=>`<div class="num"><b>${esc(n[0])}</b><div class="n">${esc(n[1])}</div><b style="font-weight:400">${esc(n[2])}</b></div>`).join('');
+const bar=(id,k)=>{document.getElementById(id).innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<k?'c':''}" title="${i<k?'compra':'no compra'}"></i>`).join('')};
+bar('b1',1);bar('b2',3);
+const motivos=[['Confianza: nadie conocido lo usa',8,9,'Un cliente externo que pague y cuente su resultado'],['Costumbre: el Excel funciona más o menos',6,4,'El informe del día 15 con lo que el Excel no vio'],['Precio',3,4,'Planes sin límite de activos; probar 450.000 contra 600.000'],['Comodidad: no hay gente para cargar los datos',2,0,'Ya resuelto: carga hecha por FREISDOM']];
+document.getElementById('motivos').innerHTML=motivos.map(m=>`<tr><td>${esc(m[0])}</td><td class="r">${m[1]}</td><td class="r">${m[2]}</td><td>${esc(m[3])}</td></tr>`).join('');
+const tareas=[
+ ['Hacer la lista de 20 pymes con un faltante o problema de control reciente y llamar a las 5 primeras con la tabla de precios','Esta semana','founder/marketing.md'],
+ ['Cambiar los costos supuestos por los reales y volver a correr /founder-cfo y /founder-plan','Esta semana','founder/numbers.json'],
+ ['Buscar «FREISDOM» en el registro de marcas de la SIC (clases 9 y 42) y revisar dominios','11 dic','founder/brand.md'],
+ ['Política de tratamiento de datos y contrato con la garantía del día 15','18 dic','founder/ops.md'],
+ ['Revisar RUT, facturación electrónica e IVA del software con el contador','18 dic','founder/ops.md'],
+ ['Importador de Excel y tabla de precios en el producto','8 ene','founder/launch.md'],
+ ['Medir cuánto tarda cargar un Excel real y probar el soporte por WhatsApp una semana','15 ene','founder/launch.md'],
+ ['Ensayo completo de carga y piloto con una empresa amiga','29 ene','founder/launch.md'],
+ ['Lanzamiento: abrir los 5 cupos fundadores','1 feb 2027','founder/launch.md'],
+ ['Revisión del día 30: ¿pagó alguien? Recalcular el veredicto con los números reales','3 mar 2027','founder/launch.md'],
+ ['Prueba superada: 3 pilotos aceptados y al menos 1 pagando','31 mar 2027','founder/launch.md']];
+const K='freisdom-tareas-v2';let hechas=[];
+try{hechas=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+const ul=document.getElementById("lista-tareas");
+ul.innerHTML=tareas.map((t,i)=>`<li id="t${i}"><input type="checkbox" id="k${i}"><label for="k${i}">${esc(t[0])}</label><span class="f">${esc(t[1])}</span><span class="q">Detalle en <code>${esc(t[2])}</code></span></li>`).join('');
+const pintar=()=>{let n=0;tareas.forEach((t,i)=>{const on=hechas.includes(i);document.getElementById('k'+i).checked=on;document.getElementById('t'+i).classList.toggle('ok',on);if(on)n++});
+ document.getElementById('cuenta').textContent=`${n} de ${tareas.length} hechas`;document.getElementById('barra').style.width=(100*n/tareas.length)+'%'};
+ul.addEventListener('change',e=>{const i=+e.target.id.slice(1);hechas=e.target.checked?[...new Set([...hechas,i])]:hechas.filter(x=>x!==i);try{localStorage.setItem(K,JSON.stringify(hechas))}catch(err){}pintar()});
 pintar();
-document.getElementById('pasos').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copiado'}catch(err){b.textContent='Cópialo a mano'}setTimeout(()=>b.textContent='Copiar',1800)});
+const E={ok:['Hecho','t-ok'],mid:['En camino','t-mid'],no:['Pendiente','t-no']};
+const cond=[
+ ['Elegir un nicho: una industria y un módulo líder','mid','Ya hay cliente: pymes «apagando incendios», entrando por caja menor. Falta elegir 2 sectores.'],
+ ['Propuesta en una frase, probada con prospectos reales','mid','Escrita en marketing.md; falta probarla en llamadas.'],
+ ['Mapa de competidores con precios y la brecha','ok','Listo en competitors.md.'],
+ ['Precio publicado antes de abrir pilotos','mid','Definido en pricing.md; falta publicarlo en la web.'],
+ ['Margen y costo de conseguir un cliente contra su valor','mid','Margen calculado con costos supuestos; el costo de conseguir un cliente se mide con los primeros cierres.'],
+ ['Piloto sin esfuerzo: FREISDOM carga el Excel','mid','Diseñado; falta el importador y medir el tiempo real.'],
+ ['Oferta completa: garantía, bonos, urgencia real','ok','Lista en offer.md.'],
+ ['3 clientes externos que paguen, con resultado en cifras','no','Es la prueba de febrero y marzo de 2027.'],
+ ['Conversiones medidas en cada etapa','no','El CRM ya lo permite; empieza con los primeros pilotos.'],
+ ['Ventaja durable a 12 meses, nombrada','no','Candidata: datos cargados más soporte humano. Se confirma con clientes que se queden.']];
+document.getElementById('cond').innerHTML=cond.map(c=>`<tr><td>${esc(c[0])}</td><td><span class="tag ${E[c[1]][1]}">${E[c[1]][0]}</span></td><td>${esc(c[2])}</td></tr>`).join('');
+const pasos=[
+ ['board','Junta directiva','3 «financiar si…», promedio 3,7 de 10. Falta foco, precio y prueba.','board.md'],
+ ['competitors','Competidores','Nadie junta los seis módulos, pero cada uno tiene un especialista barato.','competitors.md'],
+ ['consumer','Panel de compradores','1 de 20 compra. Primer motivo para no comprar: confianza.','panel/results.md'],
+ ['pricing','Precio','Escalera de 600.000 / 900.000 / 1.500.000; el panel aguanta ~450.000 por módulo.','pricing.md'],
+ ['offer','Oferta','«Control en 15 días, sin digitar». Sube de 1 a 3 de 20.','offer.md'],
+ ['cfo','Finanzas','Equilibrio en 18 clientes; año 1 −70 M; caja 88,4 M (costos supuestos).','cfo.md'],
+ ['marketing','Marketing','Primero las pymes «apagando incendios», vía contadores y contacto directo.','marketing.md'],
+ ['brand','Marca','Promesa, voz y colores; marca y dominio por confirmar.','brand.md'],
+ ['ops','Operaciones','Rutinas de carga y piloto, riesgos y protección de datos.','ops.md'],
+ ['launch','Lanzamiento','3 pilotos pagados del 1 de febrero al 31 de marzo de 2027.','launch.md'],
+ ['plan','Plan de negocio','Veredicto calculado: «Todavía no».','business-plan.md']];
+document.getElementById("lista-pasos").innerHTML=pasos.map((p,i)=>`<div class="box paso"><i>${i+1}</i><h3>${esc(p[1])} <span class="tag t-ok">Hecho</span></h3><p>${esc(p[2])}</p><p><code>founder/${esc(p[3])}</code> · <code>/founder-${esc(p[0])}</code></p></div>`).join('');
 }
 </script>
 </body>
