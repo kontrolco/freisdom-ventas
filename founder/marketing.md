@@ -1,80 +1,270 @@
-# Marketing de FREISDOM
+> Esta versión (6 dic 2026) reemplaza la v1, hecha para el foco anterior (caja menor, vehículos, varios canales). La v1 queda en el historial de git (commit f15ffcc).
 
-> Basado en `panel/results.md` y `panel-v2/results.md` (compradores **simulados**), `competitors.md`, `offer.md`, `pricing.md` y `numbers.json` (costos estimados). Las frases del panel son investigación: **nunca se usan como testimonios** en anuncios.
+# Marketing de FREISDOM, versión 2: un módulo, un canal
 
-## 1. A quién primero
+Orden 8 del CEO (`founder/ceo.md`): un solo canal y su costo por cliente.
 
-El único grupo que compró en las dos pruebas es **«apagando incendios»**: pymes que **acaban de tener un problema** (un faltante en caja menor, un vehículo sin mantenimiento, un equipo perdido) y cuyo dueño o junta pide control ya. Compraron 1 de 3 con la oferta original y 3 de 3 con la nueva. Por tamaño, las pymes pequeñas y medianas compraron; las grandes (600–900 activos) no compraron en ninguna prueba.
+**Foco aprobado:** toma física y conciliación libro-físico de **inventarios y activos fijos**.
+**Cliente:** pyme mediana de Bogotá con un faltante, un hallazgo del revisor fiscal o un cierre doloroso reciente. Construcción primero.
+**Promesa:** «En 15 días sabes qué tienes, dónde está y quién lo tiene, cuadrado con tu contabilidad, sin digitar».
+**Precio:** 600.000 al mes + tarifa de arranque (lista 1.500.000; el presupuesto usa 1.000.000). Garantía del día 15.
+**Canal único:** contadores y revisores fiscales. Pauta: 0.
+
+Fuentes: `ceo.md`, `competitors-v2.md`, `ops.md`, `cfo.md` (v2), `customer.json` y `panel-v2/results.md`.
+
+Advertencias:
+- **El panel es simulado y del foco viejo** (caja menor, vehículos). Sirve para leer objeciones, no para medir demanda. Ningún comprador real del foco nuevo ha hablado todavía.
+- Las frases del panel son investigación. **Nunca se usan como testimonios.**
+- **SUPUESTO** = estimado, no medido. Se mide en febrero y marzo de 2027.
+- Este documento no contacta a nadie ni publica nada. Todo contacto lo hace el fundador, a mano.
+
+---
+
+## 1. Lo que dice la evidencia
+
+- **La objeción principal es la confianza** (9 de 17 que no compraron en el panel v2): «nadie conocido lo usa», «ya me quemé con un software». Casi todo lo que los haría cambiar de opinión es **hablar con alguien parecido que ya lo use**.
+- **El único grupo que compró fue «apagando incendios»** (3 de 3, muestra delgada): acababa de tener un faltante y la junta pedía control. Es el cliente que eligió la asamblea.
+- **La segunda objeción es el trabajo:** «no tengo gente para cargar». La promesa «sin digitar» la responde, y `ops.md` la sostiene: el cliente solo exporta lo que ya tiene.
+- **Por qué contadores y revisores fiscales:** ellos ven el problema primero (el auxiliar no cuadra, el hallazgo del revisor), y el gerente ya les cree. Prestan la confianza que FREISDOM todavía no tiene. Ningún anuncio hace eso.
+- **El momento:** febrero y marzo son temporada de cierre de 2026, dictamen del revisor fiscal y asamblea ordinaria (hasta el 31 de marzo). Es cuando salen las diferencias libro-físico.
+
+---
 
 ## 2. Posicionamiento
 
+Contra quién se mide (de `competitors-v2.md`):
+- **Giitic:** software de activos fijos dentro de su ERP. La carga y el conteo los hace el cliente. Precio no publicado.
+- **SmartAssets:** software + servicio de inventario. Desde USD 187 al mes + USD 499 de set-up (unos 748.000 COP + 2 M, con un cambio supuesto de 4.000). Solo activos fijos.
+- **Consultoras de toma física** (PwC, Crowe, RCM, INFIS, Proinventarios): cuentan y concilian una vez, por cotización, y se van. Al año el faltante vuelve.
+
 Tres versiones:
 
-1. **(Recomendada)** *Para el dueño o gerente de una pyme que acaba de descubrir un faltante en caja menor o un vehículo sin mantenimiento, FREISDOM es el control operativo que queda andando en 15 días sin que su gente digite nada, a diferencia del Excel que nadie revisa a tiempo o de una app por cada problema.*
-   Evidencia: las 3 compras del panel v2 citan un faltante o un mantenimiento atrasado y la carga hecha por FREISDOM.
-2. *Para pymes que controlan caja menor, gastos y vehículos en Excel, FREISDOM junta todo en un solo sistema con soporte de una persona real, a diferencia de Siigo o Alegra, que son contables.*
-   Evidencia: el hueco de `competitors.md`; pero «un solo sistema» no movió a nadie en el panel.
-3. *Para pymes que ya se quemaron con un software, FREISDOM cobra solo si tu equipo lo usa.*
-   Evidencia: la garantía gustó, pero los «quemados» siguieron diciendo que no (0 de 3).
+1. **(Recomendada)** *Para la pyme mediana de construcción en Bogotá a la que el revisor fiscal le encontró diferencias entre libros y bodega, FREISDOM deja el inventario de obra y los activos fijos contados, etiquetados y cuadrados con su contabilidad en 15 días, sin que nadie digite y sin cambiar de ERP, y los mantiene cuadrados por 600.000 al mes. A diferencia de Giitic, no te toca a ti contar ni cargar. A diferencia de SmartAssets, cubre también los materiales de obra y cuesta menos. A diferencia de una consultora, no es una foto de una vez: el cuadre sigue cada mes.*
+   Evidencia: el hueco del mapa (`competitors-v2.md` §2 y §4); las compras simuladas citan un faltante reciente y la carga hecha por otro.
+2. *Para el contador que cada cierre cuadra inventarios y activos a mano, FREISDOM le entrega el informe de diferencias libro-físico listo en 15 días.*
+   Evidencia: el canal elegido. Pero vende al contador, no al que paga.
+3. *La toma física que no se repite cada año: contamos una vez y te mantenemos cuadrado.*
+   Evidencia: la debilidad de las consultoras. Pero no habla del dolor de hoy (el hallazgo).
 
-## 3. Canales
+**Línea corta para hablar:** «Las consultoras te cuentan una vez y se van. Giitic te da el software y te toca contar a ti. Nosotros contamos contigo, cuadramos con tu contabilidad en 15 días y te mantenemos cuadrado cada mes.»
 
-| canal | por qué sirve | costo aproximado | cómo saber si funcionó |
-|---|---|---|---|
-| **Contactos directos y referidos del contador** (elegido) | Los contadores externos ven los faltantes de caja menor primero; el panel menciona al contador en casi todos los casos | Tiempo del vendedor; una comisión de referido por cliente (definir) | Pilotos que llegan por contador |
-| **LinkedIn y WhatsApp del vendedor** (elegido) | Gerentes y directores administrativos están ahí; el CRM ya mide 6 contactos al día | Tiempo; LinkedIn Sales Navigator tiene costo publicado en su página | Respuestas y demos por semana |
-| **Búsqueda pagada en Google** (elegido, pequeño) | Quien tiene el problema busca «control caja menor empresa» o «software legalización de gastos» | Presupuesto de prueba (ver §5) | Costo por solicitud de piloto |
-| Ferias y gremios (Fenalco, cámaras de comercio) | Buen alcance, pero lento y caro para un solo vendedor | Alto | — No por ahora |
-| Instagram y TikTok | El comprador es un gerente B2B; no es ahí donde busca software | — | — No por ahora |
-| Anuncios masivos en redes | Sin clientes de referencia, el anuncio promete algo que nadie puede confirmar | — | — No por ahora |
+**Lo que no se dice:** que el revisor fiscal acepta el informe (no está probado; `ops.md` riesgo 9), que FREISDOM deprecia o hace asientos (no lo hace), ni cifras de clientes (no hay).
 
-## 4. Campaña de 30 días
+---
 
-**Fecha de lanzamiento propuesta: lunes 1 de febrero de 2027** (ver `launch.md`). Calendario de −14 a +16 días:
+## 3. El canal único: contadores y revisores fiscales
 
-| fecha | canal | qué sale |
+**Qué no se hace y por qué:**
+- Pauta en LinkedIn, Google o redes: 0. Sin casos, la pauta compra clics, no confianza (`aval-fondo.md`).
+- Ferias y gremios, Instagram, correos masivos, bases compradas: no. Un solo canal hasta tener 3 casos.
+- Nada automatizado: ni secuencias, ni bots, ni envíos masivos.
+
+**De dónde salen los primeros contadores y revisores:** la red propia del fundador (compañeros de carrera y posgrado, profesores, colegas, el contador externo de FREISDOM). Lista armada a mano. Sin bases compradas ni datos extraídos de internet.
+
+### Programa de referidos
+
+**Qué recibe el contador (en plata):**
+- **10 % del primer año de mensualidades** del cliente que refiere: 60.000 al mes, hasta 12 meses. Máximo 720.000 por cliente (`cfo.md`).
+- Se paga cada mes, después de que el cliente paga su mensualidad. Si el cliente se va, la comisión para.
+- **No incluye la tarifa de arranque** (así está modelado en `cfo.md`; cambiarlo exige volver a correr el CFO).
+- Se paga contra cuenta de cobro o factura del contador. Confirmar retenciones con el contador externo.
+
+**Qué recibe de FREISDOM (sin plata):**
+- Un kit de una página: qué hace, para quién, precio publicado, garantía, qué entrega el día 15. Más un informe de ejemplo con datos inventados y marcado «EJEMPLO».
+- El informe del día 15 de su cliente: diferencias clasificadas y explicadas, registro de conteos, borrador de ajustes. Le ahorra trabajo en el cierre. Él decide qué usa.
+- Acceso de solo lectura al sistema de su cliente, si el cliente lo autoriza.
+- Invitación a los webinars trimestrales.
+- Prioridad en los cupos. Solo caben 2 arranques al mes (`ops.md`).
+- Si el cliente lo permite, aparece como el contador que acompañó el caso de éxito.
+
+**Regla para revisores fiscales (importante):**
+- El revisor fiscal debe ser independiente de la empresa que audita. Recibir una comisión por venderle algo a esa empresa puede chocar con esa independencia (Ley 43 de 1990 y el código de ética del Decreto 2420 de 2015).
+- Mientras `/auditoria-interna` y un abogado no lo confirmen: **al revisor fiscal de la empresa referida no se le paga comisión.** Recibe solo lo no monetario.
+- Puede recibir comisión por una empresa que **no** audita, con aviso escrito a esa empresa.
+- La comisión del contador externo también se le dice al cliente, por escrito, antes de que pague. Sin comisiones ocultas.
+- No es asesoría legal.
+
+**Cómo funciona un referido (todo lo hace el fundador, a mano):**
+1. El contador ve la señal en un cliente: un faltante, un hallazgo del revisor o un cierre que no cuadra.
+2. **Le pide permiso al cliente** para pasar su nombre y teléfono (Ley 1581 de 2012). Sin permiso, no se pasa.
+3. Le escribe al fundador por WhatsApp o correo: empresa, contacto, señal. El fundador lo anota en su hoja de seguimiento, con fecha. Esa fecha define de quién es el referido.
+4. El fundador llama al cliente en máximo 2 días hábiles. El contador puede estar en la llamada.
+5. Diagnóstico de 45 minutos con el gerente y el contador: qué cuentas, cuántas sedes u obras, cuántos activos y referencias. Se dice el precio en la primera llamada.
+6. Propuesta escrita: alcance del arranque, fecha del día 15, garantía, comisión del contador a la vista.
+7. El cliente paga el arranque. Ese es el día 0 (`ops.md`).
+8. Con la primera mensualidad pagada (día 30) empieza la comisión.
+9. Validez: 90 días desde la fecha del paso 3. Si dos contadores refieren la misma empresa, cuenta el primero anotado.
+
+---
+
+## 4. Plan de 30 días: febrero de 2027
+
+**Meta:** 3 pilotos pagados (arranque cobrado y fecha del día 15 escrita), todos por el canal.
+
+**Restricción de capacidad:** 2 arranques al mes, uno por quincena (`ops.md`). Entonces:
+- **Piloto 1:** se cierra a más tardar el **viernes 12 de febrero**. Arranca el **lunes 15 de febrero**. Día 15 ≈ 2 de marzo.
+- **Piloto 2:** se cierra en febrero. Arranca el **lunes 1 de marzo**. Día 15 ≈ 16 de marzo.
+- **Piloto 3:** se cierra en febrero. Arranca el **lunes 15 de marzo**. Día 15 ≈ 30 de marzo, justo antes del 31 (regla de salida).
+- Un cuarto interesado va a lista de espera, con fecha de abril escrita. Es urgencia real, no inventada.
+
+**Choque con `ops.md`:** ops proponía el piloto 1 el 1 de febrero. Eso exige cerrar en enero. Si el fundador cierra uno en enero, todo se corre dos semanas antes. Si no, vale este calendario.
+
+**Horas del fundador en febrero (SUPUESTO, unas 86 h):**
+
+| Bloque | Horas |
+|---|---:|
+| Contactos al canal (40 × ~10 min, con seguimiento) | 7 |
+| Reuniones con contadores y revisores (16 × ~1,25 h con traslado) | 20 |
+| Diagnósticos con empresas (6 × 2 h con preparación) | 12 |
+| Propuestas escritas (4 × 1 h) | 4 |
+| Webinar 1 (preparar y dar) | 6 |
+| Piloto 1, días 0 a 13 (1,5 veces lo normal) | 20 |
+| Administración y contador | 8 |
+| **Total** | **77** |
+| Margen | 9 |
+
+**Números por semana (SUPUESTO):**
+
+| Semana | Contactos nuevos al canal | Reuniones con el canal | Diagnósticos | Pilotos pagados (acumulado) |
+|---|---:|---:|---:|---:|
+| 1–5 feb | 10 | 4 | 0 | 0 |
+| 8–12 feb | 10 | 4 | 2 | 1 |
+| 15–19 feb | 10 | 4 | 2 | 1 |
+| 22–26 feb | 10 | 4 | 2 | 3 |
+| **Total** | **40** | **16** | **6** | **3** |
+
+**Antes del 1 de febrero (preparación, sin contactar a nadie todavía):**
+- Lista de 60 contadores y revisores de la red propia, en una hoja: nombre, cómo lo conoce, a qué sector atiende. Primero los que atienden constructoras.
+- Kit de una página e informe de ejemplo (datos inventados, marcado «EJEMPLO»).
+- Términos del programa de referidos por escrito, revisados por `/auditoria-interna`.
+- Hoja de seguimiento del embudo (sección 6).
+- Condición de `ops.md`: el software «Piloto 1» listo y probado en una obra.
+
+**Calendario:**
+
+| Fecha | Qué hace el fundador | Mensaje (sección 5) |
 |---|---|---|
-| 18 ene | Web | Publicar la tabla de precios y el formulario «Quiero el piloto sin digitar» |
-| 19 ene | WhatsApp | Mensaje a contactos actuales del CRM: «Ahora publicamos precios; buscamos 5 empresas fundadoras» |
-| 20 ene | LinkedIn | Publicación del fundador: por qué FREISDOM publica sus precios (gancho 1) |
-| 21–22 ene | Contadores | Llamar a 10 contadores externos de pymes; ofrecer el informe del día 15 como herramienta para sus clientes |
-| 25 ene | LinkedIn | «Cómo se ve una caja menor descuadrada» (gancho 4) con un ejemplo inventado y marcado como ejemplo |
-| 26 ene | Google | Arranca la campaña de búsqueda pequeña (3 palabras clave) |
-| 27 ene | LinkedIn | Cómo funciona la carga sin digitar, con capturas (gancho 2) |
-| 28–29 ene | Directo | 30 mensajes a gerentes de pymes medianas de 2 sectores elegidos |
-| **1 feb** | Todos | **Lanzamiento:** abren los 5 cupos fundadores |
-| 2–5 feb | Directo | Demos con el Excel del prospecto |
-| 8 feb | LinkedIn | Qué es la garantía del día 15 y por qué existe (gancho 5) |
-| 10 feb | WhatsApp | Seguimiento a quienes vieron la demo |
-| 12 feb | LinkedIn | Detrás de cámaras: la persona que carga los datos y contesta el WhatsApp (gancho 7) |
-| 15 feb | Interno | Revisión: pilotos abiertos, uso, costo por solicitud |
-| 16 feb | LinkedIn | «Somos nuevos: esto es lo que te prometemos y lo que no» (gancho 3) |
-| 17 feb | Contadores | Segunda ronda con los contadores que respondieron |
+| Lun 1 feb | 10 llamadas o WhatsApp personales a contadores que atienden constructoras. Pedir 30 minutos | Gancho 1 |
+| Mar 2 – vie 5 feb | 4 reuniones con el canal (café o videollamada). Mostrar el informe de ejemplo. Preguntar: «¿qué cliente tuyo tiene hoy diferencias libro-físico?» | Ganchos 1, 2, 3 |
+| Jue 4 feb | Invitación personal al webinar del 25 de febrero a los contactados | Gancho 9 |
+| Vie 5 feb | Revisión semanal: contactos, reuniones, referidos | — |
+| Lun 8 feb | 10 contactos nuevos. Seguimiento a los de la semana 1 | Gancho 1 |
+| Mar 9 – jue 11 feb | 4 reuniones con el canal. 2 diagnósticos con las primeras empresas referidas | Ganchos 4, 5, 6 |
+| **Vie 12 feb** | **Fecha límite para cobrar el arranque del piloto 1.** Revisión semanal | Gancho 10 |
+| Lun 15 feb | **Día 0 del piloto 1.** 10 contactos nuevos | Gancho 2 |
+| Mar 16 – jue 18 feb | Piloto 1: reunión de arranque, cuadre del libro. 4 reuniones con el canal. 2 diagnósticos | Ganchos 5, 7, 8 |
+| Vie 19 feb | Propuestas escritas a los diagnósticos. Revisión semanal | Gancho 10 |
+| Sáb 20 feb | Piloto 1, día 5: acompañamiento en sitio del primer conteo (si la obra trabaja; si no, lunes 22) | — |
+| Lun 22 feb | 10 contactos nuevos. Seguimiento a las propuestas | Gancho 3 |
+| Mar 23 – mié 24 feb | 4 reuniones con el canal. 2 diagnósticos | Ganchos 6, 7 |
+| **Jue 25 feb** | **Webinar 1** para contadores y revisores: «Toma física y conciliación libro-físico en el cierre de 2026: qué revisar antes de la asamblea». Contenido técnico, sin venta dura, sin casos (no hay) | Gancho 9 |
+| **Vie 26 feb** | **Fecha límite para cobrar los arranques de los pilotos 2 y 3**, con fechas 1 y 15 de marzo escritas. Revisión del mes | Gancho 10 |
+| Sáb 27 – dom 28 feb | Agradecer a cada contador que refirió (llamada personal). Anotar cada «no» y por qué | — |
 
-Cuando no haya nada nuevo: mostrar el proceso real (cómo se cargó un Excel, cómo se ve el informe del día 15 con datos de ejemplo, qué se arregló esta semana).
+**Cuando no haya nada nuevo que decir:** volver con los contadores a mostrar el proceso real. Cómo se ve el cuadre del libro contra el balance. Cómo es un conteo ciego. Con datos de ejemplo, marcados.
 
-**Los diez ganchos** (cada uno responde una objeción del panel):
-1. «Te decimos el precio antes de que nos digas tu nombre: 900.000 al mes por tres módulos.» (precio escondido)
-2. «Mándanos tu Excel, aunque esté desordenado. En 48 horas está cargado.» (no hay gente para cargar)
-3. «Somos nuevos. Buscamos 5 empresas fundadoras, no miles de clientes.» (nadie lo usa)
-4. «¿Cuánto falta en tu caja menor? La mayoría se entera a fin de mes.» (el que apaga incendios)
-5. «Si al día 15 tu gente no lo está usando, no pagas.» (otro software que nadie abre)
-6. «Mes a mes. Te vas cuando quieras y te llevas tus datos en Excel.» (miedo a amarrarse)
-7. «Te contesta una persona, con nombre, por WhatsApp.» (mal soporte de los grandes)
-8. «Un módulo, el que más te duela. Los demás, cuando quieras.» (pagar lo que no uso)
-9. «El informe del día 15 está listo para tu junta.» (justificarlo ante socios)
-10. «Tu contador va a dejar de cuadrar la caja menor el viernes en la tarde.» (el hábito del Excel)
+**Si a la mitad del mes va mal** (menos de 3 referidos al 15 de febrero): subir a 15 contactos por semana y quitar el webinar. No abrir otro canal.
 
-## 5. Presupuesto y números
+---
 
-- **Presupuesto de prueba del primer mes (ESTIMADO, para decidir):** 1.500.000 COP en Google Ads + tiempo del vendedor + comisión de referido a contadores por cliente cerrado. No está en `numbers.json`: si se aprueba, agregarlo a la inversión inicial y volver a correr `/founder-cfo`.
-- **Lo máximo que se puede pagar por conseguir un cliente:** cada cliente deja **643.000 COP al mes** (CFO, a 900.000). El panel dice **1 compra en el primer mes** por comprador que compra. Si un cliente se queda en promedio 12 meses (**supuesto**, no medido), deja ~7,7 millones; pagar hasta un tercio de eso por conseguirlo (**~2,5 millones**) deja margen. Con clientes que se queden 6 meses, el tope baja a ~1,3 millones.
-- **Los tres números de cada semana:**
+## 5. Los primeros 10 ganchos
 
-| número | nivel que exige cambiar algo |
-|---|---|
-| Solicitudes de piloto por semana | Menos de 2 en dos semanas seguidas: cambiar el mensaje o el canal |
-| Pilotos con alguien entrando cada semana al día 7 | Menos de la mitad: revisar la carga y la capacitación |
-| Pilotos que pagan al día 15 | Menos de 1 de cada 3: volver a `/founder-offer` o `/founder-pricing` |
+Cada uno responde una objeción. «Al canal» = lo dice el fundador al contador o revisor. «A la empresa» = lo dice el fundador al gerente que el contador presentó. Nada se publica.
 
-Reglas: nada de reseñas, cifras de clientes ni logos falsos; la frase «somos nuevos» va en todo hasta que haya clientes reales.
+| # | Objeción que responde | Para quién | Gancho |
+|---|---|---|---|
+| 1 | «¿Y yo qué gano recomendándolos?» (canal) | Al canal | «¿Cuántos clientes tuyos cierran 2026 con el inventario sin cuadrar? Te los dejamos contados y cuadrados en 15 días. Tú no cuentas nada.» |
+| 2 | «No tengo gente para cargar cientos de activos» | A la empresa | «No digitas nada. Mandas el auxiliar y el listado que ya exporta tu sistema. Nosotros cargamos.» |
+| 3 | «Nadie conocido lo usa» (la principal del panel) | A la empresa | «Somos nuevos. Por eso solo tomamos 3 empresas en febrero y tu contador está en cada reunión.» |
+| 4 | «Ya tengo Excel y mi ERP» | A la empresa | «No cambias de sistema. Entra Excel, sale Excel. Tu ERP sigue igual.» |
+| 5 | «Ya pagué una toma física y al año volvió el faltante» | A la empresa | «Una consultora cuenta una vez y se va. Nosotros contamos y te mantenemos cuadrado cada mes.» |
+| 6 | «Giitic o SmartAssets ya hacen eso» | A la empresa | «Con un software, contar y cargar te toca a ti. Aquí lo hacemos contigo, y también los materiales de obra.» |
+| 7 | «Mi gente no es de sistemas» / «en obra no hay señal» | A la empresa | «Se cuenta con el celular de tu almacenista. No se instala nada. Funciona sin señal.» (Decirlo solo si se probó en obra antes, como pide `ops.md`.) |
+| 8 | «¿Y si no cumplen?» (miedo al software abandonado) | A la empresa | «Si el día 15 no tienes el informe, te devolvemos el arranque.» |
+| 9 | «El revisor no va a confiar en eso» | Al canal | «Ven al conteo. Cada ítem queda con quién lo contó, cuándo, y un reconteo hecho por otra pareja. Tú decides qué usas.» |
+| 10 | «600.000 al mes es caro» / «precio escondido» | A la empresa | «600.000 al mes, mes a mes, más el arranque. Te lo decimos en la primera llamada. ¿Cuánto vale el faltante que te encontró el revisor?» |
+
+---
+
+## 6. Presupuesto
+
+Ajustado a `cfo.md` (v2). Sin pauta.
+
+| Línea | Monto | Cuándo | En `cfo.md` |
+|---|---:|---|---|
+| Canal: traslados, cafés y desayunos con contadores, impresión del kit | 500.000 al mes | Cada mes | Sí: 500.000 al mes |
+| Webinars | 300.000 cada uno | El primero el 25 feb 2027 | Sí: 75.000 al mes (0,9 M al año) |
+| Casos de éxito (texto, fotos y video corto con permiso del cliente) | 1.500.000 una vez | Abril y mayo de 2027, después de los pilotos | Sí: 125.000 al mes |
+| Comisión de referido | 60.000 al mes por cliente referido, hasta 12 meses | Desde el día 30 de cada cliente | Sí: costo variable |
+| Pauta (LinkedIn, Google, redes) | 0 | — | Sí: 0 |
+
+- **Febrero 2027:** 500.000 (canal) + 300.000 (webinar 1) = **800.000**. Comisiones de febrero: 0 (ningún cliente llega al día 30 en febrero).
+- **Año 1:** 6,0 M (canal) + 0,9 M (webinars) + 1,5 M (casos) = **8,4 M**, igual a `cfo.md`.
+- **Ojo:** «trimestral» son 4 webinars (1,2 M). `cfo.md` reservó 0,9 M, o sea 3. Con 4 faltan 300.000. O se hacen 3 en el año 1 (feb, jun, oct) o `/founder-cfo` sube la línea.
+
+---
+
+## 7. Embudo y costo por cliente
+
+### Los números del embudo (se anotan a mano cada viernes)
+
+| # | Número | Meta de febrero (SUPUESTO) | Nivel que obliga a cambiar algo |
+|---|---|---:|---|
+| 1 | Contadores y revisores contactados | 40 (10 por semana) | Menos de 8 en una semana: falta tiempo, revisar la agenda |
+| 2 | Reuniones con el canal | 16 (40 % de 1) | Menos del 25 %: cambiar el gancho 1 |
+| 3 | Contadores que refieren al menos una empresa | 8 (50 % de 2) | Menos del 25 %: el kit o el incentivo no sirven. Preguntar por qué |
+| 4 | Empresas referidas | 10 | Menos de 3 al 15 de febrero: subir a 15 contactos por semana |
+| 5 | Llamadas en máximo 2 días hábiles | 100 % | Una tarde es una falla. Se corrige esa semana |
+| 6 | Diagnósticos | 6 (60 % de 4) | Menos del 40 %: los referidos no tienen la señal. Afinar a quién piden |
+| 7 | Propuestas escritas | 4 | — |
+| 8 | Pilotos pagados (arranque cobrado) | 3 (50 % de 6) | Menos de 1 al 12 de febrero: revisar precio y garantía con `/founder-offer` |
+| 9 | Pagaron la tarifa de lista (1,5 M) o menos | Anotar cada caso | Si nadie paga 1,0 M o más: avisar a `/founder-cfo` |
+| 10 | Día 15 entregado a tiempo | 100 % | Uno tarde: parar ventas nuevas hasta entender por qué |
+| 11 | Renuevan el día 30 | Anotar (marzo) | Menos de 2 de 3: el cliente solo quería la foto (`ops.md` riesgo 10) |
+
+**Los tres que se miran primero cada viernes:** contadores que refieren (3), empresas referidas (4) y pilotos pagados (8).
+
+### Costo por cliente (todo SUPUESTO)
+
+**En febrero (3 pilotos):**
+
+| Componente | Cálculo | Por cliente |
+|---|---|---:|
+| Gasto del canal y webinar | 800.000 ÷ 3 | 267.000 |
+| Horas del fundador en venta y canal | 43 h ÷ 3 ≈ 14 h × ~58.000/h (4.980.600 ÷ 86 h) | ~830.000 |
+| Comisión al contador | 60.000 × 12 meses, si el cliente se queda el año | hasta 720.000 |
+| **Total** | | **~1,8 M** |
+
+- La plata que sale de verdad en febrero es la del canal: unos **267.000 por cliente**. Las horas del fundador ya están en su salario. La comisión sale mes a mes, solo si el cliente paga.
+- El arranque (1,0 a 1,5 M) cubre el gasto del canal desde el día 0.
+
+**En el año 1 (rampa del CFO, 19 clientes nuevos):**
+- Gasto de marketing: 8,4 M ÷ 19 ≈ **442.000 por cliente**.
+- Más la comisión: hasta 720.000 por cliente, ya descontada en la contribución de 382.000 al mes de `cfo.md`.
+
+**Lo máximo que se puede pagar por un cliente:**
+- Cada cliente deja 382.000 al mes de contribución, ya con la comisión descontada (`cfo.md`).
+- Si se queda 12 meses (SUPUESTO, no medido): 382.000 × 12 = **4,58 M**.
+- Pagar hasta un tercio para conseguirlo: **~1,5 M**. El gasto de marketing estimado (267.000 a 442.000) cabe con holgura.
+- Si se queda 6 meses: 382.000 × 6 = 2,29 M; un tercio ≈ 760.000. Todavía cabe.
+- El límite real no es la plata. Es el tiempo del fundador y los 2 arranques al mes.
+
+---
+
+## 8. Reglas
+
+- Nada de testimonios, logos, cifras de clientes ni «casos» inventados. Hasta que haya clientes reales, se dice «somos nuevos».
+- El informe de ejemplo lleva datos inventados y dice «EJEMPLO».
+- Los casos de éxito solo con permiso escrito del cliente y con cifras que el cliente apruebe.
+- Comisiones a la vista del cliente. Sin comisión al revisor fiscal de la empresa que audita (sección 3).
+- Datos personales solo con permiso (Ley 1581 de 2012).
+- No es asesoría legal ni tributaria.
+
+## Pendientes para otros
+
+- `/auditoria-interna` y un abogado: la comisión a revisores fiscales y contadores (independencia, aviso al cliente, retenciones).
+- `/founder-cfo`: 3 o 4 webinars en el año 1 (diferencia de 300.000).
+- `/founder-offer`: condiciones escritas de la garantía del día 15.
+- Fundador: confirmar si cierra un piloto en enero (cambia el calendario de la sección 4).
+
+Siguiente: `/founder-launch` (orden 9), con este calendario de febrero.
