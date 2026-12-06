@@ -110,6 +110,21 @@ Subvención: 42 x 1.750.905 = 73.538.010. Tasa de renta usada: 35,0 % (por verif
 - Si el fondo llega el mes 1: financiación adicional necesaria 6.404.245.
 - Si el fondo llega el mes 7: financiación adicional necesaria 64.417.600.
 
+## Conciliación: utilidad operativa del año 1, CFO frente a contador
+
+| Paso | Valor |
+|---|---:|
+| Utilidad operativa año 1 según el CFO | -83.203.200 |
+| + Ingresos por arranque (19 clientes nuevos x 1,0 M) | 19.000.000 |
+| - Recaudo del 3 % sobre el arranque | -570.000 |
+| - Constitución, marca y datos llevados a gasto (Secc. 18) | -4.500.000 |
+| - Depreciación del portátil (Secc. 17, 3 años) | -1.166.667 |
+| = Utilidad operativa año 1 según el contador | -70.439.867 |
+| Control | cuadra |
+
+- De la inversión inicial del CFO (11.000.000): activo PPE 3.500.000; gasto 4.500.000; efectivo restringido 3.000.000.
+- Costo de cargar los datos de un cliente nuevo (20 h x 50.000, no está en el CFO): 1.000.000 por cliente; 19.000.000 en el año 1.
+
 ## Indicadores (base, arranque 1,0 M)
 
 - Aporte por cliente: 382.000 (63,7 %).

@@ -1,67 +1,160 @@
-# Precio de FREISDOM
+> Reemplaza la versión 1 de este archivo (precio de 900.000 por tres módulos, foco anterior). La v1 queda en el historial de git.
 
-> Las respuestas de precio vienen de **20 compradores simulados**: sirven para escoger qué probar, no son prueba. Los márgenes salen de `numbers.json`, cuyos costos son **estimados** (ver `cfo-sources.md`).
+# Precio de FREISDOM, versión 2: toma física y conciliación de inventarios y activos fijos
 
-## 1. El precio: 900.000 COP al mes por el plan de tres módulos (sin IVA)
+6 de diciembre de 2026. Orden 4 del tablero del CEO (`ceo.md`). Foco aprobado: un solo módulo. Cliente: pyme mediana de Bogotá, construcción primero.
 
-- **Dónde cae en el rango del panel** (`pricing-curve.md`): el rango aceptable va de **~306.000** (por debajo «no puede ser bueno») a **~2.500.000 COP/mes** (por encima casi nadie compra). 900.000 está justo en el punto de indiferencia (~893.000): tantos lo ven como ganga como lo ven caro. La mediana del «es una ganga» fue 700.000 y la de «se empieza a poner caro» 2.000.000.
-- **Contra la competencia** (`competitors.md`): un ERP contable cuesta ~75.000 a ~190.000 COP/mes; una flota de 20 vehículos, 160.000 a 450.000 COP/mes; caja menor por usuario, desde ~US$4. Tres especialistas juntos para una pyme mediana pueden llegar a 500.000–900.000 COP/mes. **A 900.000 FREISDOM solo se justifica si reemplaza varias herramientas y trae la carga de datos y el soporte incluidos.** Como un solo módulo contra un especialista, pierde.
-- **El margen que deja** (herramienta del CFO, con costos estimados):
+**Fuentes:** `ceo.md` (lo aprobado), `competitors-v2.md` y `competitors.csv` (competidores), `cfo.md` y `numbers.json` (márgenes), `pricing-curve-v2.md` y `panel-v2/` (panel SIMULADO del foco anterior). No se corrió un panel nuevo.
 
-| precio por cliente al mes | lo que deja cada cliente | clientes para no perder plata | resultado del año 1 |
-|---:|---:|---:|---:|
-| 450.000 | 193.000 | 59 | −115.914.000 |
-| **900.000** | **643.000** | **18** | **−70.014.000** |
-| 1.500.000 | 1.243.000 | 10 | −8.814.000 |
+## 0. Aviso sobre el panel
 
-A 450.000 harían falta 59 clientes pagando solo para cubrir los costos fijos estimados: con un vendedor eso no se alcanza en años. **Por debajo de ~600.000 por cliente, este negocio no funciona con la estructura actual.**
+El panel de `panel-v2/` es **simulado** (20 compradores). Además se hizo para **otro foco**: un software por módulos (caja menor, legalizaciones, vehículos, producción). No para la toma física de inventarios y activos fijos.
 
-## 2. La escalera
+Su rango fue de ~200.000 a ~900.000 al mes. La indiferencia quedó en ~450.000 **por módulo**. Sirve como pista, no como prueba. No mide lo que una constructora pagaría por un inventario contado y cuadrado. Eso solo lo dicen los 3 pilotos.
 
-| plan | qué incluye | precio COP/mes | por qué subir |
-|---|---|---:|---|
-| **Arranque** | 1 módulo (caja menor y legalizaciones, o vehículos) · hasta 150 activos · carga inicial hecha por FREISDOM | 600.000 | Entrada para quien solo tiene un dolor |
-| **Operación** | 3 módulos · hasta 500 activos · carga inicial · soporte por WhatsApp en horario hábil | 900.000 | Reemplaza 2 o 3 herramientas y el Excel |
-| **Completo** | 6 módulos · activos ilimitados · reunión mensual de revisión de uso | 1.500.000 | Pyme grande con junta que pide informes |
+## 1. El precio
 
-Activos extra: cotizar por bloques. Los tres precios son **sin IVA**; en Colombia el software suele llevar IVA del 19 %: confírmalo con el contador.
+| Concepto | Precio (sin IVA) | Estado |
+|---|---:|---|
+| **Mensualidad** | **600.000 COP** | Aprobado (`ceo.md`) |
+| **Tarifa de arranque, lista** | **1.500.000 COP**, una vez | Aprobado como precio de lista, a probar |
+| Tarifa de arranque, presupuesto | 1.000.000 COP | Lo que usa el CFO, para ser conservador |
 
-## 3. La oferta de apertura
+IVA: el software y el servicio suelen llevar 19 %. **Por confirmar con el contador.**
 
-**Cupos fundadores: los 5 primeros clientes** pagan el plan Operación a 900.000 con el precio congelado 12 meses y la carga de datos gratis. Se acaba con el quinto contrato o el 31 de marzo de 2027, lo que pase primero. No es un descuento sobre un precio inflado: es el precio de lista con dos garantías extra.
+### Por qué 600.000 al mes
 
-## 4. Qué probar con compradores reales
+- **Margen** (`cfo.md`, herramienta del CFO): cada cliente deja **382.000** al mes (64 %). El equilibrio está en **27 clientes**. La rampa llega a 19 al mes 12. El año 1 pierde en todos los escenarios.
+- **Más abajo no da.** Con −10 % el equilibrio sube a 32 clientes. A 450.000 no da (`cfo.md`). Por eso el ~450.000 del panel viejo no se usa como precio.
+- **Contra el panel viejo:** 600.000 cae dentro del rango simulado (200.000 a 900.000). Está arriba de la indiferencia. Es una advertencia, no un veto, porque era otro producto.
+- **Contra la competencia:** ver la tabla de abajo.
 
-- **Precio A: 900.000 vs. precio B: 1.200.000** por el plan Operación, en una página con la tabla publicada y un botón «Quiero un piloto». Se mide cuántas pymes piden el piloto con cada precio.
-- En las llamadas del CRM, la mitad de los prospectos recibe la tabla de precios **antes** de la demo; la otra mitad, como hoy, al final. Si el avance de Contactado a Solución vista sube con la tabla antes, el precio escondido era el freno.
+### Contra los competidores
 
-## 5. Las objeciones de precio del panel (para marketing)
+Solo SmartAssets publica precios. Para comparar uso **4.000 COP por dólar**. Es el supuesto de `competitors-v2.md`, **por verificar** con la TRM del Banco de la República el día de la propuesta.
 
-1. «Aquí me piden hacer un piloto, meter mis datos y poner a alguien cada semana, y solo al final me dicen el precio; eso no lo hago sin saber cuánto vale.» (P004)
-2. «No le pongo horas de mi equipo a algo sin saber si me cabe en el presupuesto, y menos sin un solo cliente que lo respalde.» (P013)
-3. «Una tabla de precios publicada antes del piloto, por módulo y por vehículo o activo, para calcular yo misma cuánto me sale.» (lo que pide P013 para cambiar de opinión)
+| Opción | Primer mes | Cada mes después | Qué incluye | Fuente |
+|---|---:|---:|---|---|
+| **FREISDOM (lista)** | 2.100.000 (1,5 M + 600.000) | 600.000 | Conteo en sitio, carga del Excel, etiquetas, informe conciliado al día 15, cuadre mensual. Sin cambiar de ERP | Este documento |
+| SmartAssets Starter | ~2.744.000 (USD 499 + USD 187) | ~748.000 (USD 187) | Software en la nube. El cliente opera | [planes](https://smartassets.co/planes/) |
+| SmartAssets Starter + servicio de inventario, 300 activos | ~3.932.000 (+ USD 0,99 × 300 = USD 297) | ~748.000 | Lo anterior más inventario y marcación digital | [inventario](https://smartassets.co/inventario/) |
+| Giitic, activos fijos | No publicado | No publicado | Software dentro de su ERP. El cliente cuenta y carga | [planes](https://www.giitic.com/software-activos-fijos/planes) |
+| PwC, Crowe, RCM, INFIS, Proinventarios | Por cotización | No aplica: es una vez al año | Toma física y conciliación. Foto de una vez | `competitors.csv` |
+| Excel + conteo propio | 0 en licencias | 0 en licencias | Horas del almacenista y del contador | `competitors.csv` |
 
-**La conclusión más fuerte del panel no es el número: es que el precio escondido hasta después del piloto espanta.** 19 de las 20 respuestas mencionan que el precio llega tarde o piden conocerlo antes del piloto.
+**Lectura:**
+- FREISDOM queda **por debajo** del plan más barato de SmartAssets, con el conteo y la conciliación incluidos.
+- Las consultoras no publican tarifa. No se puede decir que FREISDOM sea más barato que ellas. Sí se puede decir que ellas hacen la foto y se van.
+- **No es igual con igual.** SmartAssets trae mantenimiento y app. Giitic trae depreciación NIIF. FREISDOM no hace eso. Vende el resultado: contado, etiquetado y cuadrado por otro.
+- SmartAssets tiene dos esquemas de precio en dos sitios. No se sabe cuál está vigente.
+- Pendiente del fundador: cotizar Giitic y SmartAssets como «pyme constructora de Bogotá, ~300 activos y una bodega de obra».
 
-## 6. Lo que cambió al mostrar el precio (re-prueba del panel)
+### Por qué 1.500.000 de arranque
 
-Con la oferta nueva (`pitch.md`), los mismos 20 compradores vieron **precios concretos**, y su rango aceptable bajó mucho (`pricing-curve-v2.md`):
+- La carga y la conciliación toman **~20 horas por cliente** (tesis 10.2, citado en `aval-fondo.md`). A 50.000 COP/h (ESTIMADO en `numbers.json`) son ~1.000.000 de trabajo.
+- **1.000.000 cubre las horas y nada más.** Es el piso. Por debajo, cada arranque pierde plata.
+- **1.500.000 deja ~500.000** para etiquetas QR y traslados a obra. Etiquetas y traslados no tienen cotización real todavía.
+- Queda por debajo del set-up de SmartAssets (~2.000.000, USD 499) y del set-up más el inventario de 300 activos (~3.184.000).
+- Caja (`cfo.md`): con arranque de 1,0 M hacen falta 75,2 M antes de que el negocio se pague solo. Con 1,5 M, 65,7 M.
 
-| punto | precio escondido (v1) | precio publicado (v2) |
+## 2. La escalera (un solo módulo)
+
+Los tres peldaños son **el mismo módulo**. Cambia el tamaño: cuántos activos, cuántas bodegas u obras y cada cuánto se cuenta en sitio. **No se agregan módulos.**
+
+| Peldaño | Para quién | Incluye | Mensual | Arranque |
+|---|---|---|---:|---:|
+| **Una obra** (bueno) | Constructora con una bodega o una obra activa | Hasta 500 activos fijos y 1 bodega u obra. Cuadre mensual contra el Excel del ERP. Informe mensual de diferencias | **600.000** | **1.500.000** |
+| **Varias obras** (mejor) | Constructora con varias obras a la vez | Hasta 1.500 activos y 4 bodegas u obras en Bogotá. Todo lo anterior más un conteo cíclico en sitio cada trimestre | 900.000 (propuesta) | 2.500.000 (propuesta) |
+| **Cierre auditado** (el mejor) | Empresa con revisor fiscal exigente o junta | Hasta 3.000 activos, obras sin límite en Bogotá. Conteo cíclico mensual en sitio. Reunión con el revisor fiscal antes del cierre anual | 1.200.000 (propuesta) | 3.500.000 (propuesta) |
+
+**Por qué subir:**
+- De «Una obra» a «Varias obras»: el material y los equipos se mueven entre obras. Un solo punto de conteo no alcanza.
+- De «Varias obras» a «Cierre auditado»: el revisor fiscal pide evidencia antes del cierre. El cliente no quiere sorpresas en el dictamen.
+
+**Reglas de la escalera:**
+- **Solo «Una obra» está aprobado.** Los otros dos son propuesta. No se venden antes de cerrar los pilotos.
+- Los topes son anchos a propósito. En el panel viejo, cuatro compradores se fueron porque el tope de activos los empujaba a un plan más caro (`pricing.md` v1, sección 6). El cliente típico (~300 activos, una bodega) cabe en el primer peldaño.
+- Si un cliente pasa el tope a mitad de año, no se le sube el precio hasta la renovación.
+- **Margen de los peldaños altos.** La herramienta del CFO da 682.000 por cliente a 900.000 y 982.000 a 1.200.000. Pero usa los mismos costos por cliente que a 600.000. En la vida real, más obras y conteos en sitio cuestan más horas. Hay que medirlo antes de publicar esos precios. Los arranques de 2,5 M y 3,5 M son ESTIMADOS, a escala de las 20 horas del primer peldaño.
+
+## 3. Qué incluye la tarifa de arranque
+
+1. **Carga del Excel.** El cliente exporta de su ERP (Siigo, World Office, SAP B1 u otro) el listado de activos fijos y el inventario de bodega u obra. FREISDOM lo limpia y lo carga. El equipo del cliente no digita.
+2. **Conteo físico en sitio.** FREISDOM cuenta los activos y el inventario de una bodega u obra en Bogotá. Hasta 500 activos.
+3. **Etiquetas QR** para los activos contados (hasta 500). Costo real por cotizar.
+4. **Conciliación libro-físico.** Faltantes, sobrantes, diferencias de ubicación y de custodio.
+5. **Informe del día 15.** Lista de diferencias explicadas. Excel con los ajustes propuestos para que el contador del cliente los registre. Versión para el revisor fiscal.
+
+**No incluye:** avalúos, depreciación NIIF, el registro contable de los ajustes (lo hace el contador del cliente), integración con SAP B1, ni otros módulos.
+
+**El reloj del día 15** arranca cuando el cliente entrega el Excel exportado, da acceso a la bodega u obra y nombra un contacto. El recorrido exacto lo define `/founder-ops` (orden 3, pendiente).
+
+## 4. La garantía del día 15
+
+**Términos:**
+- Si al día 15 FREISDOM no entrega el informe conciliado, **se devuelve el 100 % de la tarifa de arranque**.
+- La primera mensualidad se factura **solo después** de entregar el informe. Si la garantía se activa, el cliente no paga nada.
+- El cliente se queda con el Excel limpio y las etiquetas puestas.
+- No aplica si el cliente no entregó el Excel o el acceso a tiempo. En ese caso el reloj se corre los mismos días.
+
+**Su costo:**
+
+| | Con arranque de 1,0 M | Con arranque de 1,5 M |
 |---|---:|---:|
-| Por debajo «no puede ser bueno» | ~306.000 | ~200.000 |
-| Menor resistencia | ~415.000 | ~255.000 |
-| Indiferencia (ganga = caro) | ~893.000 | ~450.000 |
-| Por encima casi nadie compra | ~2.502.000 | ~900.000 |
+| Plata que se devuelve por cliente | 1.000.000 | 1.500.000 |
+| Horas ya trabajadas que se pierden (~20 h × 50.000, ESTIMADO) | ~1.000.000 | ~1.000.000 |
+| Reserva aprobada (`numbers.json`: 3 × 1,0 M) | 3.000.000 | 3.000.000 |
+| Devoluciones que cubre la reserva | **3** | **2** |
 
-Cuando el precio era abstracto, los compradores aceptaban más; con números en la mano, **900.000 queda en el borde de lo que aceptan**. Y la escalera tuvo un defecto: cuatro compradores (P009, P012, P013, P016) quedaron obligados a subir de plan **por la cantidad de activos, no por los módulos que usan**, y eso los sacó.
+**Ojo:** la reserva se calculó con el arranque de 1,0 M. Al precio de lista cubre solo 2 devoluciones. Para cubrir 3 a 1,5 M hacen falta 4,5 M. Lo decide el CFO (orden 6). No se cambia `numbers.json` desde aquí.
 
-**La tensión que nadie puede esconder:** el panel aguanta ~450.000 por un módulo; el negocio, con los costos fijos estimados, necesita ~900.000 promedio. A 600.000, cada cliente deja 343.000, el equilibrio sube a **33 clientes** y el año 1 pierde ~100,6 millones (herramienta del CFO). **Con esta estructura de costos, el precio que aceptan las pymes no alcanza.** Las salidas: bajar costos fijos en el arranque (el fundador vende y da soporte), o vender a pymes medianas y grandes que paguen el plan Operación.
+## 5. Cupos fundadores
 
-**Precio revisado para probar con compradores reales:**
+- **5 cupos.** Los 3 pilotos de febrero y marzo de 2027 más 2.
+- Se cierran con el quinto contrato o el **31 de marzo de 2027**, lo que pase primero.
+- **Precio:** el de lista (600.000 y 1.500.000). No hay descuento ni precio «antes» inventado.
+- **Lo que ganan:** la mensualidad de 600.000 congelada 12 meses y la garantía del día 15.
+- **Lo que dan:** permiso para publicar el caso (con o sin nombre) y atender una llamada de referencia de otro prospecto.
+- Después del cupo 5 el precio sigue igual, pero sin congelar.
 
-| plan | qué incluye | precio COP/mes |
-|---|---|---:|
-| Arranque | 1 módulo, **sin límite de activos** | 450.000 o 600.000 (probar las dos) |
-| Operación | 3 módulos, sin límite de activos | 900.000 |
-| Completo | 6 módulos y revisión mensual | 1.500.000 |
+## 6. Qué probar en los 3 pilotos
+
+**La pregunta:** ¿una pyme paga 600.000 al mes y 1.500.000 de arranque por este resultado?
+
+**Cómo:**
+- Todos los prospectos ven el precio **antes** de la demo. En el panel viejo, el precio escondido fue la queja más repetida (19 de 20).
+- Se ofrece el arranque a 1.500.000 a todos. Sin negociar caso por caso.
+- Por cada prospecto se anota: vio el precio, dijo sí o no, y la razón en sus palabras.
+- Por cada piloto se mide: horas reales del arranque, costo real de etiquetas y traslados, si se cumplió el día 15 y si pagó la primera mensualidad.
+
+**Regla de decisión** (al 31 de marzo de 2027):
+
+| Resultado | Decisión |
+|---|---|
+| 3 de 3 pagan 600.000 y 1.500.000 | Se mantiene. Se prueba 1.800.000 de arranque con los cupos 4 y 5 |
+| 2 de 3 pagan a esos precios | Se mantiene el precio de lista |
+| 2 o más dicen sí a 600.000 pero no al arranque, por precio | El arranque baja a **1.000.000**. Nunca menos: es el costo de las horas |
+| 2 o más dicen no a los 600.000 al mes | **No se baja a 450.000** (el CFO dice que no da). Se revisa la oferta con `/founder-offer` |
+| Ningún piloto pagado y entregado | Se aplica la regla de salida: no se radica en el Fondo Emprender y se replantea la oferta |
+| Las horas reales del arranque pasan de 30 | 1.000.000 ya no cubre el costo. El arranque de 1.500.000 es el piso |
+
+Tres pilotos son pocos. Esto no es estadística. Es una señal de seguir o parar.
+
+## 7. Objeciones de precio a esperar
+
+Vienen del panel **simulado del foco anterior** (`panel-v2/results.md`). Se usan para preparar respuestas, no como prueba.
+
+1. **«Precio escondido.»** Querían ver el precio antes del piloto. Respuesta: tabla publicada desde la primera llamada.
+2. **«Me empujan al plan caro por el número de activos.»** (P003, P009). Respuesta: topes anchos; el cliente típico cabe en «Una obra».
+3. **«Son 7,2 millones al año por algo que hoy resuelvo con Excel y el contador.»** (P002, P003). Respuesta: el costo de un faltante o de un hallazgo del revisor fiscal, y la garantía del día 15.
+
+## Lo que falta verificar
+
+- Tasa de cambio: 4.000 COP/USD es un supuesto. Verificar con la TRM del día.
+- Cuál esquema de precio de SmartAssets está vigente.
+- Precio de Giitic (cotización pendiente).
+- IVA del servicio (con el contador).
+- Costo real de etiquetas QR y traslados a obra.
+- Horas reales de un arranque (se miden en los pilotos).
+
+**Siguiente:** `/founder-offer` (orden 5) arma la oferta con este precio. `/founder-cfo` (orden 6) decide la reserva de la garantía al precio de lista.

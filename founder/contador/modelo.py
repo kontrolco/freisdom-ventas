@@ -343,6 +343,21 @@ for ms in (1, 7):
     p(f"- Si el fondo llega el mes {ms}: financiación adicional necesaria {cop(r['financiacion'])}.")
 p("")
 
+p("## Conciliación: utilidad operativa del año 1, CFO frente a contador\n")
+y1 = base["anios"][0]
+cfo_y1 = sum((a * (PRECIO - sum(VAR.values())) - FIJO_CFO) for a in RAMPA_Y1)
+rec_arr = RECAUDO_TASA * y1["ing_arr"]
+p("| Paso | Valor |\n|---|---:|")
+p(f"| Utilidad operativa año 1 según el CFO | {cop(cfo_y1)} |")
+p(f"| + Ingresos por arranque (19 clientes nuevos x 1,0 M) | {cop(y1['ing_arr'])} |")
+p(f"| - Recaudo del 3 % sobre el arranque | {cop(-rec_arr)} |")
+p(f"| - Constitución, marca y datos llevados a gasto (Secc. 18) | {cop(-(CONSTITUCION + MARCA + DATOS))} |")
+p(f"| - Depreciación del portátil (Secc. 17, 3 años) | {cop(-y1['dep'])} |")
+p(f"| = Utilidad operativa año 1 según el contador | {cop(y1['ebit'])} |")
+p(f"| Control | {'cuadra' if abs(cfo_y1 + y1['ing_arr'] - rec_arr - 4500000 - y1['dep'] - y1['ebit']) < 1 else 'NO cuadra'} |\n")
+p(f"- De la inversión inicial del CFO ({cop(STARTUP_CFO)}): activo PPE {cop(PORTATIL)}; gasto {cop(CONSTITUCION + MARCA + DATOS)}; efectivo restringido {cop(RESERVA)}.")
+p(f"- Costo de cargar los datos de un cliente nuevo (20 h x 50.000, no está en el CFO): {cop(HORAS_ARRANQUE * TARIFA_HORA)} por cliente; {cop(HORAS_ARRANQUE * TARIFA_HORA * y1['nuevos'])} en el año 1.\n")
+
 p("## Indicadores (base, arranque 1,0 M)\n")
 contrib = PRECIO - sum(VAR.values())
 fijo_y23 = FUNDADOR + 2000000 + CONTADOR_EXT + NUBE_BASE + LICENCIAS + CANAL + WEBINARS + EJECUTIVO
