@@ -1,5 +1,5 @@
 # Tablero del CEO
-Actualizado: 6 de diciembre de 2026
+Actualizado: 6 de diciembre de 2026, fin de la primera jornada
 
 ## Mandato del accionista mayoritario (6 de diciembre de 2026)
 
@@ -28,29 +28,40 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 ## Órdenes
 | # | Orden | Viene de | Responsable | Estado | Resultado |
 |---|---|---|---|---|---|
-| 1 | Escribir el foco en una línea | asamblea 1 | CEO | Hecho | Este tablero |
-| 2 | Estudiar Giitic, SmartAssets y Kiaro: qué hacen, cuánto cobran, en qué gana FREISDOM | asamblea 3; aval 3 | /founder-competitors | Pendiente | |
-| 3 | Recorrido del cliente del minuto 0 al día 15: quién carga, plantilla, horas | asamblea 4–5; aval 4 | /founder-ops | Pendiente | |
-| 4 | Precio de 600.000 con tarifa de arranque | asamblea 6 | /founder-pricing | Pendiente | |
-| 5 | Oferta escrita con el foco nuevo: precio, arranque, garantía con su costo, cupos, nombre | aval 2 | /founder-offer | Pendiente | |
-| 6 | Números con los costos de la tesis y el presupuesto v2 | asamblea 7–8; aval 7 | /founder-cfo | Pendiente | |
-| 7 | Políticas NIIF, estados proyectados, TIR, VPN y payback para el capítulo 11 de la tesis | asamblea 8 | /contador | Pendiente | |
-| 8 | Un solo canal y su costo por cliente | asamblea 9 | /founder-marketing | Pendiente | |
-| 9 | Pilotos, regla de salida y calendario del Fondo Emprender | asamblea 10; aval 5 | /founder-launch | Pendiente | |
-| 10 | Revisión de procesos y regulación | — | /auditoria-interna | Pendiente | |
-| 11 | Recalcular el veredicto | — | /founder-plan | Pendiente | |
+| 1 | Escribir el foco en una línea | asamblea 1 | CEO | Hecho | Este tablero y `hoja-maestra.md` |
+| 2 | Estudiar Giitic, SmartAssets y Kiaro | asamblea 3; aval 3 | /founder-competitors | Hecho | `competitors-v2.md`: Giitic no publica precio y ya hace el software; SmartAssets desde USD 187/mes + USD 499; Kiaro no compite en este foco |
+| 3 | Recorrido del cliente del minuto 0 al día 15 | asamblea 4–5; aval 4 | /founder-ops | Hecho | `ops.md`: 20 h por arranque, 2 arranques al mes, analista hacia 10 clientes |
+| 4 | Precio con tarifa de arranque | asamblea 6 | /founder-pricing | Hecho | `pricing.md`: 600.000 al mes + 1.500.000 de arranque (piso 1.000.000) |
+| 5 | Oferta escrita con el foco nuevo | aval 2 | /founder-offer | Hecho | `offer.md` y `pitch.md`: «Cuadre en 15», 26/40 |
+| 6 | Números con los costos de la tesis | asamblea 7–8; aval 7 | /founder-cfo | Hecho | `cfo.md` v2: equilibrio 27 clientes, caja 67,5 M con arranque de 1,5 M |
+| 7 | NIIF, estados proyectados, TIR, VPN, payback | asamblea 8 | /contador | Hecho | `contador.md`: con salvedades; VPN 20,9 M al 15 %, TIR 31,4 % (años 2 y 3 SUPUESTOS) |
+| 8 | Un solo canal y su costo por cliente | asamblea 9 | /founder-marketing | Hecho | `marketing.md`: contadores y revisores fiscales; ~1,8 M por cliente con horas (SUPUESTO) |
+| 9 | Pilotos, regla de salida, Fondo Emprender | asamblea 10; aval 5 | /founder-launch | Hecho | `launch.md`: pilotos el 3 feb, 17 feb y 3 mar 2027; go/no-go el 31 mar |
+| 10 | Revisión de procesos y regulación | — | /auditoria-interna | Hecho | `auditoria-interna.md`: control deficiente, 11 hallazgos, 13 recomendaciones |
+| 11 | Una sola versión de los parámetros (A5) | auditoría H3 | CEO | Hecho | `hoja-maestra.md`; documentos alineados |
+| 12 | Recalcular el veredicto | — | /founder-plan | Hecho | `business-plan.md`, `summary.md`, `one-pager.md`: «Todavía no» (2 de 4 pruebas) |
+| 13 | Meter en el CFO lo que pidió el contador: arranque y su costo, fondo como pasivo, comisión solo el primer año, IVA e ICA | contador | /founder-cfo | Pendiente | Requiere datos reales de los pilotos |
+| 14 | Términos del programa de referidos sin pago al revisor fiscal de la empresa referida (A6) | auditoría H4 | /founder-marketing | Pendiente | |
 
 ## Te toca a ti (solo una persona puede hacerlo)
-- Corregir el CANVAS de la tesis («piloto ejecutado») y dejar una sola verdad sobre el piloto (asamblea 2).
-- Terminar la ruta emprendedora del SENA y confirmar tu perfil de estudiante para 2027 (aval 1).
-- Llamar a contadores y revisores fiscales, y cerrar los 3 pilotos pagados (aval 5).
-- Cotizar la nube, las etiquetas QR y las pólizas con proveedores reales.
+- **Esta semana:** corregir el CANVAS de la tesis: «piloto interno de validación, sin pago» (A1, antes del 11 dic).
+- **Esta semana:** con el contador externo, decidir quién factura y sacar el RUT (A9, 11 dic).
+- Empezar la ruta emprendedora del SENA y confirmar tu perfil de estudiante para 2027.
+- Del 14 al 18 de diciembre: primer contacto con 30 contadores y revisores fiscales (`launch.md`).
+- Abogado: política de datos, encargo del tratamiento y contrato SaaS con la garantía (A2, A8).
+- Contrato y cesión del código con el desarrollador (A7).
+- Cotizar la nube, las etiquetas QR, las pólizas y la ARL para entrar a obra (A13).
+- Pedir cotización a Giitic y a SmartAssets como comprador.
 
 ## Decisiones que necesito de ti
-- Ninguna por ahora: el mandato cubre las decisiones abiertas. Revisa las marcadas como «elección del CEO».
+1. **¿Con qué plata se paga lo de diciembre a marzo?** Antes del fondo hay gastos (abogado, desarrollador, etiquetas, ruta del SENA) y no hay plata propia. Si el fondo llega el mes 4, el contador calcula que hay que cubrir **43,0 M** antes. Opciones: (a) arrancar solo con lo que pagan los pilotos y tu tiempo, sin salario ni desarrollador hasta el desembolso; (b) un socio o préstamo pequeño por verificar; (c) aplazar los pilotos. La junta pidió que el gasto no empiece antes del desembolso. **Recomendación del CEO: (a).** Fecha: 18 de diciembre.
+2. ¿Aceptas las «elecciones del CEO» de la tabla del mandato (SAP B1 después, 10 clientes antes de otro módulo, webinars trimestrales, recorte condicionado del desarrollador)?
 
 ## Bitácora
 - 6 dic 2026: el accionista aprobó lo dicho en la asamblea. Se crearon las skills auditoria-interna y contador. Se abrió el tablero.
+- 6 dic 2026: órdenes 2 a 10 hechas por las áreas. El CEO alineó las fechas de los pilotos (manda `launch.md`), corrigió quién cuenta en `pricing.md` y subió la reserva de la garantía a 4,5 M. Se recalculó el contador.
+- 6 dic 2026: auditoría interna: control deficiente. El CEO escribió `hoja-maestra.md` (A5) y se alinearon seis documentos.
+- 6 dic 2026: `idea.md` pasó al foco aprobado (la anterior quedó en `idea-v1.md`). Plan recompilado: «Todavía no». Cuadro de control actualizado.
 
 ## Recomendaciones del contador
 - CFO: separar la inversión inicial de 11,0 M en activo (portátil 3,5 M), gasto (4,5 M) y efectivo restringido (reserva 3,0 M). Fuente: `contador.md`.
@@ -61,3 +72,22 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 - CFO: construir los años 2 y 3 con supuestos propios; el escenario del contador (2 clientes netos al mes, ejecutivo desde el mes 13) da VPN de 21,8 M al 15 % y 7,9 M al 25 %, TIR del 32,8 %, todo SUPUESTO.
 - CFO: agregar IVA, ICA, arriendo si hay coworking, pólizas y etiquetas QR. No usar los 300 clientes del año 3 de la tesis.
 - Revisor fiscal: confirmar tarifa de renta (se usó 35 %), tratamiento del arranque y de la subvención, y el riesgo laboral del desarrollador.
+
+## Recomendaciones de auditoría interna
+Fuente: `founder/auditoria-interna.md` (6 dic 2026). Opinión: **control deficiente**. La auditoría no corrige: cada responsable corrige y la auditoría verifica en la siguiente revisión.
+
+| # | Recomendación | Hallazgo | Responsable | Fecha | Estado |
+|---|---|---|---|---|---|
+| A1 | Corregir el CANVAS: «piloto interno de validación, sin pago; 3 pilotos pagados programados feb–mar 2027». Quitar «plataforma desplegada» si no hay cliente operando. Guardar soporte del piloto interno | H1 | Fundador | 11 dic 2026 | Pendiente |
+| A2 | Política de tratamiento, aviso de privacidad y acuerdo de encargo revisados por abogado, antes de cargar datos reales | H2 | Fundador · abogado | 15 ene 2027 | Pendiente |
+| A3 | Versionar el esquema del producto y probar por escrito que una empresa no ve los datos de otra (RLS por empresa) | H2 | Desarrollador | 15 ene 2027 | Pendiente |
+| A4 | CRM en un proyecto de Supabase separado; confirmar que `07` y `09` están aplicados; campo de fuente y fecha de la autorización del referido; sacar el correo personal del código | H2 | Desarrollador · Fundador | 15 ene 2027 | Pendiente |
+| A5 | Hoja maestra de parámetros (alcance, precio, fechas, garantía, reserva, comisión) y corregir cada documento contra ella, incluido `brand.md` | H3 | CEO · cada skill en su archivo | 18 dic 2026 | Hecho (`hoja-maestra.md`) |
+| A6 | Términos escritos del programa de referidos: nada de valor al revisor fiscal de la empresa referida; declaración del referidor; revelación firmada de la comisión del contador; el contador de FREISDOM no cobra comisión | H4 | /founder-marketing · abogado · contador externo | 15 ene 2027 | Pendiente |
+| A7 | Contrato escrito del desarrollador (por entregables o laboral, según el abogado), cesión de derechos del código, confidencialidad, accesos a nombre de la empresa, verificación mensual de aportes; confirmar titularidad del registro DNDA | H5 | Fundador · abogado | 18 dic 2026 | Pendiente |
+| A8 | Contrato SaaS con anexos de alcance, garantía y datos; aceptación electrónica registrada; ningún pago sin aceptación | H6 | Fundador · /founder-offer · abogado | 22 ene 2027 | Pendiente |
+| A9 | Decidir la entidad que factura; RUT; factura electrónica de prueba; concepto escrito de IVA, ICA y retenciones; procedimiento de nota crédito para la garantía | H7 | Contador externo · Fundador | 11 dic 2026 (entidad) · 15 ene 2027 (factura) | Pendiente |
+| A10 | Un solo presupuesto oficial para el fondo; libro de soportes desde hoy; ficha de cada indicador; confirmar en los términos 2027 gastos previos, autoempleo, SaaS y Tecnoparque | H8 | /founder-cfo · /contador · /founder-plan · Fundador | 22 ene 2027 | Pendiente |
+| A11 | Actualizar este tablero cada semana con estado real; constituir la SAS y llevar libro de actas; aclarar si hay revisor fiscal o solo contador; revisión mensual del contador externo a pagos y facturas | H9 | CEO · Fundador · contador externo | 11 dic 2026 | Pendiente |
+| A12 | Ajustar etapas del CRM al proceso aprobado (precio antes de la demo, piloto pagado); decir «sin señal» y nombrar ERP solo después del ensayo; comparaciones solo con fuente verificada | H10 | Fundador · /founder-marketing | 29 ene 2027 | Pendiente |
+| A13 | ARL vigente para entrar a obra, SG-SST mínimo y decisión sobre las tres pólizas | H11 | Fundador · contador externo | 29 ene 2027 | Pendiente |

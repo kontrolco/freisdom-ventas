@@ -19,15 +19,15 @@ Convenciones:
 ## 1. Recorrido del cliente, del minuto 0 al día 30
 
 ### Alcance de un arranque (SUPUESTO, se ajusta en los pilotos)
-- Hasta 3 sedes u obras en Bogotá.
-- Hasta 1.500 activos fijos y 3.000 referencias de inventario.
+- Hasta 500 activos fijos y el inventario de 1 bodega u obra en Bogotá (peldaño «Una obra»).
+- Si las referencias de inventario pasan de 3.000, se cotiza aparte.
 - Una fecha de corte contable.
 - Si el cliente tiene más, se parte en dos arranques o se cotiza aparte. Se dice antes de firmar.
 
 ### Minuto 0: los primeros 5 minutos
 El cliente dijo que sí y pagó el arranque. En menos de 5 minutos recibe, por correo y por WhatsApp:
 1. Un mensaje con nombre propio: «Soy [fundador]. Yo llevo tu arranque».
-2. **Su fecha del día 15, escrita.** Ejemplo: «Tu entrega es el 17 de febrero».
+2. **Su fecha del día 15, escrita.** Ejemplo: «Tu entrega es el 18 de febrero».
 3. Las dos plantillas de Excel (inventario y activos fijos) y un enlace seguro para subirlas. Nada por WhatsApp.
 4. Una lista de una página: qué necesitamos de ti y qué día.
 5. Tres horarios para la reunión de arranque (día 1).
@@ -43,7 +43,7 @@ Lo que el cliente siente: «ya empezó, y sé cuándo termina».
   - **Quién cuenta y qué días** (calendario firmado).
   - Si se congelan los movimientos durante el conteo o se anotan aparte.
 - El cliente sube lo que ya tiene: el auxiliar de inventarios, el listado de activos fijos y el balance de prueba a la fecha de corte. **No digita nada nuevo.** Si su ERP exporta otro formato, lo mandamos así y nosotros lo pasamos a la plantilla.
-- **El reloj de la garantía corre desde que llegan los archivos completos.** Si llegan tarde, el día 15 se corre los mismos días, por escrito.
+- **El reloj de la garantía corre desde que llegan los archivos completos y el acceso a la bodega u obra.** Si los archivos, el acceso o el conteo del cliente llegan tarde, el día 15 se corre los mismos días, por escrito.
 
 ### Días 2 y 3: carga
 Lo hace FREISDOM. El cliente no hace nada.
@@ -229,7 +229,7 @@ Arranques al mes = (42 − clientes activos) ÷ 15,5
 
 - **Capacidad: 2 arranques al mes, uno por quincena,** hasta unos 11 clientes activos. Así nunca hay dos conteos en sitio a la vez.
 - **El cuello de botella es el fundador,** no el desarrollador. Para el desarrollador, 2 arranques más el soporte de 11 clientes son unas 20 h al mes: el 13 % de 160 h, o el 25 % si baja a medio tiempo en el mes 7.
-- **Pilotos (feb–mar 2027):** 3 pilotos a unas 30 h cada uno caben en dos meses (84 h libres), pero justo. Uno el 1 de febrero, otro el 15 de febrero, otro el 1 de marzo.
+- **Pilotos (feb–mar 2027):** 3 pilotos a unas 30 h cada uno caben en dos meses (84 h libres), pero justo. Uno el 3 de febrero, otro el 17 de febrero, otro el 3 de marzo (día 15: 18 de febrero, 4 de marzo y 18 de marzo).
 
 ### Cuándo contratar un analista de implementación
 Se contrata cuando pase **cualquiera** de estas tres cosas:
@@ -340,7 +340,7 @@ No hay precios aquí a propósito. Cada uno se cotiza con al menos dos proveedor
 
 - ¿Cuántas horas toma de verdad cada paso? Medir con cronómetro en los 3 pilotos.
 - ¿Cuántos activos y referencias por hora cuenta una pareja en obra?
-- ¿El alcance de 3 sedes, 1.500 activos y 3.000 referencias es el correcto para una pyme mediana de construcción?
+- ¿El alcance de 500 activos y 1 bodega u obra (más de 3.000 referencias se cotiza aparte) es el correcto para una pyme mediana de construcción?
 - ¿Cuánto cuestan la nube, las etiquetas, la impresión y las pólizas? (sección 4)
 - ¿Los revisores fiscales del canal aceptan el informe como evidencia?
 - ¿Qué porcentaje renueva el día 30?

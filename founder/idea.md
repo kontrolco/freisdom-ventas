@@ -1,14 +1,13 @@
-# FREISDOM
+# FREISDOM «Cuadre en 15»
 
-> Escrito a partir del repositorio `freisdom-ventas` (README, `docs/proceso.html`, `lib/reglas.js`, `sql/`). Lo que no aparece ahí queda marcado como **no definido**; nada se inventó.
+> Versión 2 (6 de diciembre de 2026), con el foco que aprobó el accionista después de la asamblea. La versión 1, escrita desde el repositorio de ventas con seis módulos, está en `idea-v1.md`. Los valores oficiales están en `hoja-maestra.md`.
 
-- **Qué es:** un software de control administrativo y operativo para empresas, por módulos: caja menor, legalizaciones (de gastos), producción, proyectos, equipos y móviles (vehículos/flota). El cliente carga sus "activos" (equipos, vehículos, etc.) y los controla desde el sistema.
-- **Para quién:** pymes colombianas (ejemplos usados en el proceso: ferreterías, distribuidoras, panaderías, transportadoras, textileras, lácteos, metalmecánicas, plásticos, constructoras, clínicas veterinarias), con entre ~100 y ~900 activos, que hoy controlan con Excel, papel, otro software o nada. Quien decide suele ser el dueño, gerente o director administrativo.
-- **Qué vende y a qué precio:** licencia/suscripción del software por módulos. **El precio no está definido**: no existe lista de precios. En los datos de ejemplo aparecen dos negocios cotizados en $14.800.000 y $9.600.000 COP, pero son datos inventados de prueba, no precios reales.
-- **Dónde y cómo:** venta directa B2B en Colombia (los teléfonos y nombres son colombianos). Proceso de 5 etapas: Contactado (2 días) → Necesidad conocida (3) → Solución vista, con demo usando los datos del cliente (5) → Piloto activo de 15 días con sus propios datos → Cotizado (7) → Ganado/Perdido. El software se entrega en línea.
+- **Qué es:** un SaaS de un solo módulo para la toma física y la conciliación libro-físico de inventarios y activos fijos. El personal del cliente cuenta en parejas con su celular (QR o código de barras); FREISDOM limpia y carga el Excel que exporta su ERP, concilia y entrega el día 15 un informe de diferencias que el revisor fiscal puede usar.
+- **Para quién:** pymes medianas de Bogotá, primero de construcción, que acaban de tener un faltante, un hallazgo del revisor fiscal o un cierre doloroso. Decide el gerente administrativo y financiero; el contador o el revisor fiscal recomienda.
+- **Qué vende y a qué precio:** 600.000 COP al mes por cliente, mes a mes, más una tarifa de arranque de 1.500.000 (piso 1.000.000). Garantía: si el día 15 no hay informe, se devuelve el arranque.
+- **Dónde y cómo:** Bogotá. Llega por contadores y revisores fiscales (comisión de referido del 10 % del primer año, nunca al revisor fiscal de la empresa referida). Se entrega en línea, con importación y exportación de Excel.
 - **Presupuesto y restricciones:**
-  - Hoy hay **un solo vendedor**.
-  - Meta: **10 cierres al mes** → 129 contactos nuevos al mes → 6 al día, suponiendo 60 % de conversión en cada paso (supuesto, no medido).
-  - Ninguna conversión ni plazo está medido; no hay valor promedio de un negocio.
-  - Todo el proceso salió de **un solo piloto interno**, presentado por la misma persona que lo vende. Ningún cliente externo ha pagado todavía.
-  - Presupuesto de lanzamiento, costos y equipo: **no definidos**.
+  - El fundador no tiene plata propia. Busca capital semilla del Fondo Emprender del SENA (≈ 73,5 M, por verificar), después de 3 pilotos pagados.
+  - Equipo del año 1: el fundador a medio tiempo, un desarrollador por prestación de servicios y un contador externo (tesis 9.2).
+  - Capacidad: 2 arranques al mes. Hace falta un analista de implementación hacia los 10 clientes.
+  - Ningún cliente externo ha pagado todavía. Lo que hubo fue un piloto interno.

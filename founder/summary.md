@@ -1,23 +1,22 @@
-# Resumen
+# Resumen: FREISDOM «Cuadre en 15»
 
-**Veredicto: TODAVÍA NO (Not yet).** Lo calcula `compile.py` a partir de los números; no está escrito a mano. Fallan dos de cuatro pruebas:
+6 de diciembre de 2026. Versión 2, con el foco que aprobó el accionista. Los valores oficiales están en `hoja-maestra.md`.
 
-- ✗ **El año 1 pierde ~70,0 millones COP** en la operación, con costos estimados y una rampa de 0 a 19 clientes.
-- ✗ **Muy pocos compradores simulados compran:** 1 de 20 (5 %) con la oferta original y 3 de 20 (15 %) con la nueva; la barra es 25 %.
-- ✓ Cada cliente deja 643.000 COP al mes (71 %) antes de los costos fijos.
-- ✓ El equilibrio (18 clientes) cabe en la capacidad estimada (60).
+**Qué es.** FREISDOM cuenta y concilia el inventario y los activos fijos de una pyme mediana de Bogotá contra su contabilidad, en 15 días y sin que su gente digite. Lo hace con el personal del cliente y una app en el celular. Es para la empresa que acaba de tener un faltante, un hallazgo del revisor fiscal o un cierre doloroso. Primero, construcción.
 
-**Qué tiene que cambiar, y qué paso lo cambia:** conseguir **3 clientes externos que paguen** (`/founder-launch`); con sus números reales, reemplazar los costos estimados y la rampa (`/founder-cfo`); y resolver la tensión de precio, porque las pymes aceptan ~450.000 por un módulo y el negocio necesita ~900.000 promedio (`/founder-pricing`).
+**Veredicto (calculado): Todavía no.** Pasan 2 de 4 pruebas:
+- Cada cliente deja **382.000** de los 600.000 al mes (64 %). Pasa.
+- El **año 1 pierde 83,5 M** en operación, sin contar las tarifas de arranque. Falla.
+- El **equilibrio es de 27 clientes**, dentro de la capacidad de 60 con un analista. Pasa. Con el equipo actual caben unos 11.
+- El **panel simulado** compró al 5 % (15 % con la oferta de entonces), pero era otro foco. Falla, y no cuenta como prueba del producto nuevo.
 
-**Qué es:** FREISDOM es un software en línea para que las pymes colombianas controlen caja menor, legalización de gastos, equipos y vehículos sin Excel. Es para dueños y gerentes de pymes de 100 a 600 activos, y entra primero por las que **acaban de tener un faltante o un problema de control**.
+**Dónde coinciden y dónde no.** La junta, en dos sesiones, pidió un solo módulo, un precio publicado y 3 pilotos pagados antes de pedir plata. Dio su aval al Fondo Emprender con condiciones. No se puso de acuerdo en SAP B1, en el ritmo del desarrollador ni en cuánto cobrar de arranque. Las cifras a 3 años (VPN de 20,9 M al 15 %, TIR de 31,4 %, payback en el mes 32) dependen de años 2 y 3 supuestos y de cobrar el arranque. Sin el arranque, o con el precio un 10 % más bajo, el VPN da negativo.
 
-**En qué coinciden la junta y el panel:** el problema es real, pero **nadie confía en un software sin clientes**. La confianza fue el primer motivo para no comprar en las dos pruebas del panel, y los tres miembros de la junta pidieron clientes externos que paguen. También coinciden en el foco: un módulo y un tipo de cliente primero.
-**En qué difieren:** la junta veía el piloto con datos del cliente como la mayor barrera; con la carga hecha por FREISDOM, esa objeción desapareció del panel. Lo que el panel agregó y la junta no vio: **el precio publicado espanta a las pymes pequeñas**.
+**El riesgo más grande.** Que nadie pague. La confianza es la primera objeción, y hoy no hay un solo cliente externo. Lo segundo: la auditoría interna encontró el control **deficiente**. Faltan la política de datos, los contratos y una sola verdad sobre el piloto. El CANVAS de la tesis dice «piloto ejecutado» y no lo hubo.
 
-**El riesgo más grande:** que no haya un primer cliente externo que pague. **Qué se hace:** la prueba de 3 pilotos pagados con el grupo «apagando incendios» (`launch.md`), antes de gastar más.
+**Lo que se necesita para empezar.** Con el arranque de lista, 67,5 M de caja antes de que el negocio se pague solo. El capital semilla posible es de unos 73,5 M (42 SMMLV, por verificar), pero llega tarde: hay que cubrir unos 43 M antes del desembolso, y no hay plata propia. La primera prueba son 3 pilotos pagados: el 3 de febrero, el 17 de febrero y el 3 de marzo de 2027. El 31 de marzo se decide si se radica en el fondo.
 
-**Lo que hace falta para arrancar:** con los costos estimados, **~88,4 millones COP** de caja antes de que el negocio se pague solo. Con costos reales más bajos (por ejemplo, sin el vendedor en el arranque) esa cifra baja: hay que volver a correrla.
+**Lo único que hay que hacer esta semana.** Corregir el CANVAS de la tesis y, del 14 al 18 de diciembre, llamar a los primeros 30 contadores y revisores fiscales.
 
-**Lo único que hay que hacer esta semana:** escribir la lista de 20 pymes que hayan tenido un faltante o un problema de control reciente y llamar a las 5 primeras con la tabla de precios en la mano.
-
-> El panel es de compradores simulados y los números son proyecciones con costos estimados: los clientes reales y las cotizaciones reales los confirman. No es asesoría financiera, legal ni tributaria.
+---
+*Compradores simulados y proyecciones con costos parcialmente estimados: los pilotos y las cotizaciones reales los confirman. No es asesoría financiera, legal ni tributaria.*

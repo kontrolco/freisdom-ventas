@@ -32,19 +32,19 @@ CONTADOR_EXT = 800000
 NUBE_BASE = 500000
 LICENCIAS = 200000
 CANAL = 500000
-WEBINARS = 75000
+WEBINARS = 100000                                    # 4 al año (corregido)
 CASOS = 125000                                       # 1,5 M una vez, repartido en el año 1
 EJECUTIVO = 3060085                                  # tesis 9.2, SUPUESTO desde el mes 13
 FIJO_CFO = sum(v["cost"] for v in N["fixed_monthly"])
-assert FIJO_CFO == 10180600
+assert FIJO_CFO == 10205600
 
 PORTATIL = 3500000                                   # Sección 17
 CONSTITUCION = 1500000                               # Sección 18 -> gasto
 MARCA = 1500000                                      # Sección 18 -> gasto (por verificar)
 DATOS = 1500000                                      # Sección 18 -> gasto
-RESERVA = 3000000                                    # efectivo restringido, no gasto
+RESERVA = 4500000                                    # efectivo restringido, no gasto
 STARTUP_CFO = sum(v["cost"] for v in N["startup"])
-assert STARTUP_CFO == PORTATIL + CONSTITUCION + MARCA + DATOS + RESERVA == 11000000
+assert STARTUP_CFO == PORTATIL + CONSTITUCION + MARCA + DATOS + RESERVA == 12500000
 
 VIDA_PORTATIL_MESES = 36                             # SUPUESTO: 3 años, línea recta
 SMMLV_2026 = 1750905
@@ -148,7 +148,7 @@ def correr(arranque=1000000, subvencion=True, mes_subvencion=4,
             flujo -= anios[(mes - 16) // 12]["impuesto"]
         caja += flujo
         caja_serie.append(caja)
-    # la reserva de 3 M debe estar siempre en caja (efectivo restringido)
+    # la reserva de 4,5 M debe estar siempre en caja (efectivo restringido)
     financiacion = max(0.0, max(RESERVA - c for c in caja_serie))
     mes_peor = caja_serie.index(min(caja_serie)) + 1
 
@@ -326,7 +326,7 @@ p("## Caja: con y sin capital semilla (arranque 1,0 M)\n")
 p("| Mes | Caja acumulada sin fondo | Caja acumulada con fondo (mes 4) |\n|---:|---:|---:|")
 for mes in (1, 3, 4, 6, 9, 12, 15, 18, 24, 30, 36):
     p(f"| {mes} | {cop(base_sin['caja'][mes - 1])} | {cop(base['caja'][mes - 1])} |")
-p(f"\n- Financiación necesaria (incluye mantener la reserva de 3 M): sin fondo {cop(base_sin['financiacion'])}; con fondo {cop(base['financiacion'])}.")
+p(f"\n- Financiación necesaria (incluye mantener la reserva de 4,5 M): sin fondo {cop(base_sin['financiacion'])}; con fondo {cop(base['financiacion'])}.")
 p(f"- Peor mes de caja: sin fondo mes {base_sin['mes_peor_caja']}; con fondo mes {base['mes_peor_caja']}.")
 mins_y1 = min(base_sin["caja"][:12])
 p(f"- Caja mínima del año 1 sin fondo: {cop(mins_y1)}.\n")

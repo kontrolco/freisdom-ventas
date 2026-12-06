@@ -42,11 +42,11 @@ Para: gerente administrativo-financiero o dueño de una constructora mediana de 
 - La primera mensualidad se cobra solo después de la entrega.
 
 **Garantía del día 15**
-Si el día 15 no te entregamos el informe, te devolvemos el 100 % del arranque. No pagas mensualidad. Te quedas con el Excel limpio y las etiquetas puestas. El reloj corre desde que nos llegan tus archivos completos. Si tus datos o tu conteo se demoran, la fecha se corre esos mismos días, por escrito.
+Si el día 15 no te entregamos los 6 puntos del informe, te devolvemos el 100 % del arranque. No pagas mensualidad. Te quedas con el Excel limpio y las etiquetas puestas. El reloj corre desde que nos llegan tus archivos completos y el acceso a tu bodega u obra. Si tus archivos, el acceso o tu conteo se demoran, la fecha se corre esos mismos días, por escrito.
 
 **5 cupos fundadores**
 - Solo hacemos **2 arranques al mes**, uno por quincena. Es lo que podemos cumplir bien.
-- Fechas de arranque: 1 feb, 15 feb, 1 mar, 1 abr y 15 abr de 2027.
+- Fechas de arranque: 3 feb, 17 feb, 3 mar, 1 abr y 15 abr de 2027 (entregas del día 15: 18 feb, 4 mar y 18 mar para los pilotos).
 - Se firman hasta el **31 de marzo de 2027** o hasta el quinto contrato.
 - Los fundadores congelan los 600.000 por 12 meses. A cambio, nos dejan contar su caso y atender una llamada de otro prospecto.
 

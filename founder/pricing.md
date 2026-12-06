@@ -35,7 +35,7 @@ Solo SmartAssets publica precios. Para comparar uso **4.000 COP por dólar**. Es
 
 | Opción | Primer mes | Cada mes después | Qué incluye | Fuente |
 |---|---:|---:|---|---|
-| **FREISDOM (lista)** | 2.100.000 (1,5 M + 600.000) | 600.000 | Conteo en sitio, carga del Excel, etiquetas, informe conciliado al día 15, cuadre mensual. Sin cambiar de ERP | Este documento |
+| **FREISDOM (lista)** | 2.100.000 (1,5 M + 600.000) | 600.000 | Carga del Excel, etiquetas, app para que el personal del cliente cuente (el fundador acompaña el primer conteo), informe del día 15, cuadre mensual. Sin cambiar de ERP | Este documento |
 | SmartAssets Starter | ~2.744.000 (USD 499 + USD 187) | ~748.000 (USD 187) | Software en la nube. El cliente opera | [planes](https://smartassets.co/planes/) |
 | SmartAssets Starter + servicio de inventario, 300 activos | ~3.932.000 (+ USD 0,99 × 300 = USD 297) | ~748.000 | Lo anterior más inventario y marcación digital | [inventario](https://smartassets.co/inventario/) |
 | Giitic, activos fijos | No publicado | No publicado | Software dentro de su ERP. El cliente cuenta y carga | [planes](https://www.giitic.com/software-activos-fijos/planes) |
@@ -55,7 +55,7 @@ Solo SmartAssets publica precios. Para comparar uso **4.000 COP por dólar**. Es
 - **1.000.000 cubre las horas y nada más.** Es el piso. Por debajo, cada arranque pierde plata.
 - **1.500.000 deja ~500.000** para etiquetas QR y traslados a obra. Etiquetas y traslados no tienen cotización real todavía.
 - Queda por debajo del set-up de SmartAssets (~2.000.000, USD 499) y del set-up más el inventario de 300 activos (~3.184.000).
-- Caja (`cfo.md`): con arranque de 1,0 M hacen falta 75,2 M antes de que el negocio se pague solo. Con 1,5 M, 65,7 M.
+- Caja (`cfo.md`): con arranque de 1,0 M hacen falta 77,0 M antes de que el negocio se pague solo. Con 1,5 M, 67,5 M.
 
 ## 2. La escalera (un solo módulo)
 
@@ -87,15 +87,15 @@ Los tres peldaños son **el mismo módulo**. Cambia el tamaño: cuántos activos
 
 **No incluye:** avalúos, depreciación NIIF, el registro contable de los ajustes (lo hace el contador del cliente), integración con SAP B1, ni otros módulos.
 
-**El reloj del día 15** arranca cuando el cliente entrega el Excel exportado, da acceso a la bodega u obra y nombra un contacto. El recorrido exacto está en `ops.md`.
+**El reloj del día 15** arranca cuando el cliente entrega los archivos completos, da acceso a la bodega u obra y nombra un contacto. El recorrido exacto está en `ops.md`.
 
 ## 4. La garantía del día 15
 
 **Términos:**
-- Si al día 15 FREISDOM no entrega el informe conciliado, **se devuelve el 100 % de la tarifa de arranque**.
+- Si al día 15 FREISDOM no entrega los 6 puntos del informe (`offer.md`), **se devuelve el 100 % de la tarifa de arranque**.
 - La primera mensualidad se factura **solo después** de entregar el informe. Si la garantía se activa, el cliente no paga nada.
 - El cliente se queda con el Excel limpio y las etiquetas puestas.
-- No aplica si el cliente no entregó el Excel o el acceso a tiempo. En ese caso el reloj se corre los mismos días.
+- El reloj corre desde que llegan los archivos completos y el acceso a la bodega u obra. Si los archivos, el acceso o el conteo del cliente llegan tarde, el día 15 se corre los mismos días, por escrito.
 
 **Su costo:**
 
@@ -103,10 +103,10 @@ Los tres peldaños son **el mismo módulo**. Cambia el tamaño: cuántos activos
 |---|---:|---:|
 | Plata que se devuelve por cliente | 1.000.000 | 1.500.000 |
 | Horas ya trabajadas que se pierden (~20 h × 50.000, ESTIMADO) | ~1.000.000 | ~1.000.000 |
-| Reserva aprobada (`numbers.json`: 3 × 1,0 M) | 3.000.000 | 3.000.000 |
-| Devoluciones que cubre la reserva | **3** | **2** |
+| Reserva aprobada (`numbers.json`: 3 × 1,5 M) | 4.500.000 | 4.500.000 |
+| Devoluciones que cubre la reserva | **4** | **3** |
 
-**Ojo:** la reserva se calculó con el arranque de 1,0 M. Al precio de lista cubre solo 2 devoluciones. Para cubrir 3 a 1,5 M hacen falta 4,5 M. Lo decide el CFO (orden 6). No se cambia `numbers.json` desde aquí.
+**Reserva:** 4.500.000 en `numbers.json` (3 devoluciones de 1,5 M), según la hoja maestra.
 
 ## 5. Cupos fundadores
 

@@ -43,7 +43,7 @@ Tres versiones:
    Evidencia: el hueco del mapa (`competitors-v2.md` §2 y §4); las compras simuladas citan un faltante reciente y la carga hecha por otro.
 2. *Para el contador que cada cierre cuadra inventarios y activos a mano, FREISDOM le entrega el informe de diferencias libro-físico listo en 15 días.*
    Evidencia: el canal elegido. Pero vende al contador, no al que paga.
-3. *La toma física que no se repite cada año: contamos una vez y te mantenemos cuadrado.*
+3. *La toma física que no se repite cada año: tu gente cuenta una vez con nuestra app y te mantenemos cuadrado.*
    Evidencia: la debilidad de las consultoras. Pero no habla del dolor de hoy (el hallazgo).
 
 **Línea corta para hablar:** «Las consultoras te cuentan una vez y se van. Giitic te da el software y te toca contar a ti. Nosotros contamos contigo, cuadramos con tu contabilidad en 15 días y te mantenemos cuadrado cada mes.»
@@ -126,9 +126,9 @@ Tres versiones:
 
 | Semana | Contactos nuevos al canal | Reuniones con el canal | Diagnósticos | Pilotos pagados (acumulado) |
 |---|---:|---:|---:|---:|
-| 1–5 feb | 10 | 4 | 0 | 0 |
-| 8–12 feb | 10 | 4 | 2 | 1 |
-| 15–19 feb | 10 | 4 | 2 | 1 |
+| 1–5 feb | 10 | 4 | 0 | 1 |
+| 8–12 feb | 10 | 4 | 2 | 2 |
+| 15–19 feb | 10 | 4 | 2 | 2 |
 | 22–26 feb | 10 | 4 | 2 | 3 |
 | **Total** | **40** | **16** | **6** | **3** |
 
@@ -144,20 +144,19 @@ Tres versiones:
 | Fecha | Qué hace el fundador | Mensaje (sección 5) |
 |---|---|---|
 | Lun 1 feb | 10 llamadas o WhatsApp personales a contadores que atienden constructoras. Pedir 30 minutos | Gancho 1 |
-| Mar 2 – vie 5 feb | 4 reuniones con el canal (café o videollamada). Mostrar el informe de ejemplo. Preguntar: «¿qué cliente tuyo tiene hoy diferencias libro-físico?» | Ganchos 1, 2, 3 |
+| Mar 2 – vie 5 feb | Piloto 1: día 0 (mié 3 feb) y reunión de arranque (jue 4 feb). 4 reuniones con el canal (café o videollamada). Mostrar el informe de ejemplo. Preguntar: «¿qué cliente tuyo tiene hoy diferencias libro-físico?» | Ganchos 1, 2, 3 |
 | Jue 4 feb | Invitación personal al webinar del 25 de febrero a los contactados | Gancho 9 |
 | Vie 5 feb | Revisión semanal: contactos, reuniones, referidos | — |
-| Lun 8 feb | 10 contactos nuevos. Seguimiento a los de la semana 1 | Gancho 1 |
+| Lun 8 feb | Piloto 1, día 5: acompañamiento en sitio del primer conteo. 10 contactos nuevos. Seguimiento a los de la semana 1 | Gancho 1 |
 | Mar 9 – jue 11 feb | 4 reuniones con el canal. 2 diagnósticos con las primeras empresas referidas | Ganchos 4, 5, 6 |
-| **Vie 12 feb** | **Fecha límite para cobrar el arranque del piloto 1.** Revisión semanal | Gancho 10 |
+| **Vie 12 feb** | **Fecha límite para cobrar el arranque del piloto 2**, con fecha 17 de febrero escrita. Revisión semanal | Gancho 10 |
 | Lun 15 feb | 10 contactos nuevos. (El piloto 1 va por su día 12; entrega el 18 de febrero) | Gancho 2 |
-| Mar 16 – jue 18 feb | Piloto 1: reunión de arranque, cuadre del libro. 4 reuniones con el canal. 2 diagnósticos | Ganchos 5, 7, 8 |
+| Mar 16 – jue 18 feb | Piloto 1: borrador (mié 17 feb) y entrega del día 15 (jue 18 feb). Piloto 2: día 0 (mié 17 feb) y reunión de arranque (jue 18 feb). 4 reuniones con el canal. 2 diagnósticos | Ganchos 5, 7, 8 |
 | Vie 19 feb | Propuestas escritas a los diagnósticos. Revisión semanal | Gancho 10 |
-| Sáb 20 feb | Piloto 1, día 5: acompañamiento en sitio del primer conteo (si la obra trabaja; si no, lunes 22) | — |
-| Lun 22 feb | 10 contactos nuevos. Seguimiento a las propuestas | Gancho 3 |
+| Lun 22 feb | Piloto 2, día 5: acompañamiento en sitio del primer conteo. 10 contactos nuevos. Seguimiento a las propuestas | Gancho 3 |
 | Mar 23 – mié 24 feb | 4 reuniones con el canal. 2 diagnósticos | Ganchos 6, 7 |
 | **Jue 25 feb** | **Webinar 1** para contadores y revisores: «Toma física y conciliación libro-físico en el cierre de 2026: qué revisar antes de la asamblea». Contenido técnico, sin venta dura, sin casos (no hay) | Gancho 9 |
-| **Vie 26 feb** | **Fecha límite para cobrar los arranques de los pilotos 2 y 3**, con fechas 17 de febrero y 3 de marzo escritas. Revisión del mes | Gancho 10 |
+| **Vie 26 feb** | **Fecha límite para cobrar el arranque del piloto 3**, con fecha 3 de marzo escrita. Revisión del mes | Gancho 10 |
 | Sáb 27 – dom 28 feb | Agradecer a cada contador que refirió (llamada personal). Anotar cada «no» y por qué | — |
 
 **Cuando no haya nada nuevo que decir:** volver con los contadores a mostrar el proceso real. Cómo se ve el cuadre del libro contra el balance. Cómo es un conteo ciego. Con datos de ejemplo, marcados.
@@ -176,7 +175,7 @@ Cada uno responde una objeción. «Al canal» = lo dice el fundador al contador 
 | 2 | «No tengo gente para cargar cientos de activos» | A la empresa | «No digitas nada. Mandas el auxiliar y el listado que ya exporta tu sistema. Nosotros cargamos.» |
 | 3 | «Nadie conocido lo usa» (la principal del panel) | A la empresa | «Somos nuevos. Por eso solo tomamos 3 empresas en febrero y tu contador está en cada reunión.» |
 | 4 | «Ya tengo Excel y mi ERP» | A la empresa | «No cambias de sistema. Entra Excel, sale Excel. Tu ERP sigue igual.» |
-| 5 | «Ya pagué una toma física y al año volvió el faltante» | A la empresa | «Una consultora cuenta una vez y se va. Nosotros contamos y te mantenemos cuadrado cada mes.» |
+| 5 | «Ya pagué una toma física y al año volvió el faltante» | A la empresa | «Una consultora cuenta una vez y se va. Tu gente cuenta con nuestra app, nosotros conciliamos y te mantenemos cuadrado cada mes.» |
 | 6 | «Giitic o SmartAssets ya hacen eso» | A la empresa | «Con un software, contar y cargar te toca a ti. Aquí lo hacemos contigo, y también los materiales de obra.» |
 | 7 | «Mi gente no es de sistemas» / «en obra no hay señal» | A la empresa | «Se cuenta con el celular de tu almacenista. No se instala nada. Funciona sin señal.» (Decirlo solo si se probó en obra antes, como pide `ops.md`.) |
 | 8 | «¿Y si no cumplen?» (miedo al software abandonado) | A la empresa | «Si el día 15 no tienes el informe, te devolvemos el arranque.» |

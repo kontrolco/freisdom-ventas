@@ -5,6 +5,8 @@ Fecha: 6 de diciembre de 2026
 >
 > SUPUESTO = cifra del contador sin respaldo en un archivo. Ningún cliente externo ha pagado: toda la rampa es SUPUESTA.
 
+> **Recalculado el 6 de diciembre de 2026** después de dos cambios del CFO: la reserva de la garantía subió a 4,5 M (3 devoluciones de 1,5 M) y los webinars pasaron a 4 al año. Los indicadores y las sensibilidades de este informe ya usan esas cifras. Algunas cifras del texto (por ejemplo, la reserva de 3,0 M y la inversión de 11,0 M) se refieren a la versión anterior: **mandan `contador/resultados.md` y `hoja-maestra.md`**. Con el fondo en el mes 4, hay que financiar **43,0 M** antes del desembolso; sin fondo, 81,8 M.
+
 ## Opinión
 
 **Con salvedades.** Las cifras del CFO son aritméticamente correctas, pero no están presentadas como estados financieros: mezclan activo, gasto y caja restringida en la inversión inicial, no muestran la tarifa de arranque ni su costo, y no tratan el capital semilla como pasivo hasta que se condone. Los años 2 y 3 no existen en el CFO; los que aquí se muestran son un SUPUESTO del contador y sostienen todo el VPN y la TIR.
@@ -132,27 +134,27 @@ Supuesto de fecha: el fondo desembolsa todo en el **mes 4** (fecha real por veri
 | Punto de equilibrio años 2 y 3 | 32 clientes (28 si la comisión se paga solo el primer año) | Fijos 12.115.685 / aporte |
 | Primer mes con utilidad operativa | Mes 16 | Script |
 | Flujos del proyecto, sin subvención (t0, años 1, 2, 3) | -11.000.000; -64.773.200; 24.579.780; 107.354.954 | Inversión inicial en t0; impuesto causado; la reserva vuelve en el año 3; sin valor terminal |
-| **VPN al 15 %** | **21.848.948** sin subvención; 85.795.044 con ella | Horizonte de 3 años |
-| **VPN al 25 %** | **7.878.236** sin subvención; 66.708.644 con ella | Horizonte de 3 años |
-| **TIR** | **32,8 %** sin subvención (única); 181,8 % con ella | Bisección sobre los flujos anuales |
-| ROI a 3 años | 70,3 % | Utilidad neta acumulada (56.161.534) / financiación máxima sin fondo (79.942.255) |
+| **VPN al 15 %** | **20.857.373** sin subvención; 84.803.468 con ella | Horizonte de 3 años |
+| **VPN al 25 %** | **6.721.916** sin subvención; 65.552.324 con ella | Horizonte de 3 años |
+| **TIR** | **31,4 %** sin subvención (única); 165,0 % con ella | Bisección sobre los flujos anuales |
+| ROI a 3 años | 67,9 % | Utilidad neta acumulada (55.576.534) / financiación máxima sin fondo (81.817.255) |
 | Payback | Mes 32 | Flujo acumulado del proyecto sin subvención, desde la inversión inicial |
 
 **Tasa de descuento.** No hay una tasa de mercado para FREISDOM. Se usa un rango del 15 % al 25 % anual, propio de un emprendimiento en etapa temprana y sin ventas (riesgo alto). Las dos puntas son SUPUESTO: el revisor o el director de tesis pueden fijar otra. **Horizonte:** 3 años, sin valor terminal, porque es lo que pide la tesis y lo único que se puede proyectar con algo de base.
 
-**Lectura honesta.** El VPN es positivo y la TIR existe solo porque los años 2 y 3 SUPUESTOS crecen 2 clientes al mes. Con un solo año (lo que tiene el CFO), la TIR no sirve: todos los flujos son negativos. La TIR con subvención (181,8 %) no mide el negocio, mide el regalo: no se debe poner en la tesis como rentabilidad del proyecto.
+**Lectura honesta.** El VPN es positivo y la TIR existe solo porque los años 2 y 3 SUPUESTOS crecen 2 clientes al mes. Con un solo año (lo que tiene el CFO), la TIR no sirve: todos los flujos son negativos. La TIR con subvención (165,0 %) no mide el negocio, mide el regalo: no se debe poner en la tesis como rentabilidad del proyecto.
 
 ### Sensibilidades
 
-| Escenario | Utilidad neta año 1 | Utilidad neta año 3 | Financiación sin fondo | Financiación con fondo (mes 4) | VPN 15 % | VPN 25 % | TIR | Payback (mes) |
+| Escenario | Utilidad neta año 1 | Utilidad neta año 3 | Financiación sin fondo | Financiación con fondo (mes 4) | VPN 15 % | VPN 25 % | TIR | Payback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Base: arranque 1,0 M | -70.439.867 | 103.188.287 | 79.942.255 | 41.455.800 | 21.848.948 | 7.878.236 | 32,8 % | 32 |
-| Arranque 1,5 M (lista) | -61.224.867 | 103.455.037 | 68.161.570 | 40.485.800 | 38.838.896 | 22.836.412 | 49,9 % | 29 |
-| Arranque 0 | -88.869.867 | 102.654.787 | 107.305.310 | 43.395.800 | -12.130.948 | -22.038.116 | 6,8 % | 35 |
-| Arranque 1,0 M con costo de carga 20 h × 50.000 | -89.439.867 | 102.638.287 | 108.235.310 | 43.455.800 | -13.181.873 | -22.963.364 | 6,1 % | 36 |
-| Desarrollador en 4 M hasta el mes 9 | -76.439.867 | 105.288.287 | 85.942.255 | 41.455.800 | 18.012.341 | 4.153.436 | 28,9 % | 32 |
-| Comisión solo el primer año de cada cliente | -70.439.867 | 116.022.287 | 79.762.255 | 41.455.800 | 34.915.111 | 18.366.044 | 42,8 % | 30 |
-| Precio -10 % | -75.764.267 | 89.266.547 | 90.751.025 | 41.612.400 | -7.091.484 | -16.337.887 | 9,5 % | 35 |
+| Base: arranque 1,0 M | -70.739.867 | 103.203.287 | 81.817.255 | 43.030.800 | 20.857.373 | 6.721.916 | 31,4 % | 32 |
+| Arranque 1,5 M (lista) | -61.524.867 | 103.470.037 | 70.011.570 | 42.060.800 | 37.847.321 | 21.680.092 | 47,7 % | 29 |
+| Arranque 0 | -89.169.867 | 102.669.787 | 109.255.310 | 44.970.800 | -13.122.524 | -23.194.436 | 6,3 % | 35 |
+| Arranque 1,0 M con costo de carga 20 h x 50.000 | -89.739.867 | 102.653.287 | 110.185.310 | 45.030.800 | -14.173.449 | -24.119.684 | 5,7 % | 36 |
+| Desarrollador en 4 M hasta el mes 9 | -76.739.867 | 105.303.287 | 87.817.255 | 43.030.800 | 17.020.765 | 2.997.116 | 27,7 % | 32 |
+| Comisión solo el primer año de cada cliente | -70.739.867 | 116.037.287 | 81.637.255 | 43.030.800 | 33.923.535 | 17.209.724 | 41,1 % | 30 |
+| Precio -10 % | -76.064.267 | 89.281.547 | 92.676.025 | 43.187.400 | -8.083.059 | -17.494.207 | 8,9 % | 35 |
 
 El proyecto se vuelve negativo (VPN < 0 a las dos tasas) si no se cobra el arranque, si la carga cuesta lo que se cobra o si el precio baja un 10 %.
 

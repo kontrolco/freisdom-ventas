@@ -1,35 +1,31 @@
-# FREISDOM · Una página
+# FREISDOM «Cuadre en 15» · una página
 
-**Veredicto: Not yet (todavía no).** Calculado por `compile.py`; fallan el año 1 y la tasa de compra del panel.
+**Veredicto del plan (calculado): Todavía no.** Lo que falta se prueba con 3 pilotos pagados entre febrero y marzo de 2027.
 
-**El problema.** Las pymes colombianas controlan caja menor, gastos, equipos y vehículos en Excel o papel, y se enteran de los faltantes a fin de mes.
+**El problema.** En una pyme mediana, el inventario y los activos fijos son de lo más pesado del balance, y se controlan en Excel. Nadie sabe con certeza qué hay, dónde está ni quién lo tiene, hasta que aparece un faltante o un hallazgo del revisor fiscal.
 
-**El cliente.** Dueños y gerentes de pymes de 100 a 600 activos; primero, las que **acaban de tener un faltante o un problema de control** (el único grupo que compró en el panel).
+**El cliente.** Pyme mediana de Bogotá, primero de construcción, que acaba de tener un faltante, un hallazgo o un cierre doloroso. Decide el gerente administrativo y financiero; el contador o el revisor fiscal recomienda.
 
-**La oferta y el precio.** «Control en 15 días, sin digitar»: FREISDOM carga el Excel del cliente en 48 horas, piloto de 15 días con un módulo, garantía (si el equipo no lo usa, no paga), mes a mes, soporte por WhatsApp. Precios publicados sin IVA: Arranque 600.000 (a probar contra 450.000), Operación 900.000, Completo 1.500.000 COP/mes.
+**La oferta.** «En 15 días sabes qué tienes, dónde está y quién lo tiene, cuadrado con tu contabilidad, sin digitar.» FREISDOM carga el Excel del ERP; el personal del cliente cuenta con el celular; el día 15 se entrega el informe de diferencias. **600.000 al mes**, mes a mes, más **1.500.000 de arranque**. Si el día 15 no hay informe, se devuelve el arranque.
 
-**Los números** (costos estimados; reemplazar por reales):
+| Número | |
+|---|---:|
+| Lo que deja cada cliente al mes | 382.000 (64 %) |
+| Costos fijos al mes | 10,2 M |
+| Equilibrio | 27 clientes |
+| Año 1, operación (rampa supuesta, sin arranques) | −83,5 M |
+| Inversión inicial (con reserva de garantía de 4,5 M) | 12,5 M |
+| Caja necesaria antes de que se pague solo (arranque 1,5 M) | 67,5 M |
+| VPN a 3 años al 15 % / TIR (años 2 y 3 supuestos) | 20,9 M / 31,4 % |
 
-| número clave | |
-| --- | ---: |
-| Precio | $900000.00 a cliente activo al mes |
-| Margen al plan | 30% per cliente activo al mes |
-| Equilibrio | 18 cliente activo al mess a day |
-| Resultado operativo año 1 | $-70,014,000 |
-| Inversión inicial | $17,500,000 |
-| Caja necesaria antes de que se pague solo | $88,431,000 |
-| Inversión recuperada | not in year 1 |
-| Panel de compradores | 1 buy · 19 pass |
+**La evidencia, hoy.**
+- Ningún cliente externo ha pagado; hubo un piloto interno.
+- Competencia: Giitic y SmartAssets ya venden software de activos fijos. SmartAssets publica USD 187 al mes más USD 499 de puesta en marcha; Giitic no publica precio. Las consultoras de toma física cobran por cotización y una vez al año. El hueco de FREISDOM es entregar el resultado cuadrado en 15 días, cada mes, sin cambiar de ERP.
+- Panel simulado (de un foco anterior): 3 de 20 compraron una oferta parecida; la objeción número uno fue la confianza.
 
-(«a day» = por mes en este modelo; ver `cfo.md`.)
+**Para qué es la plata.** Capital semilla del Fondo Emprender (≈ 73,5 M, 42 SMMLV, por verificar), para el año 1: el fundador (el empleo que exige el fondo), un desarrollador, el contador externo, la nube y el canal. Antes del desembolso hay que cubrir unos 43 M, y esa fuente aún no está definida.
 
-**La evidencia.**
-- Panel simulado: 1 de 20 con la oferta original; **3 de 20 con la oferta nueva**, los tres del grupo «apagando incendios». Primer motivo de rechazo: **confianza** (no hay clientes).
-- Competencia: nadie junta los seis módulos, pero cada uno tiene un especialista barato (flota desde 8.000 COP por vehículo al mes; caja menor desde US$4 por usuario).
-- Prueba real: **todavía ninguna.** Es el siguiente paso.
+**Lo que se pide.** A un aliado (contador, revisor fiscal o socio): presentar a FREISDOM a una empresa con un faltante reciente para uno de los 3 pilotos (3 de febrero, 17 de febrero y 3 de marzo de 2027). Al Fondo Emprender: solo si al 31 de marzo hay al menos un piloto pagado y entregado.
 
-**Para qué es la plata.** Importador de Excel y precios en el producto, web, contratos y protección de datos, y la carga de datos de los 5 pilotos fundadores (17,5 millones estimados), más la operación hasta el equilibrio.
-
-**Lo que se pide.** Ninguna inversión todavía: primero, **3 pilotos pagados entre el 1 de febrero y el 31 de marzo de 2027**. Con al menos uno pagando y sus números reales, se vuelve a calcular el veredicto.
-
-> Compradores simulados y proyecciones con costos estimados. No es asesoría financiera, legal ni tributaria.
+---
+*Proyecciones con la rampa de clientes supuesta y costos de la tesis; el panel es de compradores simulados. No es asesoría financiera, legal ni tributaria.*

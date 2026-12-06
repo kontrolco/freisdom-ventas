@@ -117,22 +117,29 @@ h3.sec{font-size:17px;margin:26px 0 8px}
 <div class="w">
 <header>
  <p class="marca">FREISDOM · Paquete Founder · 6 de diciembre de 2026</p>
- <h1>Todavía no: el problema es real, pero falta el primer cliente que pague</h1>
- <p class="lead">Los 11 pasos están hechos. El veredicto lo calcula la herramienta del plan con los números, no se escribe a mano. Lo siguiente no es más análisis: son 3 pilotos pagados con empresas reales entre febrero y marzo de 2027.</p>
- <nav class="nav"><a href="#numeros">Números</a><a href="#panel">Panel</a><a href="#precio">Precio</a><a href="#tareas">Qué hacer</a><a href="#condiciones">Junta</a><a href="#pasos">Los 11 pasos</a><a href="#equipo">Equipo</a><a class="ts" href="#tesis">Mi tesis</a></nav>
+ <h1>Todavía no, pero ya hay una sola versión: «Cuadre en 15», a 600.000 al mes</h1>
+ <p class="lead">El accionista aprobó lo que decidió la asamblea y el CEO puso a trabajar a todas las áreas. Foco: toma física y conciliación de inventarios y activos fijos. El veredicto lo calcula la herramienta del plan; lo que falta se prueba con 3 pilotos pagados el 3 de febrero, el 17 de febrero y el 3 de marzo de 2027.</p>
+ <nav class="nav"><a href="#hoy">Esta semana</a><a href="#numeros">Números</a><a href="#panel">Panel</a><a href="#precio">Precio</a><a href="#tareas">Qué hacer</a><a href="#condiciones">Junta</a><a href="#pasos">Los 11 pasos</a><a href="#equipo">Equipo</a><a class="ts" href="#tesis">Mi tesis</a></nav>
  <div class="ver">
-  <div class="big"><b>Veredicto del plan</b><div class="v">Todavía no</div><span>Pasan 2 de 4 pruebas. Lo que falla se arregla con clientes reales y costos reales.</span></div>
+  <div class="big"><b>Veredicto del plan</b><div class="v">Todavía no</div><span>Pasan 2 de 4 pruebas. Falla el año 1 (−83,5 M) y el panel, que es del foco anterior: la prueba de verdad son los pilotos pagados.</span></div>
   <div class="checks" id="checks"></div>
  </div>
 </header>
 
+<h2 id="hoy">Lo que te toca esta semana</h2>
+<p class="sub">Del tablero del CEO (<code>founder/ceo.md</code>). Solo tú puedes hacerlo.</p>
+<div class="box" style="padding:16px 18px">
+ <ol style="margin:0;padding-left:20px" id="hoy-lista"></ol>
+</div>
+<p class="aviso"><b>La decisión que necesita el CEO antes del 18 de diciembre:</b> con qué plata se paga lo de diciembre a marzo. Sin plata propia y con el fondo llegando hacia el mes 4, hay que cubrir unos 43 M antes del desembolso. El CEO recomienda arrancar solo con lo que pagan los pilotos y tu tiempo.</p>
+
 <h2 id="numeros">Los números</h2>
-<p class="sub">De la herramienta del CFO, con precio de 900.000 COP por cliente al mes, sin IVA.</p>
+<p class="sub">CFO versión 2, con los costos de tu tesis: 600.000 COP por cliente al mes sin IVA, más 1.500.000 de arranque por cliente nuevo.</p>
 <div class="nums" id="nums"></div>
-<p class="aviso"><b>Todos los costos son supuestos</b>: no había salarios, facturas ni cotizaciones en el proyecto. Cámbialos en <code>founder/numbers.json</code> y vuelve a correr <code>/founder-cfo</code> y <code>/founder-plan</code>.</p>
+<p class="aviso">Los costos salen de la tesis (8.5, 9.2, 10.1, 10.2); la nube por cliente, el soporte y el canal son estimados. <b>La rampa de clientes es un supuesto</b>: nadie ha pagado todavía. Los valores oficiales están en <code>founder/hoja-maestra.md</code>.</p>
 
 <h2 id="panel">El panel de 20 compradores</h2>
-<p class="sub">Los mismos 20 compradores simulados vieron dos ofertas. Son simulados y tienden a ser amables: léelo como un techo, no como un pronóstico.</p>
+<p class="sub"><b>Es del foco anterior</b> (seis módulos). Los 20 compradores son simulados y tienden a ser amables. La oferta nueva no se probó con un panel: la prueba son los pilotos pagados.</p>
 <div class="cmp">
  <div class="box"><h3>Oferta original <span class="tag t-no">1 de 20 · 5 %</span></h3><div class="bar" id="b1"></div><p>Precio escondido hasta después del piloto y carga de datos a cargo del cliente. 19 de 20 se quejaron del precio al final.</p></div>
  <div class="box"><h3>«Control en 15 días, sin digitar» <span class="tag t-mid">3 de 20 · 15 %</span></h3><div class="bar" id="b2"></div><p>Precio publicado, carga hecha por FREISDOM, garantía y mes a mes. Los 3 que compran acaban de tener un faltante o un vehículo sin mantenimiento.</p></div>
@@ -141,28 +148,28 @@ h3.sec{font-size:17px;margin:26px 0 8px}
 <table><thead><tr><th>Por qué no compran</th><th class="r">Original</th><th class="r">Nueva</th><th>Qué lo arregla</th></tr></thead><tbody id="motivos"></tbody></table>
 </div>
 
-<h2 id="precio">La tensión del precio</h2>
-<p class="sub">Con el precio escondido, los compradores aceptaban hasta ~2,5 millones. Con números concretos en la mano, el rango cayó a ~200.000–900.000.</p>
+<h2 id="precio">El precio decidido</h2>
+<p class="sub">La tensión de antes (el panel aceptaba ~450.000 y el negocio pedía ~900.000) se resolvió cobrando la entrega: una tarifa de arranque por la carga y el conteo.</p>
 <div class="tension">
- <div class="box"><b>Lo que aceptan por un módulo</b><div class="n">~450.000</div><span class="tag t-mid">punto de indiferencia, panel nuevo</span></div>
- <div class="box"><b>Lo que necesita el negocio</b><div class="n">~900.000</div><span class="tag t-mo">promedio por cliente, costos supuestos</span></div>
- <div class="box"><b>A 600.000 por cliente</b><div class="n">33 clientes</div><span class="tag t-no">para no perder plata; año 1 −100,6 M</span></div>
+ <div class="box"><b>Mensualidad</b><div class="n">600.000</div><span class="tag t-ok">aprobado por el accionista</span></div>
+ <div class="box"><b>Tarifa de arranque</b><div class="n">1.500.000</div><span class="tag t-mid">de lista; piso 1.000.000; sin probar</span></div>
+ <div class="box"><b>SmartAssets, el único que publica</b><div class="n">~748.000</div><span class="tag t-mo">USD 187 al mes + USD 499; TRM por verificar</span></div>
 </div>
-<p class="sub" style="margin-top:12px">Salidas: bajar los costos fijos al arrancar (el fundador vende y da soporte), venderle a pymes medianas que paguen el plan Operación, y quitar el límite de activos de cada plan, que sacó a 4 compradores.</p>
+<p class="sub" style="margin-top:12px">Sin la tarifa de arranque, o con el precio un 10 % más bajo, el VPN a 3 años da negativo (contador). Por eso el piso del arranque es 1.000.000 y la mensualidad nunca baja a 450.000.</p>
 
 <h2 id="tareas">Qué hacer, en orden</h2>
-<p class="sub">Del plan de lanzamiento. Márcalas a medida que las hagas; se guardan en este navegador.</p>
+<p class="sub">Del plan de lanzamiento v2 y de la auditoría interna. Márcalas a medida que las hagas; se guardan en este navegador.</p>
 <div class="box">
  <div class="prog"><span id="cuenta">0 de 0</span><div class="m"><div id="barra"></div></div></div>
  <ul class="tareas" id="lista-tareas"></ul>
 </div>
 
 <h2 id="condiciones">Las condiciones de la junta</h2>
-<p class="sub">La junta votó 3 «financiar si…» (promedio 3,7 de 10). Así van sus condiciones después de los 11 pasos.</p>
+<p class="sub">Asamblea: 3 «financiar si…» (4,0 de 10). Aval al presupuesto del Fondo Emprender: 3 «sí con condiciones» (5 de 10). Así van sus condiciones.</p>
 <div class="box scroll"><table class="cond"><thead><tr><th>Condición</th><th>Estado</th><th>Qué falta</th></tr></thead><tbody id="cond"></tbody></table></div>
 
 <h2 id="pasos">Los 11 pasos</h2>
-<p class="sub">Todos hechos. Cada uno dejó su archivo en <code>founder/</code>; vuelve a correrlo cuando tengas datos reales.</p>
+<p class="sub">Todos rehechos para el foco aprobado, menos la marca y el panel. Cada uno dejó su archivo en <code>founder/</code>; vuelve a correrlo cuando tengas datos de los pilotos.</p>
 <div class="pasos" id="lista-pasos"></div>
 
 <h2 id="equipo">El equipo y qué está haciendo cada uno</h2>
@@ -207,30 +214,32 @@ h3.sec{font-size:17px;margin:26px 0 8px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const checks=[
- [true,'Cada cliente deja plata','643.000','71 % de lo que paga, antes de los costos fijos'],
- [false,'Año 1','−70,0 M','pérdida de operación con la rampa supuesta'],
- [true,'Equilibrio cabe en la capacidad','18 de 60','clientes pagando al mes'],
- [false,'Compradores que compran','5 %','1 de 20; la barra es 25 % (15 % con la oferta nueva)']];
+ [true,'Cada cliente deja plata','382.000','64 % de los 600.000, antes de los costos fijos'],
+ [false,'Año 1','−83,5 M','pérdida de operación con la rampa supuesta, sin contar arranques'],
+ [true,'Equilibrio cabe en la capacidad','27 de 60','clientes al mes; con el equipo actual caben ~11 (hace falta el analista)'],
+ [false,'Compradores que compran','5 %','panel simulado del foco anterior; la prueba real son los pilotos']];
 document.getElementById('checks').innerHTML=checks.map(c=>`<div class="ck ${c[0]?'':'no'}"><b>${c[0]?'Pasa':'Falla'} · ${esc(c[1])}</b><div class="n">${esc(c[2])}</div><span>${esc(c[3])}</span></div>`).join('');
-const nums=[['Precio por cliente','900.000','al mes'],['Lo que deja cada cliente','643.000','71 %'],['Equilibrio','18','clientes al mes'],['Año 1, operación','−70,0 M','COP'],['Caja necesaria','88,4 M','antes de que se pague solo'],['Inversión inicial','17,5 M','supuesta']];
+const nums=[['Mensualidad','600.000','por cliente al mes'],['Lo que deja cada cliente','382.000','64 %'],['Equilibrio','27','clientes al mes'],['Año 1, operación','−83,5 M','COP, sin arranques'],['Caja necesaria','67,5 M','con arranque de 1,5 M'],['Capital semilla','≈ 73,5 M','42 SMMLV, por verificar'],['VPN a 3 años','20,9 M','al 15 %; TIR 31,4 % (supuesto)']];
 document.getElementById('nums').innerHTML=nums.map(n=>`<div class="num"><b>${esc(n[0])}</b><div class="n">${esc(n[1])}</div><b style="font-weight:400">${esc(n[2])}</b></div>`).join('');
 const bar=(id,k)=>{document.getElementById(id).innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<k?'c':''}" title="${i<k?'compra':'no compra'}"></i>`).join('')};
 bar('b1',1);bar('b2',3);
 const motivos=[['Confianza: nadie conocido lo usa',8,9,'Un cliente externo que pague y cuente su resultado'],['Costumbre: el Excel funciona más o menos',6,4,'El informe del día 15 con lo que el Excel no vio'],['Precio',3,4,'Planes sin límite de activos; probar 450.000 contra 600.000'],['Comodidad: no hay gente para cargar los datos',2,0,'Ya resuelto: carga hecha por FREISDOM']];
 document.getElementById('motivos').innerHTML=motivos.map(m=>`<tr><td>${esc(m[0])}</td><td class="r">${m[1]}</td><td class="r">${m[2]}</td><td>${esc(m[3])}</td></tr>`).join('');
 const tareas=[
- ['Hacer la lista de 20 pymes con un faltante o problema de control reciente y llamar a las 5 primeras con la tabla de precios','Esta semana','founder/marketing.md'],
- ['Cambiar los costos supuestos por los reales y volver a correr /founder-cfo y /founder-plan','Esta semana','founder/numbers.json'],
- ['Buscar «FREISDOM» en el registro de marcas de la SIC (clases 9 y 42) y revisar dominios','11 dic','founder/brand.md'],
- ['Política de tratamiento de datos y contrato con la garantía del día 15','18 dic','founder/ops.md'],
- ['Revisar RUT, facturación electrónica e IVA del software con el contador','18 dic','founder/ops.md'],
- ['Importador de Excel y tabla de precios en el producto','8 ene','founder/launch.md'],
- ['Medir cuánto tarda cargar un Excel real y probar el soporte por WhatsApp una semana','15 ene','founder/launch.md'],
- ['Ensayo completo de carga y piloto con una empresa amiga','29 ene','founder/launch.md'],
- ['Lanzamiento: abrir los 5 cupos fundadores','1 feb 2027','founder/launch.md'],
- ['Revisión del día 30: ¿pagó alguien? Recalcular el veredicto con los números reales','3 mar 2027','founder/launch.md'],
- ['Prueba superada: 3 pilotos aceptados y al menos 1 pagando','31 mar 2027','founder/launch.md']];
-const K='freisdom-tareas-v2';let hechas=[];
+ ['Corregir el CANVAS de la tesis: «piloto interno de validación, sin pago»','11 dic','founder/auditoria-interna.md (H1)'],
+ ['Con el contador externo: decidir quién factura y sacar el RUT','11 dic','founder/auditoria-interna.md (H7)'],
+ ['Primer contacto con 30 contadores y revisores fiscales; pedir 20 minutos en enero','14–18 dic','founder/launch.md'],
+ ['Decidir con qué plata se paga diciembre a marzo','18 dic','founder/ceo.md'],
+ ['Empezar la ruta emprendedora del SENA','dic','founder/launch.md'],
+ ['Abogado: política de datos, encargo del tratamiento y contrato SaaS con la garantía','15–22 ene','founder/auditoria-interna.md (H2, H6)'],
+ ['Contrato y cesión del código con el desarrollador','ene','founder/auditoria-interna.md (H5)'],
+ ['Plantillas de Excel, app de conteo y ensayo en una obra','ene','founder/ops.md'],
+ ['Cerrar el piloto 1: contrato firmado y arranque pagado','29 ene','founder/launch.md'],
+ ['Piloto 1: día 0 el 3 de febrero, entrega el 18 de febrero','3 feb 2027','founder/launch.md'],
+ ['Piloto 2: día 0 el 17 de febrero, entrega el 4 de marzo','17 feb 2027','founder/launch.md'],
+ ['Piloto 3: día 0 el 3 de marzo, entrega el 18 de marzo','3 mar 2027','founder/launch.md'],
+ ['Decidir si se radica en el Fondo Emprender (regla de salida)','31 mar 2027','founder/aval-fondo.md']];
+const K='freisdom-tareas-v3';let hechas=[];
 try{hechas=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
 const ul=document.getElementById("lista-tareas");
 ul.innerHTML=tareas.map((t,i)=>`<li id="t${i}"><input type="checkbox" id="k${i}"><label for="k${i}">${esc(t[0])}</label><span class="f">${esc(t[1])}</span><span class="q">Detalle en <code>${esc(t[2])}</code></span></li>`).join('');
@@ -240,28 +249,29 @@ ul.addEventListener('change',e=>{const i=+e.target.id.slice(1);hechas=e.target.c
 pintar();
 const E={ok:['Hecho','t-ok'],mid:['En camino','t-mid'],no:['Pendiente','t-no']};
 const cond=[
- ['Elegir un nicho: una industria y un módulo líder','mid','Ya hay cliente: pymes «apagando incendios», entrando por caja menor. Falta elegir 2 sectores.'],
- ['Propuesta en una frase, probada con prospectos reales','mid','Escrita en marketing.md; falta probarla en llamadas.'],
- ['Mapa de competidores con precios y la brecha','ok','Listo en competitors.md.'],
- ['Precio publicado antes de abrir pilotos','mid','Definido en pricing.md; falta publicarlo en la web.'],
- ['Margen y costo de conseguir un cliente contra su valor','mid','Margen calculado con costos supuestos; el costo de conseguir un cliente se mide con los primeros cierres.'],
- ['Piloto sin esfuerzo: FREISDOM carga el Excel','mid','Diseñado; falta el importador y medir el tiempo real.'],
- ['Oferta completa: garantía, bonos, urgencia real','ok','Lista en offer.md.'],
- ['3 clientes externos que paguen, con resultado en cifras','no','Es la prueba de febrero y marzo de 2027.'],
- ['Conversiones medidas en cada etapa','no','El CRM ya lo permite; empieza con los primeros pilotos.'],
- ['Ventaja durable a 12 meses, nombrada','no','Candidata: datos cargados más soporte humano. Se confirma con clientes que se queden.']];
+ ['Foco en una línea: módulo, cliente y promesa','ok','«Cuadre en 15»: inventarios y activos fijos, pyme mediana con un faltante reciente.'],
+ ['Una sola verdad sobre el piloto','no','Falta que corrijas el CANVAS de la tesis.'],
+ ['Estudiar a Giitic, SmartAssets y Kiaro','ok','Giitic no publica precio y ya hace el software; FREISDOM gana si entrega el resultado el día 15.'],
+ ['Recorrido del cliente y horas de carga','mid','Escrito (20 h por arranque); falta medirlo en un piloto.'],
+ ['Un solo precio publicado','ok','600.000 al mes + 1.500.000 de arranque. Falta publicarlo.'],
+ ['Garantía con su costo','ok','Devuelve el arranque; reserva de 4,5 M.'],
+ ['Números con los costos de la tesis','ok','CFO v2 y contador listos.'],
+ ['Un solo canal','ok','Contadores y revisores fiscales, sin pauta. Faltan los términos del referido (sin pago al revisor fiscal de la empresa).'],
+ ['3 pilotos pagados antes de radicar','no','3 feb, 17 feb y 3 mar de 2027.'],
+ ['Elegibilidad para el Fondo Emprender','no','Ruta emprendedora del SENA y perfil de estudiante, por confirmar en los términos de 2027.'],
+ ['Una sola versión de los documentos','ok','hoja-maestra.md (auditoría H3).']];
 document.getElementById('cond').innerHTML=cond.map(c=>`<tr><td>${esc(c[0])}</td><td><span class="tag ${E[c[1]][1]}">${E[c[1]][0]}</span></td><td>${esc(c[2])}</td></tr>`).join('');
 const pasos=[
- ['board','Junta directiva','3 «financiar si…», promedio 3,7 de 10. Falta foco, precio y prueba.','board.md'],
- ['competitors','Competidores','Nadie junta los seis módulos, pero cada uno tiene un especialista barato.','competitors.md'],
- ['consumer','Panel de compradores','1 de 20 compra. Primer motivo para no comprar: confianza.','panel/results.md'],
- ['pricing','Precio','Escalera de 600.000 / 900.000 / 1.500.000; el panel aguanta ~450.000 por módulo.','pricing.md'],
- ['offer','Oferta','«Control en 15 días, sin digitar». Sube de 1 a 3 de 20.','offer.md'],
- ['cfo','Finanzas','Equilibrio en 18 clientes; año 1 −70 M; caja 88,4 M (costos supuestos).','cfo.md'],
- ['marketing','Marketing','Primero las pymes «apagando incendios», vía contadores y contacto directo.','marketing.md'],
- ['brand','Marca','Promesa, voz y colores; marca y dominio por confirmar.','brand.md'],
- ['ops','Operaciones','Rutinas de carga y piloto, riesgos y protección de datos.','ops.md'],
- ['launch','Lanzamiento','3 pilotos pagados del 1 de febrero al 31 de marzo de 2027.','launch.md'],
+ ['board','Junta directiva','Asamblea: foco único (4,0 de 10). Aval al presupuesto: sí con condiciones (5 de 10).','asamblea.md'],
+ ['competitors','Competidores','Giitic y SmartAssets ya existen; el hueco es entregar el resultado el día 15.','competitors-v2.md'],
+ ['consumer','Panel de compradores','Del foco anterior: 3 de 20. Lo nuevo se prueba con pilotos pagados.','panel-v2/results.md'],
+ ['pricing','Precio','600.000 al mes + 1.500.000 de arranque (piso 1.000.000).','pricing.md'],
+ ['offer','Oferta','«Cuadre en 15», con garantía que devuelve el arranque. 26 de 40.','offer.md'],
+ ['cfo','Finanzas','Equilibrio en 27 clientes; año 1 −83,5 M; caja 67,5 M.','cfo.md'],
+ ['marketing','Marketing','Un solo canal: contadores y revisores fiscales, sin pauta.','marketing.md'],
+ ['brand','Marca','Sin cambios; revisar contra la hoja maestra.','brand.md'],
+ ['ops','Operaciones','Del minuto 0 al día 15: 20 h por arranque, 2 al mes.','ops.md'],
+ ['launch','Lanzamiento','Pilotos el 3 feb, 17 feb y 3 mar 2027; decisión el 31 mar.','launch.md'],
  ['plan','Plan de negocio','Veredicto calculado: «Todavía no».','business-plan.md']];
 const areas=[
  ['Finanzas',[['CFO','founder-cfo'],['Contador (NIIF)','contador'],['Precio','founder-pricing']]],
@@ -269,21 +279,23 @@ const areas=[
  ['Operaciones',[['Operaciones','founder-ops'],['Lanzamiento','founder-launch']]],
  ['Planeación',[['Plan de negocio','founder-plan']]]];
 document.getElementById('org-areas').innerHTML=areas.map(a=>`<div class="box area"><h4>${esc(a[0])}</h4><ul>${a[1].map(x=>`<li>${esc(x[0])} <code>/${esc(x[1])}</code></li>`).join('')}</ul></div>`).join('');
+const hoy=['Corregir el CANVAS de la tesis (antes del 11 de diciembre).','Con el contador externo, decidir quién factura y sacar el RUT (11 de diciembre).','Del 14 al 18 de diciembre, contactar a 30 contadores y revisores fiscales.','Decidir con qué plata se paga diciembre a marzo (18 de diciembre).'];
+document.getElementById('hoy-lista').innerHTML=hoy.map(h=>`<li style="padding:4px 0">${esc(h)}</li>`).join('');
 const ES={ok:['Hecho','t-ok'],mid:['En curso','t-mid'],no:['Pendiente','t-no'],tu:['Te toca','t-mo']};
 const equipo=[
- ['Accionista (tú)','Aprobaste todo lo que se dijo en la asamblea. Te toca: corregir el CANVAS, la ruta emprendedora del SENA y llamar a contadores y revisores fiscales.','tu','founder/ceo.md'],
- ['Junta directiva','Votó el foco (3 «financiar si», 4,0 de 10) y el aval al presupuesto del Fondo Emprender (3 «sí con condiciones»).','ok','founder/asamblea.md · founder/aval-fondo.md'],
- ['CEO','Abrió el tablero con tus decisiones y reparte 11 órdenes de la junta.','mid','founder/ceo.md'],
- ['CFO','Rehízo los números con los costos de tu tesis y el precio de 600.000.','ok','founder/cfo.md'],
- ['Contador (NIIF)','Políticas NIIF, estados proyectados, TIR y VPN para el capítulo 11.','mid','founder/contador.md'],
- ['Competidores','Estudia a Giitic, SmartAssets y Kiaro para el foco nuevo.','mid','founder/competitors-v2.md'],
- ['Operaciones','Escribe el recorrido del cliente del minuto 0 al día 15.','mid','founder/ops.md'],
- ['Precio','Tarifa de arranque y precio de 600.000.','no','founder/pricing.md'],
- ['Oferta','Reescribir la oferta para inventarios y activos fijos.','no','founder/offer.md'],
- ['Marketing','Un solo canal: contadores y revisores fiscales.','no','founder/marketing.md'],
- ['Lanzamiento','Pilotos, regla de salida y calendario del Fondo Emprender.','no','founder/launch.md'],
- ['Auditoría interna','Revisar procesos y regulación cuando estén escritos.','no','founder/auditoria-interna.md'],
- ['Plan de negocio','Recalcular el veredicto al final.','no','founder/business-plan.md']];
+ ['Accionista (tú)','Aprobaste todo lo de la asamblea. Te toca: corregir el CANVAS, decidir con qué plata se paga hasta el fondo y llamar al canal.','tu','founder/ceo.md'],
+ ['Junta directiva','Votó el foco (4,0 de 10) y el aval al presupuesto del Fondo Emprender (sí con condiciones).','ok','founder/asamblea.md · founder/aval-fondo.md'],
+ ['Auditoría interna','Revisó procesos y regulación: control deficiente. 11 hallazgos, 13 recomendaciones.','ok','founder/auditoria-interna.md'],
+ ['CEO','Repartió 14 órdenes: 11 hechas. Escribió la hoja maestra con una sola versión.','mid','founder/ceo.md · founder/hoja-maestra.md'],
+ ['CFO','Números con los costos de tu tesis: equilibrio en 27 clientes.','ok','founder/cfo.md'],
+ ['Contador (NIIF)','Con salvedades. VPN 20,9 M al 15 %, TIR 31,4 %, payback en el mes 32. Material para el capítulo 11.','ok','founder/contador.md'],
+ ['Competidores','Giitic, SmartAssets y las consultoras de toma física, con precios donde se publican.','ok','founder/competitors-v2.md'],
+ ['Operaciones','Recorrido del minuto 0 al día 15, plantillas y riesgos.','ok','founder/ops.md'],
+ ['Precio','600.000 al mes + 1.500.000 de arranque.','ok','founder/pricing.md'],
+ ['Oferta','«Cuadre en 15»: garantía que devuelve el arranque y 3 bonos.','ok','founder/offer.md · founder/pitch.md'],
+ ['Marketing','Un solo canal: contadores y revisores fiscales. Falta escribir los términos del referido.','mid','founder/marketing.md'],
+ ['Lanzamiento','Pilotos del 3 de febrero al 18 de marzo de 2027; decisión el 31 de marzo.','ok','founder/launch.md'],
+ ['Plan de negocio','Recalculó el veredicto: «Todavía no».','ok','founder/business-plan.md']];
 document.getElementById('equipo-lista').innerHTML=equipo.map(e=>`<tr><td>${esc(e[0])}</td><td>${esc(e[1])}</td><td><span class="tag ${ES[e[2]][1]}">${ES[e[2]][0]}</span></td><td><code>${esc(e[3])}</code></td></tr>`).join('');
 const T={ok:['Completo','t-ok'],mid:['En borrador','t-mid'],no:['Vacío','t-no']};
 const caps=[
@@ -293,8 +305,8 @@ const caps=[
  ['3','Idea de negocio y antecedentes','ok','Completo. La propuesta de valor (3.2.5) puede usar la frase de founder/marketing.md.'],
  ['4','Necesidades del cliente','ok','Completo. Puede sumar los tres segmentos y las objeciones de founder/customer.json.'],
  ['5','Oportunidad de mercado','mid','Falta la parte que la tesis marca como pendiente: tendencias en auditoría y control interno.'],
- ['6','Competencia comercial','ok','Completo. founder/competitors.md suma competidores, precios y quejas públicas con su enlace.'],
- ['7.1–7.4','Producto, innovación, CANVAS y ventajas','ok','Completo. El CANVAS dice «piloto ejecutado» y el 8.1 dice «Fase 1»: dejar uno solo.'],
+ ['6','Competencia comercial','ok','Completo. founder/competitors-v2.md suma SmartAssets (USD 187 al mes) y las consultoras de toma física, con enlaces.'],
+ ['7.1–7.4','Producto, innovación, CANVAS y ventajas','mid','Corregir el CANVAS: «piloto interno de validación, sin pago» (auditoría H1). Recortar los módulos al foco aprobado.'],
  ['7.5','Validación técnica y de mercado','no','Vacío. Método y resultados: founder/panel-v2/ (simulado) y el piloto real de founder/launch.md.'],
  ['8.1','Avance logrado','mid','Pendiente el avance técnico, comercial y legal. Usar el estado de las tareas de este cuadro.'],
  ['8.2','Ficha técnica','mid','La unidad de medida dice «modelo a definir». Ya está: suscripción mensual por plan, en founder/pricing.md.'],
@@ -305,10 +317,10 @@ const caps=[
  ['8.9','Negocios sostenibles','ok','Completo: ODS 8, 9, 12 y 16.'],
  ['9','Equipo de trabajo','ok','Completo, con cargos, salarios y factor prestacional.'],
  ['10.1–10.2','Estrategias y capacidad productiva','ok','Completo. Su capacidad de 60 clientes coincide con la del análisis.'],
- ['10.3','Riesgos y contingencia','mid','El riesgo 1 (falta de adopción) no tiene contingencia. Está en founder/ops.md (sección 6) y en la prueba de founder/launch.md.'],
- ['11.1','Estrategia de ingresos','mid','Cifras sin validar. Alinear con founder/pricing.md y el panel.'],
- ['11.2–11.8','Preoperativo, proyecciones, financiación, capital de trabajo y flujo de caja','no','Vacíos. Mes a mes y caja necesaria en founder/cfo.md, pero con los costos de la propia tesis.'],
- ['11.9','Indicadores financieros','no','Equilibrio y caja en founder/cfo.md. TIR, VPN, ROI y payback aún no están calculados.'],
+ ['10.3','Riesgos y contingencia','mid','El riesgo 1 (falta de adopción) no tiene contingencia: usar la regla de salida del 31 de marzo (founder/launch.md) y el registro de riesgos de founder/ops.md y founder/auditoria-interna.md.'],
+ ['11.1','Estrategia de ingresos','mid','Reemplazar 150–500 mil y los 300 clientes por lo aprobado: 600.000 al mes + 1.500.000 de arranque (founder/hoja-maestra.md).'],
+ ['11.2–11.8','Preoperativo, proyecciones, financiación, capital de trabajo y flujo de caja','no','Vacíos en la tesis, pero el material ya está: founder/contador.md (políticas NIIF, estados proyectados, flujo con y sin fondo) y founder/cfo.md, con los costos de la propia tesis.'],
+ ['11.9','Indicadores financieros','no','Calculados en founder/contador.md: VPN 20,9 M al 15 %, TIR 31,4 %, payback mes 32, equilibrio 27 clientes. Con la advertencia de que los años 2 y 3 son supuestos.'],
  ['12','Referencias','mid','Faltan las fichas de las empresas citadas. Los enlaces están en founder/competitors.csv.'],
  ['13','Declaración ética','ok','Completo.'],
  ['14','Anexos','no','Vacío. Candidatos: cronograma (founder/launch.md), resultados del panel y flujo de caja.']];
@@ -316,12 +328,12 @@ document.getElementById('tesis-caps').innerHTML=caps.map(c=>`<tr><td>${esc(c[0])
 const cnt=k=>caps.filter(c=>c[2]===k).length;
 document.getElementById('tesis-conteo').innerHTML=[['ok','Completos'],['mid','En borrador'],['no','Vacíos']].map(([k,l])=>`<div class="box"><span class="tag ${T[k][1]}">${l}</span><div class="n">${cnt(k)} de ${caps.length}</div></div>`).join('');
 const alinear=[
- ['Foco del producto','Inventarios y activos fijos: conteos, conciliación libro-físico, NIC 2 y NIC 16.','Caja menor, legalizaciones, gastos y vehículos (los módulos del repositorio).','Elegir un módulo líder y usarlo igual en los dos documentos.'],
- ['Precio','150.000 a 500.000 por módulo; paquete de 1 a 2 M al mes.','Planes de 600.000, 900.000 y 1,5 M. El panel aguanta ~450.000 por módulo.','El rango de la tesis cuadra con el panel. Decidir una tabla y repetirla en 11.1 y en pricing.md.'],
- ['Ingresos del año 1','~360 M con 30 clientes.','91,8 M: los clientes llegan de a poco, de 0 a 19 en el mes 12.','Con 30 clientes todo el año desde el mes 1 no cuadra. Usar una rampa mes a mes.'],
- ['Costos','Propios: equipo del 9.2, inversión de 20,4 M (8.5) y estrategias del 10.1.','Supuestos: 11,3 M al mes y 17,5 M de inversión.','Los de la tesis son mejores. Pasarlos a founder/numbers.json y volver a correr /founder-cfo.'],
- ['Competidores','Giitic, Payana, Pirani, Fisapay, Tipalti, Hilti ON!Track.','Kiaro, SmartAssets, cloudFleet, Siigo, Alegra… Solo Tickelia está en las dos.','Unir las dos listas. Giitic, el competidor más directo en la tesis, no está en el análisis.'],
- ['Estado del piloto','El CANVAS dice «piloto ejecutado»; el 8.1, «Fase 1, diagnóstico».','Ningún cliente externo ha pagado todavía.','Decir en todas partes en qué punto está de verdad.']];
+ ['Foco del producto','Inventarios y activos fijos: conteos, conciliación libro-físico, NIC 2 y NIC 16.','Decidido: un solo módulo de toma física y conciliación de inventarios y activos fijos.','La tesis ya tenía razón. Quitar de 3, 7.1 y del CANVAS los otros módulos e IA del año 1.'],
+ ['Precio','150.000 a 500.000 por módulo; paquete de 1 a 2 M al mes.','Decidido: 600.000 al mes + 1.500.000 de arranque.','Cambiar 8.2 y 11.1 por lo aprobado (hoja maestra).'],
+ ['Ingresos y clientes','~360 M el año 1 con 30 clientes; 300 clientes en el año 3.','Rampa de 0 a 19 clientes en el año 1; 67 al mes 36 (supuesto del contador).','Borrar los 300 clientes: el contador muestra que no cuadran ni con el precio aprobado.'],
+ ['Costos','Propios: equipo del 9.2, inversión de 20,4 M (8.5) y estrategias del 10.1.','Ya se usaron: CFO v2 con los costos de la tesis, recortados al foco.','Pasar a la tesis la inversión de 12,5 M y los fijos de 10,2 M al mes.'],
+ ['Competidores','Giitic, Payana, Pirani, Fisapay, Tipalti, Hilti ON!Track.','Mapa nuevo: Giitic, SmartAssets y consultoras de toma física.','Agregar SmartAssets y las consultoras al capítulo 6; Payana y Pirani salen del foco.'],
+ ['Estado del piloto','El CANVAS dice «piloto ejecutado»; el 8.1, «Fase 1, diagnóstico».','Piloto interno, sin pago. Los pilotos pagados son el 3 feb, el 17 feb y el 3 mar de 2027.','Corregir el CANVAS esta semana (auditoría H1).']];
 document.getElementById('tesis-alinear').innerHTML=alinear.map(a=>`<div class="box"><h3>${esc(a[0])}</h3><dl><dt>Tesis</dt><dd>${esc(a[1])}</dd><dt>Análisis Founder</dt><dd>${esc(a[2])}</dd><dt>Qué hacer</dt><dd>${esc(a[3])}</dd></dl></div>`).join('');
 const tt=[
  ['Decidir el foco (inventarios y activos, o caja menor y gastos) y usarlo igual en todo','Capítulos 3, 7 y 8.2'],
@@ -344,7 +356,7 @@ const pintarT=()=>{let n=0;tt.forEach((t,i)=>{const on=tok.includes(i);document.
  document.getElementById('tesis-cuenta').textContent=`${n} de ${tt.length} hechas`;document.getElementById('tesis-barra').style.width=(100*n/tt.length)+'%'};
 ut.addEventListener('change',e=>{const i=+e.target.id.slice(2);tok=e.target.checked?[...new Set([...tok,i])]:tok.filter(x=>x!==i);try{localStorage.setItem(KT,JSON.stringify(tok))}catch(err){}pintarT()});
 pintarT();
-document.getElementById("lista-pasos").innerHTML=pasos.map((p,i)=>`<div class="box paso"><i>${i+1}</i><h3>${esc(p[1])} <span class="tag t-ok">Hecho</span></h3><p>${esc(p[2])}</p><p><code>founder/${esc(p[3])}</code> · <code>/founder-${esc(p[0])}</code></p></div>`).join('');
+document.getElementById("lista-pasos").innerHTML=pasos.map((p,i)=>`<div class="box paso"><i>${i+1}</i><h3>${esc(p[1])} <span class="tag ${p[0]==="brand"||p[0]==="consumer"?"t-mid":"t-ok"}">${p[0]==="brand"||p[0]==="consumer"?"Del foco anterior":"Hecho"}</span></h3><p>${esc(p[2])}</p><p><code>founder/${esc(p[3])}</code> · <code>/founder-${esc(p[0])}</code></p></div>`).join('');
 }
 </script>
 </body>

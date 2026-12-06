@@ -6,7 +6,7 @@ Orden 9 del CEO (`founder/ceo.md`). Foco aprobado: **un módulo**, toma física 
 
 Promesa: **«En 15 días sabes qué tienes, dónde está y quién lo tiene, cuadrado con tu contabilidad, sin digitar».**
 
-Precio publicado: **600.000 al mes** desde el día 30. **Tarifa de arranque de 1.500.000** (lista; el presupuesto usa 1.000.000). Garantía: si el informe no se entrega el día 15, se devuelve la tarifa de arranque.
+Precio publicado: **600.000 al mes** desde el día 30. **Tarifa de arranque de 1.500.000** (lista; el presupuesto usa 1.000.000). Garantía: si los 6 puntos del informe no se entregan el día 15, se devuelve la tarifa de arranque.
 
 Convenciones:
 - **Dueños:** Fundador, Desarrollador, Contador externo o una skill (`/founder-cfo`, etc.).
@@ -48,7 +48,7 @@ Fechas festivas a tener en cuenta: 8 dic, 25 dic, 1 ene y 11 ene (Reyes). Entre 
 | 7 dic–8 ene | **Plantillas de Excel** (hojas «Inventario», «Activos», «Responsables», «Ubicaciones», «Cuadre») con las columnas de `ops.md` sección 2 y sus validaciones | Desarrollador (arma) · Fundador (revisa) | 18 dic | Sí |
 | 7 dic–8 ene | Software: empresas y roles, enlace seguro de carga, **importador de Excel con validaciones, cuadre libro contra balance** | Desarrollador | 8 ene | Sí |
 | 14 dic–15 ene | **Política de tratamiento de datos** (Ley 1581 de 2012). FREISDOM es encargado; el cliente es responsable | Fundador (borrador) · `/auditoria-interna` (revisión) | 15 ene | Sí |
-| 14 dic–22 ene | **Contrato SaaS** con: alcance del arranque (hasta 3 sedes, 1.500 activos, 3.000 referencias), **cláusula de encargo del tratamiento**, **garantía del día 15** (el reloj corre con archivos completos; devolución de la tarifa de arranque), datos del cliente entregados en Excel, mes a mes desde el día 30. Revisión de abogado: por cotizar (1,5 M en el presupuesto) | Fundador · `/founder-offer` (condiciones de la garantía) · `/auditoria-interna` (revisión) | 22 ene | Sí |
+| 14 dic–22 ene | **Contrato SaaS** con: alcance del arranque (hasta 500 activos fijos y el inventario de 1 bodega u obra en Bogotá; más de 3.000 referencias se cotiza aparte), **cláusula de encargo del tratamiento**, **garantía del día 15** (se activa si al día 15 no se entregan los 6 puntos del informe; el reloj corre con archivos completos y acceso, y si los archivos, el acceso o el conteo del cliente llegan tarde el día 15 se corre los mismos días, por escrito; devolución de la tarifa de arranque), datos del cliente entregados en Excel, mes a mes desde el día 30. Revisión de abogado: por cotizar (1,5 M en el presupuesto) | Fundador · `/founder-offer` (condiciones de la garantía) · `/auditoria-interna` (revisión) | 22 ene | Sí |
 | 4–15 ene | **Factura electrónica** habilitada (facturador gratuito de la DIAN o proveedor). Factura de prueba emitida | Contador externo | 15 ene | Sí |
 | 4–15 ene | Software: generador de etiquetas QR, **conteo desde el celular** (QR y código de barras, conteo ciego, foto, «no está en el libro»), **funciona sin señal** | Desarrollador | 15 ene | Sí |
 | 12–22 ene | Reuniones de 20 minutos con los contadores y revisores. Mostrar un informe de diferencias de ejemplo y preguntar si lo aceptarían como evidencia (`ops.md` riesgo 9). Pedir que presenten a un cliente con un faltante reciente | Fundador | 22 ene | Sí |

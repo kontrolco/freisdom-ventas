@@ -102,7 +102,7 @@ Fuera de los bonos, en el núcleo: tus datos en Excel siempre, mes a mes sin per
 - Si al día 15 no entregamos los 6 puntos del informe, **te devolvemos el 100 % de la tarifa de arranque.**
 - La primera mensualidad se cobra **solo después** de la entrega. Si la garantía se activa, no pagas nada.
 - Te quedas con el Excel limpio y las etiquetas puestas.
-- El reloj corre desde que llegan los archivos completos. Si tus archivos, el acceso o el conteo llegan tarde, el día 15 se corre los mismos días, por escrito.
+- El reloj corre desde que llegan los archivos completos y el acceso a la bodega u obra. Si tus archivos, el acceso o el conteo llegan tarde, el día 15 se corre los mismos días, por escrito.
 - No cubre que el revisor fiscal use o no el informe. Eso lo decide él.
 
 ### Urgencia y escasez (reales)
@@ -150,19 +150,19 @@ Por cliente que activa la garantía, a precio de lista:
 | Horas trabajadas (20 h; ~30 h en un piloto × 50.000) | 1.000.000 a 1.500.000 | Ya pagadas en sueldos fijos. No sale caja extra, pero se pierden |
 | Etiquetas y traslados | Por cotizar | Salida de caja |
 
-**Contra la reserva aprobada** (`numbers.json`: 3.000.000, calculada con arranque de 1,0 M):
+**Contra la reserva aprobada** (`numbers.json`: 4.500.000, 3 devoluciones de 1,5 M):
 
-| Devoluciones | A 1,0 M | A 1,5 M | ¿Alcanza la reserva de 3,0 M? |
+| Devoluciones | A 1,0 M | A 1,5 M | ¿Alcanza la reserva de 4,5 M? |
 |---:|---:|---:|---|
 | 1 | 1.000.000 | 1.500.000 | Sí |
-| 2 | 2.000.000 | 3.000.000 | Sí, justo |
-| 3 | 3.000.000 | **4.500.000** | **No a 1,5 M. Faltan 1,5 M** |
+| 2 | 2.000.000 | 3.000.000 | Sí |
+| 3 | 3.000.000 | **4.500.000** | Sí, justo |
 
-> **Alerta para el CFO (orden 6):** a 1,5 M la reserva de 3 M cubre **solo 2 devoluciones**, no las 3 que aprobó la junta. Para cubrir 3 hacen falta **4,5 M**. Esta oferta no cambia `numbers.json`. Lo decide `/founder-cfo`.
+> La reserva de 4,5 M cubre las 3 devoluciones a 1,5 M que aprobó la junta (`hoja-maestra.md`).
 
 **Tasa realista de reclamo** (SUPUESTO; ningún arranque se ha hecho):
 - Pilotos (primeros 5 cupos): 1 de 5 (20 %). Costo esperado: 1,5 M en caja. Cabe en la reserva.
-- Escenario malo: 2 de 5. Costo: 3,0 M. Agota la reserva.
+- Escenario malo: 2 de 5. Costo: 3,0 M. Cabe en la reserva.
 - Año 1 completo (19 arranques en la rampa del CFO) al 10 %: ~2 reclamos, ~2,9 M. Al 20 %: ~4 reclamos, ~5,7 M. Ahí la reserva no alcanza si no se repone con los arranques que sí se cobran.
 - **Tope natural:** con 2 arranques al mes, lo máximo que se puede devolver en un mes es 3,0 M.
 
@@ -217,12 +217,12 @@ Tres pilotos no son estadística. Son una señal de seguir o parar.
 
 ## 7. Inconsistencias encontradas (no se corrigen aquí)
 
-1. **Quién cuenta.** `pricing.md` §3 dice «FREISDOM cuenta los activos en sitio». `ops.md` dice que cuenta el personal del cliente, en parejas, y el fundador acompaña solo el día 5. Esta oferta sigue a `ops.md`, porque es lo que el equipo puede entregar. Hay que corregir `pricing.md` §3.
-2. **Alcance del arranque.** `ops.md` habla de hasta 3 sedes, 1.500 activos y 3.000 referencias. `pricing.md` pone «Una obra» en 500 activos y 1 bodega u obra. Esta oferta usa el de `pricing.md` (es el precio aprobado). El alcance de `ops.md` se parece más a «Varias obras».
-3. **Reserva de la garantía.** Cubre 2 devoluciones a 1,5 M, no 3 (§4).
+1. **Quién cuenta.** `pricing.md` §3 dice «FREISDOM cuenta los activos en sitio». `ops.md` dice que cuenta el personal del cliente, en parejas, y el fundador acompaña solo el día 5. Esta oferta sigue a `ops.md`, porque es lo que el equipo puede entregar. Corregido en `pricing.md` según `hoja-maestra.md`.
+2. **Alcance del arranque.** `ops.md` habla de hasta 3 sedes, 1.500 activos y 3.000 referencias. `pricing.md` pone «Una obra» en 500 activos y 1 bodega u obra. Esta oferta usa el de `pricing.md` (es el precio aprobado). El alcance de `ops.md` se parece más a «Varias obras». Corregido en `ops.md` según `hoja-maestra.md`.
+3. **Reserva de la garantía.** Subida a 4,5 M: cubre 3 devoluciones a 1,5 M (§4).
 4. **Cupos y capacidad.** Los 5 cupos no caben todos antes del 31 de marzo: los cupos 4 y 5 se firman antes y arrancan el 1 y el 15 de abril (§3).
 
 ## Siguiente
-- `/founder-cfo` (orden 6): decidir la reserva (3,0 o 4,5 M) y reponerla con los arranques cobrados.
+- `/founder-cfo` (orden 6): reponer la reserva de 4,5 M con los arranques cobrados.
 - `/founder-pricing`: corregir §3 (quién cuenta) y alinear el alcance con `ops.md`.
 - `/founder-marketing` (orden 8): usar el pitch de `pitch.md` con contadores y revisores fiscales.
