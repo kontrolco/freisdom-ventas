@@ -72,6 +72,8 @@ Bloqueado (con el motivo). Ordena las órdenes como las ordenó la junta.
 | volver a probar con compradores simulados | `/founder-consumer` |
 | una decisión de fondo que la junta no tomó, o datos nuevos que cambian el plan | `/founder-board` |
 | juntar todo y recalcular el veredicto | `/founder-plan` |
+| revisar procesos, control interno y cumplimiento normativo | `/auditoria-interna` (reporta a la junta, no al CEO) |
+| políticas contables NIIF, estados financieros proyectados, TIR y VPN | `/contador` |
 
 Son **del Fundador**, nunca de una skill:
 - hablar con clientes, contadores o revisores fiscales;
