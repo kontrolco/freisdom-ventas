@@ -91,3 +91,23 @@ Fuente: `founder/auditoria-interna.md` (6 dic 2026). Opinión: **control deficie
 | A11 | Actualizar este tablero cada semana con estado real; constituir la SAS y llevar libro de actas; aclarar si hay revisor fiscal o solo contador; revisión mensual del contador externo a pagos y facturas | H9 | CEO · Fundador · contador externo | 11 dic 2026 | Pendiente |
 | A12 | Ajustar etapas del CRM al proceso aprobado (precio antes de la demo, piloto pagado); decir «sin señal» y nombrar ERP solo después del ensayo; comparaciones solo con fuente verificada | H10 | Fundador · /founder-marketing | 29 ene 2027 | Pendiente |
 | A13 | ARL vigente para entrar a obra, SG-SST mínimo y decisión sobre las tres pólizas | H11 | Fundador · contador externo | 29 ene 2027 | Pendiente |
+
+## Cambios al producto pedidos por el contador
+Fuente: `founder/contador-modulo.md` (6 dic 2026). Opinión: **adaptado con brechas, solo en el papel** (el código del módulo no está versionado; se revisó el diseño de `ops.md`). Lo marcado «antes del piloto 1» debe estar listo el 1 de febrero de 2027.
+
+| # | Cambio | Norma | Responsable | Prioridad |
+|---|---|---|---|---|
+| C1 | Registrar movimientos entre la fecha de corte y el conteo (o la decisión escrita de congelar) y conciliar hacia atrás hasta el corte | NIIF pymes 13 y 17 | Desarrollador · /founder-ops | Antes del piloto 1 |
+| C2 | Reglas de valor: inventario al costo del libro; activo al valor neto en libros; sobrante sin valor hasta que lo asigne el contador del cliente | NIIF pymes 13 y 17 | Desarrollador · /founder-ops | Antes del piloto 1 |
+| C3 | Causa, fecha estimada («última vez visto») y soporte adjunto por cada diferencia | ET arts. 64 y 148; NIIF pymes 10 | Desarrollador · /founder-ops | Antes del piloto 1 |
+| C4 | Categoría «indicio de deterioro» en el conteo (dañado, obsoleto, sin uso), listada aparte en el informe | NIIF pymes 27 | Desarrollador · /founder-ops | Antes del piloto 1 |
+| C5 | Clase de diferencia «consumido o cargado a obra» y pregunta del día 1 sobre la política del material en obra | NIIF pymes 13 (y 23, por verificar) | Desarrollador · /founder-ops | Antes del piloto 1 |
+| C6 | Marca «posible error de un periodo anterior» en el borrador de ajustes | NIIF pymes 10 | Desarrollador · /founder-ops | Antes del piloto 1 |
+| C7 | Leyenda en PDF y Excel: no es comprobante contable, dictamen ni documento tributario; revisar efecto fiscal e IVA | ET art. 21-1 | Desarrollador · /founder-ops | Antes del piloto 1 |
+| C8 | Conteo bloqueado al cerrar la ubicación; actas con quién, cuándo, versión y huella del documento | Ley 527 de 1999 (requisitos por verificar) | Desarrollador · /founder-ops | Antes del piloto 1 |
+| C9 | Flujo de baja de activos: causa, soporte, aprobación, acta y valor neto a la fecha de baja | NIIF pymes 17; ET art. 148 | Desarrollador · /founder-ops | Después del piloto 1 (antes del día 30) |
+| C10 | Campos opcionales de activos: vida útil, valor residual, método, componente, costo fiscal y depreciación fiscal acumulada | NIIF pymes 17; ET arts. 137 y 772-1 | Desarrollador · /founder-ops | Después del piloto 1 |
+| C11 | Fórmula de costo del inventario como dato del cliente en la plantilla | NIIF pymes 13 | Desarrollador · /founder-ops | Después del piloto 1 |
+| C12 | Exportación para la conciliación fiscal: valor contable, fiscal, causa y soporte por faltante y baja; total anual de faltantes | ET arts. 64 y 772-1 | Desarrollador · /founder-ops | Después del piloto 1 |
+| C13 | Resumen por cuenta y clase para las notas de inventarios y PPE | NIIF pymes 8, 13 y 17 | Desarrollador · /founder-ops | Después del piloto 1 |
+| C14 | Regla de conservación y entrega completa de datos, fotos, actas y registro al terminar | Ley 962 de 2005 art. 28; ET art. 632 | Desarrollador · /founder-ops | Después del piloto 1 (cláusula en el contrato antes) |
