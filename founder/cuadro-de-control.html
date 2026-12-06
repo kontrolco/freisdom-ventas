@@ -9,7 +9,7 @@
    IDEA: el tablero de un comité de inversión: cuatro pruebas, los números y la lista de tareas.
    PICTURE: las cuatro pruebas del veredicto y la comparación del panel antes/después, arriba.
    COLOUR and TYPE: los de la marca (morado #6c2bd9, azul #1e40af), como docs/proceso.html.
-   LAYOUT: veredicto; números; panel; precio; tareas; condiciones; los 11 pasos. */
+   LAYOUT: veredicto; números; panel; precio; tareas; condiciones; los 11 pasos; mi tesis. */
 :root{color-scheme:light dark;
 --bg:light-dark(#faf9fc,#131118);--sf:light-dark(#fff,#1c1926);--sk:light-dark(#f3f1f7,#232030);
 --ink:light-dark(#1a1626,#edeaf4);--mu:light-dark(#6b6480,#a8a1b8);--bd:light-dark(#e5e1ec,#2e2940);
@@ -79,6 +79,20 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 code{font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--az);overflow-wrap:anywhere}
 .nav a:focus-visible,input:focus-visible{outline:3px solid var(--mo);outline-offset:2px}
 footer{margin:48px 0 40px;padding-top:16px;border-top:1px solid var(--bd);color:var(--mu);font-size:14px}
+.tesis-cab{padding:18px 20px;border-left:4px solid var(--mo)}
+.tesis-cab h3{margin:0 0 4px;font-size:18px;text-wrap:balance}.tesis-cab p{margin:2px 0;font-size:14.5px;color:var(--mu)}
+.conteo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.conteo .box{padding:12px 16px}.conteo .n{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.caps td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mu)}
+.caps td:nth-child(2){width:28%;font-weight:600}
+.alinear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.alinear .box{padding:14px 16px}.alinear h3{margin:0 0 6px;font-size:16px}
+.alinear dl{margin:0;font-size:14.5px}.alinear dt{color:var(--mu);font-size:13px;font-weight:600;margin-top:6px}.alinear dd{margin:0}
+.nav a.ts{color:var(--mo);border-color:var(--mo);background:var(--mobg);font-weight:600}
+h3.sec{font-size:17px;margin:26px 0 8px}
+@media(max-width:600px){.caps thead{display:none}.caps tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px;border-top:1px solid var(--bd)}
+.caps tr:first-child{border-top:0}.caps td{border:0;padding:0;width:auto!important}.caps td:last-child{grid-column:1/4;font-size:14px;color:var(--mu);margin-top:4px}
+.conteo{gap:6px}.conteo .box{padding:10px}.conteo .n{font-size:19px}.conteo .tag{white-space:normal}}
 @media(max-width:760px){.ver,.cmp{grid-template-columns:minmax(0,1fr)}.tension{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.checks{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}th,td{padding:8px}.tareas li{grid-template-columns:36px minmax(0,1fr)}.tareas .f{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -90,7 +104,7 @@ footer{margin:48px 0 40px;padding-top:16px;border-top:1px solid var(--bd);color:
  <p class="marca">FREISDOM · Paquete Founder · 6 de diciembre de 2026</p>
  <h1>Todavía no: el problema es real, pero falta el primer cliente que pague</h1>
  <p class="lead">Los 11 pasos están hechos. El veredicto lo calcula la herramienta del plan con los números, no se escribe a mano. Lo siguiente no es más análisis: son 3 pilotos pagados con empresas reales entre febrero y marzo de 2027.</p>
- <nav class="nav"><a href="#numeros">Números</a><a href="#panel">Panel</a><a href="#precio">Precio</a><a href="#tareas">Qué hacer</a><a href="#condiciones">Junta</a><a href="#pasos">Los 11 pasos</a></nav>
+ <nav class="nav"><a href="#numeros">Números</a><a href="#panel">Panel</a><a href="#precio">Precio</a><a href="#tareas">Qué hacer</a><a href="#condiciones">Junta</a><a href="#pasos">Los 11 pasos</a><a class="ts" href="#tesis">Mi tesis</a></nav>
  <div class="ver">
   <div class="big"><b>Veredicto del plan</b><div class="v">Todavía no</div><span>Pasan 2 de 4 pruebas. Lo que falla se arregla con clientes reales y costos reales.</span></div>
   <div class="checks" id="checks"></div>
@@ -135,6 +149,28 @@ footer{margin:48px 0 40px;padding-top:16px;border-top:1px solid var(--bd);color:
 <h2 id="pasos">Los 11 pasos</h2>
 <p class="sub">Todos hechos. Cada uno dejó su archivo en <code>founder/</code>; vuelve a correrlo cuando tengas datos reales.</p>
 <div class="pasos" id="lista-pasos"></div>
+
+<h2 id="tesis">Mi tesis</h2>
+<p class="sub">El trabajo de grado y el paquete Founder hablan del mismo negocio. Aquí está cada capítulo de la tesis, cómo va y de qué archivo de <code>founder/</code> sacar lo que le falta.</p>
+<div class="box tesis-cab">
+ <h3>Automatización de procesos para el fortalecimiento del control interno y la auditoría</h3>
+ <p>Lenny Felipe Pinilla Trujillo · Programa de Finanzas, Universidad El Bosque · Director: Abelardo Arciniegas Sánchez · Versión del 20 de agosto de 2026</p>
+</div>
+<div class="conteo" id="tesis-conteo"></div>
+
+<h3 class="sec">Capítulo por capítulo</h3>
+<div class="box scroll"><table class="caps"><thead><tr><th>Cap.</th><th>Capítulo</th><th>Estado</th><th>Qué le falta y de dónde sacarlo</th></tr></thead><tbody id="tesis-caps"></tbody></table></div>
+
+<h3 class="sec">Lo que hay que alinear entre la tesis y el análisis</h3>
+<p class="sub">Un jurado lee la tesis entera: si dos capítulos dicen cosas distintas, lo nota. Estas son las diferencias que encontré.</p>
+<div class="alinear" id="tesis-alinear"></div>
+
+<h3 class="sec">Para entregar la tesis</h3>
+<div class="box">
+ <div class="prog"><span id="tesis-cuenta">0 de 0</span><div class="m"><div id="tesis-barra"></div></div></div>
+ <ul class="tareas" id="tesis-tareas"></ul>
+</div>
+<p class="aviso">El panel de compradores es simulado. En la tesis preséntalo como un ejercicio de validación previa, no como clientes reales; la validación de verdad es el piloto (capítulo 7.5).</p>
 
 <footer>Plan completo en <code>founder/business-plan.md</code>, resumen en <code>founder/summary.md</code> y versión de una página en <code>founder/one-pager.md</code>. Compradores simulados y proyecciones con costos supuestos: los clientes reales y las cotizaciones reales los confirman. La junta aplica marcos publicados y no habla por sus autores. No es asesoría financiera, legal ni tributaria.</footer>
 </div>
@@ -199,6 +235,65 @@ const pasos=[
  ['ops','Operaciones','Rutinas de carga y piloto, riesgos y protección de datos.','ops.md'],
  ['launch','Lanzamiento','3 pilotos pagados del 1 de febrero al 31 de marzo de 2027.','launch.md'],
  ['plan','Plan de negocio','Veredicto calculado: «Todavía no».','business-plan.md']];
+const T={ok:['Completo','t-ok'],mid:['En borrador','t-mid'],no:['Vacío','t-no']};
+const caps=[
+ ['—','Resumen, Abstract y palabras clave','no','Están vacíos. Base: founder/summary.md y founder/one-pager.md.'],
+ ['1','Introducción','mid','Escrita. Falta revisión de ortografía y redacción.'],
+ ['2','Objetivos','ok','General y cuatro específicos. Solo revisión de redacción.'],
+ ['3','Idea de negocio y antecedentes','ok','Completo. La propuesta de valor (3.2.5) puede usar la frase de founder/marketing.md.'],
+ ['4','Necesidades del cliente','ok','Completo. Puede sumar los tres segmentos y las objeciones de founder/customer.json.'],
+ ['5','Oportunidad de mercado','mid','Falta la parte que la tesis marca como pendiente: tendencias en auditoría y control interno.'],
+ ['6','Competencia comercial','ok','Completo. founder/competitors.md suma competidores, precios y quejas públicas con su enlace.'],
+ ['7.1–7.4','Producto, innovación, CANVAS y ventajas','ok','Completo. El CANVAS dice «piloto ejecutado» y el 8.1 dice «Fase 1»: dejar uno solo.'],
+ ['7.5','Validación técnica y de mercado','no','Vacío. Método y resultados: founder/panel-v2/ (simulado) y el piloto real de founder/launch.md.'],
+ ['8.1','Avance logrado','mid','Pendiente el avance técnico, comercial y legal. Usar el estado de las tareas de este cuadro.'],
+ ['8.2','Ficha técnica','mid','La unidad de medida dice «modelo a definir». Ya está: suscripción mensual por plan, en founder/pricing.md.'],
+ ['8.3','Normatividad y registro de marca','ok','Completo. founder/ops.md (sección 5) y founder/brand.md suman la búsqueda en la SIC y los dominios.'],
+ ['8.4','Condiciones técnicas','no','Vacío. Herramientas y proveedores en founder/ops.md (sección 2).'],
+ ['8.5–8.7','Infraestructura, producción y cadena de suministro','ok','Completo: inversión de 20,4 M, ocho etapas de producción y cadena de valor.'],
+ ['8.8','Canales','ok','Completo. founder/marketing.md suma la campaña de 30 días.'],
+ ['8.9','Negocios sostenibles','ok','Completo: ODS 8, 9, 12 y 16.'],
+ ['9','Equipo de trabajo','ok','Completo, con cargos, salarios y factor prestacional.'],
+ ['10.1–10.2','Estrategias y capacidad productiva','ok','Completo. Su capacidad de 60 clientes coincide con la del análisis.'],
+ ['10.3','Riesgos y contingencia','mid','El riesgo 1 (falta de adopción) no tiene contingencia. Está en founder/ops.md (sección 6) y en la prueba de founder/launch.md.'],
+ ['11.1','Estrategia de ingresos','mid','Cifras sin validar. Alinear con founder/pricing.md y el panel.'],
+ ['11.2–11.8','Preoperativo, proyecciones, financiación, capital de trabajo y flujo de caja','no','Vacíos. Mes a mes y caja necesaria en founder/cfo.md, pero con los costos de la propia tesis.'],
+ ['11.9','Indicadores financieros','no','Equilibrio y caja en founder/cfo.md. TIR, VPN, ROI y payback aún no están calculados.'],
+ ['12','Referencias','mid','Faltan las fichas de las empresas citadas. Los enlaces están en founder/competitors.csv.'],
+ ['13','Declaración ética','ok','Completo.'],
+ ['14','Anexos','no','Vacío. Candidatos: cronograma (founder/launch.md), resultados del panel y flujo de caja.']];
+document.getElementById('tesis-caps').innerHTML=caps.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td><span class="tag ${T[c[2]][1]}">${T[c[2]][0]}</span></td><td>${esc(c[3])}</td></tr>`).join('');
+const cnt=k=>caps.filter(c=>c[2]===k).length;
+document.getElementById('tesis-conteo').innerHTML=[['ok','Completos'],['mid','En borrador'],['no','Vacíos']].map(([k,l])=>`<div class="box"><span class="tag ${T[k][1]}">${l}</span><div class="n">${cnt(k)} de ${caps.length}</div></div>`).join('');
+const alinear=[
+ ['Foco del producto','Inventarios y activos fijos: conteos, conciliación libro-físico, NIC 2 y NIC 16.','Caja menor, legalizaciones, gastos y vehículos (los módulos del repositorio).','Elegir un módulo líder y usarlo igual en los dos documentos.'],
+ ['Precio','150.000 a 500.000 por módulo; paquete de 1 a 2 M al mes.','Planes de 600.000, 900.000 y 1,5 M. El panel aguanta ~450.000 por módulo.','El rango de la tesis cuadra con el panel. Decidir una tabla y repetirla en 11.1 y en pricing.md.'],
+ ['Ingresos del año 1','~360 M con 30 clientes.','91,8 M: los clientes llegan de a poco, de 0 a 19 en el mes 12.','Con 30 clientes todo el año desde el mes 1 no cuadra. Usar una rampa mes a mes.'],
+ ['Costos','Propios: equipo del 9.2, inversión de 20,4 M (8.5) y estrategias del 10.1.','Supuestos: 11,3 M al mes y 17,5 M de inversión.','Los de la tesis son mejores. Pasarlos a founder/numbers.json y volver a correr /founder-cfo.'],
+ ['Competidores','Giitic, Payana, Pirani, Fisapay, Tipalti, Hilti ON!Track.','Kiaro, SmartAssets, cloudFleet, Siigo, Alegra… Solo Tickelia está en las dos.','Unir las dos listas. Giitic, el competidor más directo en la tesis, no está en el análisis.'],
+ ['Estado del piloto','El CANVAS dice «piloto ejecutado»; el 8.1, «Fase 1, diagnóstico».','Ningún cliente externo ha pagado todavía.','Decir en todas partes en qué punto está de verdad.']];
+document.getElementById('tesis-alinear').innerHTML=alinear.map(a=>`<div class="box"><h3>${esc(a[0])}</h3><dl><dt>Tesis</dt><dd>${esc(a[1])}</dd><dt>Análisis Founder</dt><dd>${esc(a[2])}</dd><dt>Qué hacer</dt><dd>${esc(a[3])}</dd></dl></div>`).join('');
+const tt=[
+ ['Decidir el foco (inventarios y activos, o caja menor y gastos) y usarlo igual en todo','Capítulos 3, 7 y 8.2'],
+ ['Pasar los costos de la tesis a numbers.json y volver a correr /founder-cfo','Capítulos 9.2, 8.5 y 10.1'],
+ ['Escribir las proyecciones, el flujo de caja y la financiación con ese resultado','Capítulos 11.2 a 11.8'],
+ ['Calcular TIR, VPN, ROI y payback','Capítulo 11.9'],
+ ['Unificar la tabla de precios','Capítulos 8.2 y 11.1'],
+ ['Escribir la validación: método del panel y resultado del piloto real','Capítulo 7.5'],
+ ['Escribir la contingencia del riesgo de falta de adopción','Capítulo 10.3'],
+ ['Describir las condiciones técnicas','Capítulo 8.4'],
+ ['Unir las listas de competidores y completar las fichas bibliográficas','Capítulos 6 y 12'],
+ ['Escribir el Resumen, el Abstract y las palabras clave','Inicio'],
+ ['Armar los anexos: cronograma, panel y flujo de caja','Capítulo 14'],
+ ['Revisión final de ortografía y redacción','Todo el documento']];
+const KT='freisdom-tesis-v1';let tok=[];
+try{tok=JSON.parse(localStorage.getItem(KT)||'[]')}catch(e){}
+const ut=document.getElementById('tesis-tareas');
+ut.innerHTML=tt.map((t,i)=>`<li id="tt${i}"><input type="checkbox" id="tk${i}"><label for="tk${i}">${esc(t[0])}</label><span class="q">${esc(t[1])}</span></li>`).join('');
+const pintarT=()=>{let n=0;tt.forEach((t,i)=>{const on=tok.includes(i);document.getElementById('tk'+i).checked=on;document.getElementById('tt'+i).classList.toggle('ok',on);if(on)n++});
+ document.getElementById('tesis-cuenta').textContent=`${n} de ${tt.length} hechas`;document.getElementById('tesis-barra').style.width=(100*n/tt.length)+'%'};
+ut.addEventListener('change',e=>{const i=+e.target.id.slice(2);tok=e.target.checked?[...new Set([...tok,i])]:tok.filter(x=>x!==i);try{localStorage.setItem(KT,JSON.stringify(tok))}catch(err){}pintarT()});
+pintarT();
 document.getElementById("lista-pasos").innerHTML=pasos.map((p,i)=>`<div class="box paso"><i>${i+1}</i><h3>${esc(p[1])} <span class="tag t-ok">Hecho</span></h3><p>${esc(p[2])}</p><p><code>founder/${esc(p[3])}</code> · <code>/founder-${esc(p[0])}</code></p></div>`).join('');
 }
 </script>
