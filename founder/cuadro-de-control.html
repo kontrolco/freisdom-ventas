@@ -90,6 +90,21 @@ footer{margin:48px 0 40px;padding-top:16px;border-top:1px solid var(--bd);color:
 .alinear dl{margin:0;font-size:14.5px}.alinear dt{color:var(--mu);font-size:13px;font-weight:600;margin-top:6px}.alinear dd{margin:0}
 .nav a.ts{color:var(--mo);border-color:var(--mo);background:var(--mobg);font-weight:600}
 h3.sec{font-size:17px;margin:26px 0 8px}
+.org{display:flex;flex-direction:column;align-items:center}
+.org .lvl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;position:relative;padding-top:22px;width:100%}
+.org .lvl::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--bd)}
+.org .lvl:first-child{padding-top:0}.org .lvl:first-child::before{display:none}
+.nodo{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;text-align:center;min-width:150px;max-width:100%}
+.nodo b{display:block;font-size:15px}.nodo span{display:block;font-size:13px;color:var(--mu)}
+.nodo.top{border:2px solid var(--mo);background:var(--mobg)}.nodo.junta{border-left:4px solid var(--az)}.nodo.ctrl{border-style:dashed}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;width:100%}
+.area{padding:12px 14px}.area h4{margin:0 0 8px;font-size:14px;color:var(--mo)}
+.area ul{margin:0;padding:0;list-style:none;font-size:14px}.area li{padding:4px 0;border-top:1px solid var(--bd)}.area li:first-child{border-top:0}
+.area code{font-size:12px}
+.equipo td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:600px){.equipo thead{display:none}.equipo tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px;border-top:1px solid var(--bd)}
+.equipo tr:first-child{border-top:0}.equipo td{border:0;padding:0}.equipo td:nth-child(2),.equipo td:nth-child(4){grid-column:1/3;font-size:14px;color:var(--mu)}
+.equipo td:nth-child(3){grid-row:1;grid-column:2}}
 @media(max-width:600px){.caps thead{display:none}.caps tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px;border-top:1px solid var(--bd)}
 .caps tr:first-child{border-top:0}.caps td{border:0;padding:0;width:auto!important}.caps td:last-child{grid-column:1/4;font-size:14px;color:var(--mu);margin-top:4px}
 .conteo{gap:6px}.conteo .box{padding:10px}.conteo .n{font-size:19px}.conteo .tag{white-space:normal}}
@@ -104,7 +119,7 @@ h3.sec{font-size:17px;margin:26px 0 8px}
  <p class="marca">FREISDOM · Paquete Founder · 6 de diciembre de 2026</p>
  <h1>Todavía no: el problema es real, pero falta el primer cliente que pague</h1>
  <p class="lead">Los 11 pasos están hechos. El veredicto lo calcula la herramienta del plan con los números, no se escribe a mano. Lo siguiente no es más análisis: son 3 pilotos pagados con empresas reales entre febrero y marzo de 2027.</p>
- <nav class="nav"><a href="#numeros">Números</a><a href="#panel">Panel</a><a href="#precio">Precio</a><a href="#tareas">Qué hacer</a><a href="#condiciones">Junta</a><a href="#pasos">Los 11 pasos</a><a class="ts" href="#tesis">Mi tesis</a></nav>
+ <nav class="nav"><a href="#numeros">Números</a><a href="#panel">Panel</a><a href="#precio">Precio</a><a href="#tareas">Qué hacer</a><a href="#condiciones">Junta</a><a href="#pasos">Los 11 pasos</a><a href="#equipo">Equipo</a><a class="ts" href="#tesis">Mi tesis</a></nav>
  <div class="ver">
   <div class="big"><b>Veredicto del plan</b><div class="v">Todavía no</div><span>Pasan 2 de 4 pruebas. Lo que falla se arregla con clientes reales y costos reales.</span></div>
   <div class="checks" id="checks"></div>
@@ -149,6 +164,19 @@ h3.sec{font-size:17px;margin:26px 0 8px}
 <h2 id="pasos">Los 11 pasos</h2>
 <p class="sub">Todos hechos. Cada uno dejó su archivo en <code>founder/</code>; vuelve a correrlo cuando tengas datos reales.</p>
 <div class="pasos" id="lista-pasos"></div>
+
+<h2 id="equipo">El equipo y qué está haciendo cada uno</h2>
+<p class="sub">FREISDOM funciona como una empresa: el accionista manda sobre la junta, la junta decide, el CEO reparte las órdenes y cada área es una skill. La auditoría interna reporta a la junta, no al CEO. Las personas reales son tú, el desarrollador y el contador externo (tesis 9.2).</p>
+<div class="box" style="padding:18px 14px">
+ <div class="org">
+  <div class="lvl"><div class="nodo top"><b>Accionista mayoritario</b><span>Fundador · aprueba lo que decide la asamblea</span></div></div>
+  <div class="lvl"><div class="nodo junta"><b>Junta directiva</b><span>Lentes Offers · Monopoly · Product</span><span><code>/founder-board</code></span></div><div class="nodo ctrl"><b>Auditoría interna</b><span>Procesos y regulación · reporta a la junta</span><span><code>/auditoria-interna</code></span></div></div>
+  <div class="lvl"><div class="nodo top"><b>CEO</b><span>Convierte lo que decide la junta en órdenes</span><span><code>/founder-ceo</code></span></div></div>
+  <div class="lvl"><div class="areas" id="org-areas"></div></div>
+ </div>
+</div>
+<h3 class="sec">Qué está haciendo cada uno</h3>
+<div class="box scroll"><table class="equipo"><thead><tr><th>Quién</th><th>Qué está haciendo</th><th>Estado</th><th>Dónde queda</th></tr></thead><tbody id="equipo-lista"></tbody></table></div>
 
 <h2 id="tesis">Mi tesis</h2>
 <p class="sub">El trabajo de grado y el paquete Founder hablan del mismo negocio. Aquí está cada capítulo de la tesis, cómo va y de qué archivo de <code>founder/</code> sacar lo que le falta.</p>
@@ -235,6 +263,28 @@ const pasos=[
  ['ops','Operaciones','Rutinas de carga y piloto, riesgos y protección de datos.','ops.md'],
  ['launch','Lanzamiento','3 pilotos pagados del 1 de febrero al 31 de marzo de 2027.','launch.md'],
  ['plan','Plan de negocio','Veredicto calculado: «Todavía no».','business-plan.md']];
+const areas=[
+ ['Finanzas',[['CFO','founder-cfo'],['Contador (NIIF)','contador'],['Precio','founder-pricing']]],
+ ['Comercial',[['Competidores','founder-competitors'],['Panel de compradores','founder-consumer'],['Oferta','founder-offer'],['Marketing','founder-marketing'],['Marca','founder-brand']]],
+ ['Operaciones',[['Operaciones','founder-ops'],['Lanzamiento','founder-launch']]],
+ ['Planeación',[['Plan de negocio','founder-plan']]]];
+document.getElementById('org-areas').innerHTML=areas.map(a=>`<div class="box area"><h4>${esc(a[0])}</h4><ul>${a[1].map(x=>`<li>${esc(x[0])} <code>/${esc(x[1])}</code></li>`).join('')}</ul></div>`).join('');
+const ES={ok:['Hecho','t-ok'],mid:['En curso','t-mid'],no:['Pendiente','t-no'],tu:['Te toca','t-mo']};
+const equipo=[
+ ['Accionista (tú)','Aprobaste todo lo que se dijo en la asamblea. Te toca: corregir el CANVAS, la ruta emprendedora del SENA y llamar a contadores y revisores fiscales.','tu','founder/ceo.md'],
+ ['Junta directiva','Votó el foco (3 «financiar si», 4,0 de 10) y el aval al presupuesto del Fondo Emprender (3 «sí con condiciones»).','ok','founder/asamblea.md · founder/aval-fondo.md'],
+ ['CEO','Abrió el tablero con tus decisiones y reparte 11 órdenes de la junta.','mid','founder/ceo.md'],
+ ['CFO','Rehízo los números con los costos de tu tesis y el precio de 600.000.','ok','founder/cfo.md'],
+ ['Contador (NIIF)','Políticas NIIF, estados proyectados, TIR y VPN para el capítulo 11.','mid','founder/contador.md'],
+ ['Competidores','Estudia a Giitic, SmartAssets y Kiaro para el foco nuevo.','mid','founder/competitors-v2.md'],
+ ['Operaciones','Escribe el recorrido del cliente del minuto 0 al día 15.','mid','founder/ops.md'],
+ ['Precio','Tarifa de arranque y precio de 600.000.','no','founder/pricing.md'],
+ ['Oferta','Reescribir la oferta para inventarios y activos fijos.','no','founder/offer.md'],
+ ['Marketing','Un solo canal: contadores y revisores fiscales.','no','founder/marketing.md'],
+ ['Lanzamiento','Pilotos, regla de salida y calendario del Fondo Emprender.','no','founder/launch.md'],
+ ['Auditoría interna','Revisar procesos y regulación cuando estén escritos.','no','founder/auditoria-interna.md'],
+ ['Plan de negocio','Recalcular el veredicto al final.','no','founder/business-plan.md']];
+document.getElementById('equipo-lista').innerHTML=equipo.map(e=>`<tr><td>${esc(e[0])}</td><td>${esc(e[1])}</td><td><span class="tag ${ES[e[2]][1]}">${ES[e[2]][0]}</span></td><td><code>${esc(e[3])}</code></td></tr>`).join('');
 const T={ok:['Completo','t-ok'],mid:['En borrador','t-mid'],no:['Vacío','t-no']};
 const caps=[
  ['—','Resumen, Abstract y palabras clave','no','Están vacíos. Base: founder/summary.md y founder/one-pager.md.'],
