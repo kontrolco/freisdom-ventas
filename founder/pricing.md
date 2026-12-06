@@ -80,14 +80,14 @@ Los tres peldaños son **el mismo módulo**. Cambia el tamaño: cuántos activos
 ## 3. Qué incluye la tarifa de arranque
 
 1. **Carga del Excel.** El cliente exporta de su ERP (Siigo, World Office, SAP B1 u otro) el listado de activos fijos y el inventario de bodega u obra. FREISDOM lo limpia y lo carga. El equipo del cliente no digita.
-2. **Conteo físico en sitio.** FREISDOM cuenta los activos y el inventario de una bodega u obra en Bogotá. Hasta 500 activos.
+2. **Conteo físico en sitio.** Cuenta el personal del cliente, en parejas, con su celular y la app de FREISDOM; el fundador acompaña el primer conteo (ver `ops.md`). Una bodega u obra en Bogotá, hasta 500 activos.
 3. **Etiquetas QR** para los activos contados (hasta 500). Costo real por cotizar.
 4. **Conciliación libro-físico.** Faltantes, sobrantes, diferencias de ubicación y de custodio.
 5. **Informe del día 15.** Lista de diferencias explicadas. Excel con los ajustes propuestos para que el contador del cliente los registre. Versión para el revisor fiscal.
 
 **No incluye:** avalúos, depreciación NIIF, el registro contable de los ajustes (lo hace el contador del cliente), integración con SAP B1, ni otros módulos.
 
-**El reloj del día 15** arranca cuando el cliente entrega el Excel exportado, da acceso a la bodega u obra y nombra un contacto. El recorrido exacto lo define `/founder-ops` (orden 3, pendiente).
+**El reloj del día 15** arranca cuando el cliente entrega el Excel exportado, da acceso a la bodega u obra y nombra un contacto. El recorrido exacto está en `ops.md`.
 
 ## 4. La garantía del día 15
 

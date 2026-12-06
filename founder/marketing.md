@@ -102,12 +102,11 @@ Tres versiones:
 **Meta:** 3 pilotos pagados (arranque cobrado y fecha del día 15 escrita), todos por el canal.
 
 **Restricción de capacidad:** 2 arranques al mes, uno por quincena (`ops.md`). Entonces:
-- **Piloto 1:** se cierra a más tardar el **viernes 12 de febrero**. Arranca el **lunes 15 de febrero**. Día 15 ≈ 2 de marzo.
-- **Piloto 2:** se cierra en febrero. Arranca el **lunes 1 de marzo**. Día 15 ≈ 16 de marzo.
-- **Piloto 3:** se cierra en febrero. Arranca el **lunes 15 de marzo**. Día 15 ≈ 30 de marzo, justo antes del 31 (regla de salida).
+> **Calendario corregido por el CEO (6 dic 2026):** las fechas las fija `launch.md`, que empieza a contactar al canal en diciembre y cierra el piloto 1 en enero. El plan de febrero de abajo sirve para cerrar los pilotos 2 y 3 y llenar la lista de espera.
+- **Piloto 1:** se cierra en enero. Arranca el **miércoles 3 de febrero**. Día 15: 18 de febrero.
+- **Piloto 2:** se cierra a más tardar el 12 de febrero. Arranca el **miércoles 17 de febrero**. Día 15: 4 de marzo.
+- **Piloto 3:** se cierra a más tardar el 26 de febrero. Arranca el **miércoles 3 de marzo**. Día 15: 18 de marzo.
 - Un cuarto interesado va a lista de espera, con fecha de abril escrita. Es urgencia real, no inventada.
-
-**Choque con `ops.md`:** ops proponía el piloto 1 el 1 de febrero. Eso exige cerrar en enero. Si el fundador cierra uno en enero, todo se corre dos semanas antes. Si no, vale este calendario.
 
 **Horas del fundador en febrero (SUPUESTO, unas 86 h):**
 
@@ -151,14 +150,14 @@ Tres versiones:
 | Lun 8 feb | 10 contactos nuevos. Seguimiento a los de la semana 1 | Gancho 1 |
 | Mar 9 – jue 11 feb | 4 reuniones con el canal. 2 diagnósticos con las primeras empresas referidas | Ganchos 4, 5, 6 |
 | **Vie 12 feb** | **Fecha límite para cobrar el arranque del piloto 1.** Revisión semanal | Gancho 10 |
-| Lun 15 feb | **Día 0 del piloto 1.** 10 contactos nuevos | Gancho 2 |
+| Lun 15 feb | 10 contactos nuevos. (El piloto 1 va por su día 12; entrega el 18 de febrero) | Gancho 2 |
 | Mar 16 – jue 18 feb | Piloto 1: reunión de arranque, cuadre del libro. 4 reuniones con el canal. 2 diagnósticos | Ganchos 5, 7, 8 |
 | Vie 19 feb | Propuestas escritas a los diagnósticos. Revisión semanal | Gancho 10 |
 | Sáb 20 feb | Piloto 1, día 5: acompañamiento en sitio del primer conteo (si la obra trabaja; si no, lunes 22) | — |
 | Lun 22 feb | 10 contactos nuevos. Seguimiento a las propuestas | Gancho 3 |
 | Mar 23 – mié 24 feb | 4 reuniones con el canal. 2 diagnósticos | Ganchos 6, 7 |
 | **Jue 25 feb** | **Webinar 1** para contadores y revisores: «Toma física y conciliación libro-físico en el cierre de 2026: qué revisar antes de la asamblea». Contenido técnico, sin venta dura, sin casos (no hay) | Gancho 9 |
-| **Vie 26 feb** | **Fecha límite para cobrar los arranques de los pilotos 2 y 3**, con fechas 1 y 15 de marzo escritas. Revisión del mes | Gancho 10 |
+| **Vie 26 feb** | **Fecha límite para cobrar los arranques de los pilotos 2 y 3**, con fechas 17 de febrero y 3 de marzo escritas. Revisión del mes | Gancho 10 |
 | Sáb 27 – dom 28 feb | Agradecer a cada contador que refirió (llamada personal). Anotar cada «no» y por qué | — |
 
 **Cuando no haya nada nuevo que decir:** volver con los contadores a mostrar el proceso real. Cómo se ve el cuadre del libro contra el balance. Cómo es un conteo ciego. Con datos de ejemplo, marcados.

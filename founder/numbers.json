@@ -23,7 +23,7 @@
     {"label": "Constitución SAS y registro mercantil (tesis 8.5)", "cost": 1500000},
     {"label": "Registro de marca en la SIC (tesis 8.5)", "cost": 1500000},
     {"label": "Protección de datos y términos SaaS (tesis 8.5)", "cost": 1500000},
-    {"label": "Reserva para devolver 3 tarifas de arranque por la garantía del día 15 (aval de la junta)", "cost": 3000000}
+    {"label": "Reserva para devolver 3 tarifas de arranque de 1,5 M por la garantía del día 15 (aval de la junta; ajustada por la oferta)", "cost": 4500000}
   ],
   "days_per_month": 1,
   "plan_per_day": 30,
