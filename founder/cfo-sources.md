@@ -8,7 +8,7 @@
 | Contador externo | 800.000/mes | Tesis 9.2 |
 | Nube y dominio | 6.000.000/año | Tesis 8.5. Por cotizar para un solo módulo |
 | Licencias | 2.400.000/año | Tesis 8.5 |
-| Webinars | 300.000 cada uno, trimestrales | Tesis 10.1; frecuencia elegida por el CEO |
+| Webinars | 300.000 cada uno, 4 al año | Tesis 10.1; frecuencia elegida por el CEO |
 | Casos de éxito | 1.500.000 una vez | Tesis 10.1 |
 | Canal | 500.000/mes | ESTIMADO (asamblea/fondo-brief.md) |
 | Comisión de referido | 10 % del primer año | Tesis 10.1 |

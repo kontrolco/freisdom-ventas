@@ -15,7 +15,7 @@
     {"label": "Nube y dominio, base (tesis 8.5: 6 M al año)", "cost": 500000},
     {"label": "Licencias y herramientas (tesis 8.5: 2,4 M al año)", "cost": 200000},
     {"label": "Canal: visitas a contadores y revisores fiscales (ESTIMADO)", "cost": 500000},
-    {"label": "Webinars trimestrales (tesis 10.1: 300.000 cada uno)", "cost": 75000},
+    {"label": "Webinars trimestrales, 4 al año (tesis 10.1: 300.000 cada uno)", "cost": 100000},
     {"label": "Casos de éxito (tesis 10.1: 1,5 M una vez), repartido", "cost": 125000}
   ],
   "startup": [
