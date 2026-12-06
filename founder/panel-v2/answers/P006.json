@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ya me vendieron un sistema que prometía lo mismo y terminó abandonado con un soporte que nunca contestaba. Una empresa nueva sin un solo cliente que me pueda contar cómo le fue no me va a hacer meter otra vez a mi gente en eso, y con Excel y la contadora ya salimos del paso.",
+  "objection": "No tienen ni un cliente real que yo pueda llamar; si en seis meses FREISDOM cierra o el soporte por WhatsApp deja de contestar, otra vez me quedo con un sistema muerto y la junta preguntándome por qué pagué.",
+  "would_change_my_mind": "Hablar con un gerente de una empresa parecida a la mía que lleve varios meses usándolo y me diga que su gente sí entra cada semana.",
+  "price_too_cheap": 150000,
+  "price_cheap": 350000,
+  "price_expensive": 700000,
+  "price_too_expensive": 1200000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Que ustedes me carguen el Excel me quita la excusa de la digitación, eso sí, pero mi Excel funciona y mi gente ya lo sabe llenar. No me voy a gastar 600 mil al mes para cambiar algo que no está roto, y menos con una empresa que nadie ha usado todavía.",
+  "objection": "Mis conductores y técnicos están todo el día en terreno; dudo que se pongan a entrar a otro sistema cada semana, y si no lo usan termino pagando por una herramienta y volviendo al Excel igual.",
+  "would_change_my_mind": "Ver a una pyme parecida a la mía, con vehículos en terreno, usándolo de verdad hace varios meses y que me cuente cuánto plata o tiempo se ahorró frente al Excel.",
+  "price_too_cheap": 100000,
+  "price_cheap": 250000,
+  "price_expensive": 450000,
+  "price_too_expensive": 700000
+}

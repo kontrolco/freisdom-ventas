@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mi Excel lleva años funcionando más o menos y mis jefes me reportan por WhatsApp; no veo por qué pagar 600.000 al mes, más de 7 millones al año, por algo que ya resuelvo con una hoja de cálculo.",
+  "objection": "Es una empresa nueva sin un solo cliente que me pueda contar cómo le fue; si se quiebran o el que me contesta el WhatsApp se va, ¿quién me ayuda cuando algo falle y mis datos de caja menor quedan dónde?",
+  "would_change_my_mind": "Que otro dueño de pyme que yo conozca me muestre que lo usa hace meses y le ahorró plata o le pilló un faltante en caja menor que el Excel no mostraba.",
+  "price_too_cheap": 100000,
+  "price_cheap": 200000,
+  "price_expensive": 400000,
+  "price_too_expensive": 600000
+}

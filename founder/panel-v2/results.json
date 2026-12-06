@@ -1,0 +1,149 @@
+{
+ "business": "FREISDOM: software de control operativo por módulos (caja menor, legalizaciones de gastos, producción, proyectos, equipos y vehículos) para pymes colombianas",
+ "seed": 705896,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 3,
+ "passes": 17,
+ "buy_rate": 0.15,
+ "by_segment": [
+  [
+   "Pyme pequeña (100 a 250 activos), el dueño decide todo",
+   8,
+   0.25
+  ],
+  [
+   "Pyme mediana (250 a 600 activos), gerente con junta o socios",
+   8,
+   0.125
+  ],
+  [
+   "Pyme grande (600 a 900 activos), director administrativo que responde a gerencia",
+   4,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Apagando incendios",
+   3,
+   1.0
+  ],
+  [
+   "Fiel a su Excel",
+   5,
+   0.0
+  ],
+  [
+   "Cuida cada peso",
+   3,
+   0.0
+  ],
+  [
+   "Quemado por un software anterior",
+   3,
+   0.0
+  ],
+  [
+   "Delega en su gente",
+   3,
+   0.0
+  ],
+  [
+   "Con el ERP contable de siempre",
+   3,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "$114,768,000 to $142,405,000",
+   7,
+   0.2857142857142857
+  ],
+  [
+   "under $114,768,000",
+   6,
+   0.16666666666666666
+  ],
+  [
+   "$142,405,000 and up",
+   7,
+   0.0
+  ]
+ ],
+ "why_not": [
+  [
+   "trust",
+   9,
+   [
+    "Mi Excel lleva años funcionando más o menos y la gerencia no me ha pedido cambiarlo. Meter los datos de 800 activos en una empresa nueva que nadie conoce y que no tiene un solo cliente publicado es un riesgo que yo tendría que explicarle a gerencia si sale mal.",
+    "Ya me vendieron un sistema que prometía lo mismo y terminó abandonado con un soporte que nunca contestaba. Una empresa nueva sin un solo cliente que me pueda contar cómo le fue no me va a hacer meter otra vez a mi gente en eso, y con Excel y la contadora ya salimos del paso."
+   ],
+   [
+    "P005",
+    "P006"
+   ]
+  ],
+  [
+   "habit",
+   4,
+   [
+    "Mi Excel lleva años funcionando más o menos y mis jefes me reportan por WhatsApp; no veo por qué pagar 600.000 al mes, más de 7 millones al año, por algo que ya resuelvo con una hoja de cálculo.",
+    "Me gusta que pongan el precio de una, eso sí, pero mi Excel funciona más o menos y con 700 activos me toca el plan Completo a 1.500.000 al mes; no le voy a llevar eso a gerencia para cambiar algo que no está roto, y menos con una empresa que no tiene ni un cliente."
+   ],
+   [
+    "P002",
+    "P009"
+   ]
+  ],
+  [
+   "price",
+   4,
+   [
+    "600 mil al mes son más de 7 millones al año por algo que hoy me resuelven el Excel y el contador que viene una vez al mes. Y con mis activos el Arranque me queda justo, así que pronto me empujan al de 900.",
+    "Seiscientos mil al mes por un solo módulo son 7,2 millones al año más IVA, y con 150 activos de tope ni siquiera me alcanza para la flota que tengo. Por eso consigo una app de flota que me cobra por vehículo, y la caja menor la sigo llevando en Excel."
+   ],
+   [
+    "P003",
+    "P004"
+   ]
+  ]
+ ],
+ "why_yes": [
+  [
+   "need",
+   3,
+   [
+    "Después del faltante en caja menor la junta me está preguntando qué controles tengo, y que ustedes carguen mi Excel y yo solo pague si la gente lo usa me deja probar sin arriesgar plata. Entro con el piloto de caja menor, y si al día 15 nadie lo abre, no pago y sigo con Excel.",
+    "Acabo de tener un faltante en caja menor y necesito control ya; si ellos cargan el Excel y no pago si mi gente no lo usa, pruebo el piloto de caja menor con el plan Arranque. Pero si al día 15 no veo el control claro, me salgo."
+   ],
+   [
+    "P001",
+    "P017"
+   ]
+  ]
+ ],
+ "flip": [
+  "Que otro dueño de pyme que yo conozca me muestre que lo usa hace meses y le ahorró plata o le pilló un faltante en caja menor que el Excel no mostraba.",
+  "Que el Arranque bajara a unos 250 o 300 mil, o que me cobraran por vehículo, y que un dueño de una empresa como la mía me contara que de verdad le ahorró plata.",
+  "Que me cobren por vehículo o activo, unos 2.000 a 3.000 pesos por activo al mes, y que el módulo de flota solo me salga por menos de 300.000 al mes.",
+  "Hablar con el director administrativo de una empresa de mi tamaño que lo lleve varios meses usando y me diga que le funcionó.",
+  "Hablar con un gerente de una empresa parecida a la mía que lleve varios meses usándolo y me diga que su gente sí entra cada semana.",
+  "Hablar con una empresa parecida a la mía que lo esté usando hace unos meses y me diga que el soporte sí responde; eso, y que el piloto no le quite tiempo a mi contadora.",
+  "Hablar con un gerente de una empresa parecida a la mía, con vehículos en terreno, que lleve al menos tres meses usándolo de verdad y me diga que su gente sí lo abre.",
+  "Que una empresa de mi tamaño que yo pueda llamar me cuente que lo usa hace meses y que le cerró la caja menor sin descuadres, más el piloto gratis cargando mi propio Excel.",
+  "Hablar directamente con una empresa de nuestro tamaño que ya lo esté usando y me cuente cómo le fue, o ver en mi bodega que el piloto funcionó sin quitarle tiempo a mi gente.",
+  "Ver que se integra o exporta directo a Siigo sin redigitar, y hablar con una empresa de mi tamaño que ya lo esté usando.",
+  "Hablar con una empresa parecida a la mía, con equipos en terreno todos los días, que lleve unos meses usándolo y me diga que le funcionó.",
+  "Un plan de un solo módulo hasta 500 activos por unos 600.000 al mes, o un precio por activo, con una referencia de otra pyme que ya lo use.",
+  "Ver funcionando a una empresa parecida a la mía después de tres meses, o que el piloto se mida a 60-90 días de uso real antes de pagar el primer peso.",
+  "Ver una empresa parecida a la mía usándolo, o una demo con mi propio Excel ya cargado que le pueda mostrar a mi contadora y a los socios antes de firmar nada.",
+  "Un plan de unos 250.000 a 300.000 al mes que cubra mis activos y que pase la información directo a Siigo, para que mi contador no tenga que volver a digitar nada.",
+  "Ver a una pyme parecida a la mía, con vehículos en terreno, usándolo de verdad hace varios meses y que me cuente cuánto plata o tiempo se ahorró frente al Excel.",
+  "Hablar con un gerente de otra pyme parecida que lo esté usando de verdad, y ver que exporta o se conecta con Siigo sin volver a digitar."
+ ],
+ "purchases_first_month_per_buyer": 1.0,
+ "price_answers": 20
+}

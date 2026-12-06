@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Con 400 y pico activos me toca el plan de 900.000 al mes, y eso lo tengo que justificar ante los socios con una empresa que nadie conoce y que no tiene ni un cliente para mostrar. Además ya tenemos todo en Siigo y no quiero otro sistema aparte que no se hable con el contable.",
+  "objection": "¿Quién más lo usa? Si no hay ninguna empresa como la mía que me lo recomiende, no le entrego mis datos ni le pongo mi nombre ante la junta a un proveedor nuevo que puede desaparecer en seis meses.",
+  "would_change_my_mind": "Hablar con un gerente de otra pyme parecida que lo esté usando de verdad, y ver que exporta o se conecta con Siigo sin volver a digitar.",
+  "price_too_cheap": 200000,
+  "price_cheap": 450000,
+  "price_expensive": 900000,
+  "price_too_expensive": 1500000
+}

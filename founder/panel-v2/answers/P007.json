@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Una empresa nueva, sin un solo cliente que me muestre que funciona, y yo ya me he quemado con software colombiano que después nadie contesta. Además 600 mil al mes, 7,2 millones al año, para una empresa de mi tamaño es plata seria por algo que hoy mi contadora resuelve en Excel.",
+  "objection": "¿Quién me responde cuando esto falle dentro de seis meses? Si son una empresa nueva y les va mal o crecen, el WhatsApp de 4 horas se vuelve un buzón y mi gente, que ya está ocupada, queda con el problema.",
+  "would_change_my_mind": "Hablar con una empresa parecida a la mía que lo esté usando hace unos meses y me diga que el soporte sí responde; eso, y que el piloto no le quite tiempo a mi contadora.",
+  "price_too_cheap": 150000,
+  "price_cheap": 300000,
+  "price_expensive": 500000,
+  "price_too_expensive": 800000
+}

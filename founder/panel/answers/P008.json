@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ya me quemé pagando un sistema que nadie usó y con soporte malo; una empresa sin un solo cliente externo con caso publicado y sin precio hasta después del piloto me suena a lo mismo otra vez. Con Excel y el contable sobrevivimos, y no voy a poner a mi gente a cargar datos 15 días para que luego me cotice lo que quiera.",
+  "objection": "Que sea otro sistema más que nadie abre y que, cuando algo falle, no haya quien responda; no tienen clientes que me lo prueben y no me dicen el precio de entrada.",
+  "would_change_my_mind": "Hablar con una empresa parecida a la mía que lleve meses usándolo con vehículos en terreno, y tener el precio por escrito antes del piloto con salida sin costo si mi equipo no lo usa.",
+  "price_too_cheap": 300000,
+  "price_cheap": 800000,
+  "price_expensive": 2000000,
+  "price_too_expensive": 3500000
+}

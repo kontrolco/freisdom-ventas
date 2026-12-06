@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Mi Excel lleva años funcionando y conozco cada fórmula; no voy a poner 700 equipos y vehículos en manos de una empresa que no tiene ni un solo cliente publicado. Además el piloto me pide que mi gente cargue datos y entre cada semana, sin saber cuánto voy a pagar al final.",
+  "objection": "¿Quién más lo usa? Si nadie de mi tamaño lo tiene y no me dan el precio antes del piloto, siento que pongo el trabajo de mi equipo y el riesgo, y ante gerencia no tengo cómo justificar el cambio.",
+  "would_change_my_mind": "Hablar con una empresa colombiana parecida a la mía (cientos de vehículos o equipos en terreno) que lo use hace meses, y tener un rango de precio por escrito antes de empezar el piloto.",
+  "price_too_cheap": 300000,
+  "price_cheap": 900000,
+  "price_expensive": 2500000,
+  "price_too_expensive": 4000000
+}

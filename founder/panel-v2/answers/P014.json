@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ya me quemé con un sistema que pagamos y nadie usó, y ustedes son nuevos sin un solo cliente que me pueda contar cómo le fue. Los 15 días gratis no me resuelven nada: en 15 días todos entran por la novedad, el problema es el mes tres cuando mi gente vuelve al papel y yo ya estoy pagando 900 mil al mes.",
+  "objection": "Que mi gente de planta y bodega no es de sistemas y que una empresa recién creada no va a estar ahí en seis meses para sostener el soporte; ya me pasó.",
+  "would_change_my_mind": "Ver funcionando a una empresa parecida a la mía después de tres meses, o que el piloto se mida a 60-90 días de uso real antes de pagar el primer peso.",
+  "price_too_cheap": 200000,
+  "price_cheap": 450000,
+  "price_expensive": 900000,
+  "price_too_expensive": 1400000
+}

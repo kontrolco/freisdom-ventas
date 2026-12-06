@@ -80,8 +80,8 @@ footer{margin:48px 0 40px;padding-top:16px;border-top:1px solid var(--bd);color:
 <div class="w">
 <header>
  <p class="marca">FREISDOM · Paquete Founder</p>
- <h1>La junta financiaría FREISDOM solo con condiciones: falta foco, precio y un cliente que pague</h1>
- <p class="lead">Tres miembros, tres votos de «financiar si…», ninguno en contra. Este cuadro muestra en qué paso vas, qué condiciones faltan y qué comando correr después.</p>
+ <h1>FREISDOM: «Todavía no». Los 11 pasos están hechos; falta el primer cliente que pague</h1>
+ <p class="lead">El plan calcula «Todavía no»: el año 1 pierde ~70 millones con costos estimados y solo 3 de 20 compradores simulados compran con la oferta nueva. Lo siguiente es una prueba real: 3 pilotos pagados entre febrero y marzo de 2027.</p>
  <div class="votos">
   <div class="voto prom"><b>Promedio de la junta</b><div class="n">3,7 <small>/ 10</small></div><span class="tag">3 FUND IF · 0 PASS</span></div>
   <div class="voto"><b>Lente Offers</b><div class="n">4 <small>/ 10</small></div><span class="tag">FUND IF</span></div>
@@ -113,24 +113,24 @@ footer{margin:48px 0 40px;padding-top:16px;border-top:1px solid var(--bd);color:
 <p class="sub">Para correr un paso, escribe el comando en una sesión de Claude Code con el proyecto <b>freisdom-ventas</b>.</p>
 <div class="pasos" id="pasos"></div>
 
-<footer>Generado con el paquete Founder a partir de <code>founder/idea.md</code> y <code>founder/board.md</code>. Lo que no estaba en el repositorio (precio, competidores, costos) queda como pregunta abierta: nada se inventó. La junta aplica marcos publicados; no habla por sus autores.</footer>
+<footer>Generado con el paquete Founder; todo está en la carpeta <code>founder/</code> (plan completo en <code>business-plan.md</code>). Los costos son estimados y el panel es de compradores simulados. Lo que no estaba en el repositorio (precio, competidores, costos) queda como pregunta abierta: nada se inventó. La junta aplica marcos publicados; no habla por sus autores.</footer>
 </div>
 
 <script>
 {
-const HECHOS=2; // pasos terminados (actualizar al avanzar)
+const HECHOS=11; // pasos terminados (actualizar al avanzar)
 const pasos=[
  ['board','Junta directiva','Tres lentes puntúan la idea, nombran lo que la mataría y votan.','founder/board.md','Hecho: 3 FUND IF, promedio 3,7.'],
  ['competitors','Competidores','Quién más le vende control de activos a pymes colombianas, a qué precio y de qué se quejan sus clientes. Responde si el mercado está lleno y cuál es la brecha.','founder/competitors.md','Hecho: nadie junta los seis módulos, pero cada uno tiene un especialista barato.'],
- ['consumer','Panel de compradores','100 compradores simulados (dueños, gerentes, administradores) ven el pitch: quién compra, quién no y por qué. Ayuda a elegir industria y módulo.','founder/panel/'],
- ['pricing','Precio','Rango de precio aceptable según el panel, contra competidores y margen. Es el pendiente número uno: sin esto no existe la etapa «Cotizado».','founder/pricing.md'],
- ['offer','Oferta','Garantía, bonos de puesta en marcha, urgencia real y carga de datos hecha por FREISDOM; se vuelve a probar en el panel.','founder/offer.md'],
- ['cfo','Finanzas (CFO)','Margen por cliente, punto de equilibrio, año 1 mes a mes y cuánto se puede pagar por conseguir un cliente.','founder/cfo.md'],
- ['marketing','Marketing','Posicionamiento para el nicho elegido, canales, campaña de 30 días y los primeros diez ganchos.','founder/marketing.md'],
- ['brand','Marca','Voz, promesa en una frase y guía visual coherente con el posicionamiento.','founder/brand.md'],
- ['ops','Operaciones','Cómo se hace la carga de datos del piloto, soporte, rutinas y registro de riesgos; los costos vuelven al CFO.','founder/ops.md'],
- ['launch','Lanzamiento','Prueba real barata primero (pilotos pagados con precio real) y luego el lanzamiento con fechas.','founder/launch.md'],
- ['plan','Plan de negocio','Reúne todo y calcula el veredicto: Rentable, Todavía no o Incompleto.','founder/business-plan.md']
+ ['consumer','Panel de compradores','100 compradores simulados (dueños, gerentes, administradores) ven el pitch: quién compra, quién no y por qué. Ayuda a elegir industria y módulo.','founder/panel/','Hecho: 1 de 20 compra; con la oferta nueva, 3 de 20. Freno principal: confianza.'],
+ ['pricing','Precio','Rango de precio aceptable según el panel, contra competidores y margen. Es el pendiente número uno: sin esto no existe la etapa «Cotizado».','founder/pricing.md','Hecho: rango aceptado ~200.000–900.000 con precio publicado; el negocio necesita ~900.000.'],
+ ['offer','Oferta','Garantía, bonos de puesta en marcha, urgencia real y carga de datos hecha por FREISDOM; se vuelve a probar en el panel.','founder/offer.md','Hecho: «Control en 15 días, sin digitar». Subió de 5 % a 15 %.'],
+ ['cfo','Finanzas (CFO)','Margen por cliente, punto de equilibrio, año 1 mes a mes y cuánto se puede pagar por conseguir un cliente.','founder/cfo.md','Hecho (costos estimados): equilibrio 18 clientes, año 1 −70 M, caja ~88 M.'],
+ ['marketing','Marketing','Posicionamiento para el nicho elegido, canales, campaña de 30 días y los primeros diez ganchos.','founder/marketing.md','Hecho: primero las pymes «apagando incendios», vía contadores y contacto directo.'],
+ ['brand','Marca','Voz, promesa en una frase y guía visual coherente con el posicionamiento.','founder/brand.md','Hecho: promesa, voz y revisiones de marca y dominio pendientes.'],
+ ['ops','Operaciones','Cómo se hace la carga de datos del piloto, soporte, rutinas y registro de riesgos; los costos vuelven al CFO.','founder/ops.md','Hecho: rutinas de carga y piloto, riesgos y protección de datos.'],
+ ['launch','Lanzamiento','Prueba real barata primero (pilotos pagados con precio real) y luego el lanzamiento con fechas.','founder/launch.md','Hecho: 3 pilotos pagados entre el 1 de feb y el 31 de mar de 2027.'],
+ ['plan','Plan de negocio','Reúne todo y calcula el veredicto: Rentable, Todavía no o Incompleto.','founder/business-plan.md','Hecho: veredicto «Todavía no».']
 ];
 const cond=[
  ['Elegir un nicho: una industria y un módulo líder, por escrito','/founder-competitors, /founder-consumer'],
@@ -154,7 +154,7 @@ const riesgos=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const est=i=>i<HECHOS?'hecho':i===HECHOS?'sig':'';
 const ruta=document.getElementById('ruta');
-ruta.innerHTML='<div class="bar" style="width:'+(91*(HECHOS)/(pasos.length-1)).toFixed(1)+'%"></div>'+pasos.map((p,i)=>`<a class="p ${est(i)}" href="#paso-${p[0]}"><i>${i+1}</i><span>${esc(p[1])}</span></a>`).join('');
+ruta.innerHTML='<div class="bar" style="width:'+Math.min(91,91*HECHOS/(pasos.length-1)).toFixed(1)+'%"></div>'+pasos.map((p,i)=>`<a class="p ${est(i)}" href="#paso-${p[0]}"><i>${i+1}</i><span>${esc(p[1])}</span></a>`).join('');
 document.getElementById('leyenda').textContent=`${HECHOS} de ${pasos.length} pasos hechos. Siguiente: ${pasos[HECHOS]?pasos[HECHOS][1]:'ninguno'}.`;
 document.getElementById('pasos').innerHTML=pasos.map((p,i)=>{const e=est(i);const tag=e==='hecho'?'<span class="st h">Hecho</span>':e==='sig'?'<span class="st s">Siguiente</span>':'<span class="st f">Pendiente</span>';
  return `<div class="box paso ${e}" id="paso-${p[0]}"><i>${i+1}</i><h3>${esc(p[1])} ${tag}</h3><p>${esc(p[2])}${p[4]?' <b>'+esc(p[4])+'</b>':''}</p><div class="cmd"><code>/founder-${p[0]}</code><button type="button" data-c="/founder-${p[0]}">Copiar</button><span class="leyenda" style="margin:0">Deja: ${esc(p[3])}</span></div></div>`}).join('');

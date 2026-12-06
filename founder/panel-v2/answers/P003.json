@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "600 mil al mes son más de 7 millones al año por algo que hoy me resuelven el Excel y el contador que viene una vez al mes. Y con mis activos el Arranque me queda justo, así que pronto me empujan al de 900.",
+  "objection": "Pagar todos los meses por un sistema que mi gente probablemente deje de abrir, de una empresa nueva que nadie me ha recomendado y que no tiene ni un cliente para mostrarme.",
+  "would_change_my_mind": "Que el Arranque bajara a unos 250 o 300 mil, o que me cobraran por vehículo, y que un dueño de una empresa como la mía me contara que de verdad le ahorró plata.",
+  "price_too_cheap": 80000,
+  "price_cheap": 200000,
+  "price_expensive": 350000,
+  "price_too_expensive": 500000
+}

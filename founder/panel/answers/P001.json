@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Después del faltante en caja menor y el vehículo sin mantenimiento, la junta me está pidiendo control ya, y un piloto de 15 días con mis propios equipos cargados no me cuesta nada probarlo. Si en el piloto mi gente de verdad lo usa, firmo los módulos de caja menor y vehículos, no todo.",
+  "objection": "Que sea otro sistema que nadie abre después de la segunda semana, que el precio llegue al final cuando ya invertí tiempo, y que no haya ninguna empresa como la mía que lo esté usando para preguntarle.",
+  "would_change_my_mind": "Si al final del piloto la cotización pasa de lo que me cuesta tener una persona revisando el Excel, o si en el piloto mi equipo deja de entrar, no compro.",
+  "price_too_cheap": 150000,
+  "price_cheap": 450000,
+  "price_expensive": 1200000,
+  "price_too_expensive": 2500000
+}

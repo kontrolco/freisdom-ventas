@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ya tengo Excel y el contador viene una vez al mes; meter otro sistema donde alguien tiene que entrar cada semana es una carga que en mi empresa nadie va a cumplir. Y ni siquiera me dicen el precio antes del piloto.",
+  "objection": "No sé cuánto me va a costar hasta después de 15 días de trabajo cargando datos, y no hay ni un cliente que muestre que esto funciona. Me suena a que me van a amarrar y luego me sueltan la cotización.",
+  "would_change_my_mind": "Un precio claro por vehículo o por activo publicado desde el principio, con un solo módulo barato (por ejemplo caja menor) y una empresa parecida a la mía que lo use y me lo recomiende.",
+  "price_too_cheap": 50000,
+  "price_cheap": 150000,
+  "price_expensive": 400000,
+  "price_too_expensive": 700000
+}

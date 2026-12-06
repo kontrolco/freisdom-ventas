@@ -1,0 +1,27 @@
+{
+  "business": "FREISDOM (software de control operativo para pymes, suscripción mensual)",
+  "unit": "cliente activo al mes",
+  "price": 900000,
+  "variable": [
+    {"label": "Servidores y base de datos por cliente (ESTIMADO)", "cost": 40000},
+    {"label": "Soporte: 2 horas al mes por cliente a 50.000 COP/h (ESTIMADO)", "cost": 100000},
+    {"label": "Comisión del vendedor repartida en el mes, 10 % (ESTIMADO)", "cost": 90000},
+    {"label": "Recaudo y facturación electrónica, ~3 % (ESTIMADO)", "cost": 27000}
+  ],
+  "fixed_monthly": [
+    {"label": "Vendedor, con carga prestacional (ESTIMADO)", "cost": 4000000},
+    {"label": "Desarrollo y soporte técnico, una persona (ESTIMADO)", "cost": 6000000},
+    {"label": "Herramientas, dominio, correo, Supabase base (ESTIMADO)", "cost": 500000},
+    {"label": "Contador externo (ESTIMADO)", "cost": 800000}
+  ],
+  "startup": [
+    {"label": "Importador de Excel y tabla de precios en el producto (ESTIMADO)", "cost": 10000000},
+    {"label": "Página web con precios publicados y material de venta (ESTIMADO)", "cost": 3000000},
+    {"label": "Contratos, términos y protección de datos con abogado (ESTIMADO)", "cost": 1500000},
+    {"label": "Pilotos fundadores: carga de datos hecha por FREISDOM (ESTIMADO)", "cost": 3000000}
+  ],
+  "days_per_month": 1,
+  "plan_per_day": 30,
+  "capacity_per_day": 60,
+  "ramp_per_day": [0, 1, 2, 3, 5, 7, 9, 11, 13, 15, 17, 19]
+}
