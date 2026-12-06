@@ -1,18 +1,21 @@
-# De dónde sale cada número de `numbers.json`
+# Fuentes de los números del CFO (versión 2)
 
-Ningún costo de este archivo viene de una factura, una cotización o la nómina real de FREISDOM: **todos son estimados** para que el modelo corra. Reemplázalos en este orden.
-
-| número | valor | fuente | qué hacer |
-|---|---:|---|---|
-| Precio | 900.000 COP/mes | `pricing.md`: punto de indiferencia del panel simulado (~893.000) | Probarlo con compradores reales (ver `launch.md`) |
-| Servidores por cliente | 40.000 | Estimado: base de datos y hosting compartidos entre clientes | Mirar la factura real de Supabase y del hosting y dividir por clientes |
-| Soporte | 100.000 | Estimado: 2 h/mes por cliente a 50.000 COP/h | Medir horas reales en los primeros clientes |
-| Comisión de venta | 90.000 | Estimado: 10 % del precio | Usar el esquema real de comisión |
-| Recaudo y facturación | 27.000 | Estimado: ~3 % por pasarela y factura electrónica | Pedir tarifas a la pasarela y al proveedor de factura electrónica |
-| Vendedor | 4.000.000/mes | Estimado, con carga prestacional | Nómina real |
-| Desarrollo y soporte | 6.000.000/mes | Estimado, una persona | Nómina o contrato real |
-| Herramientas | 500.000/mes | Estimado | Sumar suscripciones reales |
-| Contador | 800.000/mes | Estimado | Cotización del contador |
-| Inversión inicial | 17.500.000 | Estimado: importador de Excel, web con precios, abogado, carga de datos de 5 pilotos | Cotizar cada pieza |
-| Rampa de clientes | 0 → 19 en 12 meses | Supuesto; **más optimista que el panel** | Reemplazar con los cierres reales del CRM |
-| Capacidad | 60 clientes | Supuesto: lo que una persona de soporte puede atender | Ajustar cuando se mida el soporte real |
+| Número | Valor | Fuente |
+|---|---:|---|
+| Precio | 600.000/mes | Aprobado por el accionista (`ceo.md`), recomendado por los tres miembros de la junta (`aval-fondo.md`). El panel SIMULADO aceptó ~450.000; ningún cliente real lo ha validado |
+| Fundador | 4.980.600/mes | Tesis 9.2 (salario de 3,6 M con factor prestacional del 38,35 %) |
+| Desarrollador | 3.000.000/mes promedio | Tesis 9.2 (4 M); recorte a 2 M en el semestre 2 aprobado con condición (`ceo.md`) |
+| Contador externo | 800.000/mes | Tesis 9.2 |
+| Nube y dominio | 6.000.000/año | Tesis 8.5. Por cotizar para un solo módulo |
+| Licencias | 2.400.000/año | Tesis 8.5 |
+| Webinars | 300.000 cada uno, trimestrales | Tesis 10.1; frecuencia elegida por el CEO |
+| Casos de éxito | 1.500.000 una vez | Tesis 10.1 |
+| Canal | 500.000/mes | ESTIMADO (asamblea/fondo-brief.md) |
+| Comisión de referido | 10 % del primer año | Tesis 10.1 |
+| Soporte | 2 h/mes por cliente | Tesis 10.2; 50.000 COP/h es ESTIMADO |
+| Nube por cliente, recaudo | 40.000 y 3 % | ESTIMADO |
+| Inversión: portátil, SAS, marca, datos | 3,5 M; 1,5 M; 1,5 M; 1,5 M | Tesis 8.5 |
+| Reserva de garantía | 3 × 1.000.000 | Aval de la junta |
+| Rampa | 0 → 19 clientes en 12 meses | SUPUESTO heredado de la versión 1 |
+| Tarifa de arranque | 1,0 M (presupuesto), 1,5 M (lista) | Aprobada por el accionista; sin probar |
+| SMMLV 2026 | 1.750.905 | Búsquedas web (Decreto 0159 de 2026 citado por medios); por verificar |

@@ -1,24 +1,29 @@
 {
-  "business": "FREISDOM (software de control operativo para pymes, suscripción mensual)",
+  "business": "FREISDOM (toma física y conciliación de inventarios y activos fijos para pymes, suscripción mensual)",
   "unit": "cliente activo al mes",
-  "price": 900000,
+  "price": 600000,
   "variable": [
-    {"label": "Servidores y base de datos por cliente (ESTIMADO)", "cost": 40000},
-    {"label": "Soporte: 2 horas al mes por cliente a 50.000 COP/h (ESTIMADO)", "cost": 100000},
-    {"label": "Comisión del vendedor repartida en el mes, 10 % (ESTIMADO)", "cost": 90000},
-    {"label": "Recaudo y facturación electrónica, ~3 % (ESTIMADO)", "cost": 27000}
+    {"label": "Nube y base de datos por cliente (ESTIMADO)", "cost": 40000},
+    {"label": "Soporte: 2 horas al mes por cliente (tesis 10.2) a 50.000 COP/h (ESTIMADO)", "cost": 100000},
+    {"label": "Comisión al contador que refiere: 10 % del primer año (tesis 10.1), repartida por mes", "cost": 60000},
+    {"label": "Recaudo y facturación electrónica, ~3 % (ESTIMADO)", "cost": 18000}
   ],
   "fixed_monthly": [
-    {"label": "Vendedor, con carga prestacional (ESTIMADO)", "cost": 4000000},
-    {"label": "Desarrollo y soporte técnico, una persona (ESTIMADO)", "cost": 6000000},
-    {"label": "Herramientas, dominio, correo, Supabase base (ESTIMADO)", "cost": 500000},
-    {"label": "Contador externo (ESTIMADO)", "cost": 800000}
+    {"label": "Fundador, laboral a medio tiempo, costo total (tesis 9.2)", "cost": 4980600},
+    {"label": "Desarrollador full-stack: 4 M meses 1-6 y 2 M meses 7-12, promedio (tesis 9.2; recorte aprobado)", "cost": 3000000},
+    {"label": "Contador externo (tesis 9.2)", "cost": 800000},
+    {"label": "Nube y dominio, base (tesis 8.5: 6 M al año)", "cost": 500000},
+    {"label": "Licencias y herramientas (tesis 8.5: 2,4 M al año)", "cost": 200000},
+    {"label": "Canal: visitas a contadores y revisores fiscales (ESTIMADO)", "cost": 500000},
+    {"label": "Webinars trimestrales (tesis 10.1: 300.000 cada uno)", "cost": 75000},
+    {"label": "Casos de éxito (tesis 10.1: 1,5 M una vez), repartido", "cost": 125000}
   ],
   "startup": [
-    {"label": "Importador de Excel y tabla de precios en el producto (ESTIMADO)", "cost": 10000000},
-    {"label": "Página web con precios publicados y material de venta (ESTIMADO)", "cost": 3000000},
-    {"label": "Contratos, términos y protección de datos con abogado (ESTIMADO)", "cost": 1500000},
-    {"label": "Pilotos fundadores: carga de datos hecha por FREISDOM (ESTIMADO)", "cost": 3000000}
+    {"label": "Portátil del fundador (tesis 8.5)", "cost": 3500000},
+    {"label": "Constitución SAS y registro mercantil (tesis 8.5)", "cost": 1500000},
+    {"label": "Registro de marca en la SIC (tesis 8.5)", "cost": 1500000},
+    {"label": "Protección de datos y términos SaaS (tesis 8.5)", "cost": 1500000},
+    {"label": "Reserva para devolver 3 tarifas de arranque por la garantía del día 15 (aval de la junta)", "cost": 3000000}
   ],
   "days_per_month": 1,
   "plan_per_day": 30,
