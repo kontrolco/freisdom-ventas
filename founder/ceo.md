@@ -51,3 +51,13 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 
 ## Bitácora
 - 6 dic 2026: el accionista aprobó lo dicho en la asamblea. Se crearon las skills auditoria-interna y contador. Se abrió el tablero.
+
+## Recomendaciones del contador
+- CFO: separar la inversión inicial de 11,0 M en activo (portátil 3,5 M), gasto (4,5 M) y efectivo restringido (reserva 3,0 M). Fuente: `contador.md`.
+- CFO: meter la tarifa de arranque en el modelo (+19,0 M en el año 1) con su recaudo del 3 % y con el costo de la carga (20 h por cliente; a 50.000/h se come toda la tarifa de 1,0 M y el VPN al 15 % pasa a -13,2 M). Medir las horas reales en los pilotos.
+- CFO: tratar el capital semilla (73,5 M) como pasivo hasta que se condone (Sección 24), no como ingreso.
+- CFO: amarrar el arranque del gasto a la fecha de desembolso. Si el fondo llega el mes 4 faltan 41,5 M; si llega el mes 1, 6,4 M.
+- CFO: pagar la comisión del 10 % solo el primer año de cada cliente, como dice la tesis 10.1 (hoy se paga para siempre).
+- CFO: construir los años 2 y 3 con supuestos propios; el escenario del contador (2 clientes netos al mes, ejecutivo desde el mes 13) da VPN de 21,8 M al 15 % y 7,9 M al 25 %, TIR del 32,8 %, todo SUPUESTO.
+- CFO: agregar IVA, ICA, arriendo si hay coworking, pólizas y etiquetas QR. No usar los 300 clientes del año 3 de la tesis.
+- Revisor fiscal: confirmar tarifa de renta (se usó 35 %), tratamiento del arranque y de la subvención, y el riesgo laboral del desarrollador.
