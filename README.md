@@ -30,6 +30,9 @@ tablas distintas: no hay forma de que una pise a la otra.
    | `03_consultas.sql` | vista de negocios, embudo, tablero |
    | `04_configuracion.sql` | tu perfil de super, etapas, respuestas, motivos, meta |
    | `06_acciones.sql` | mover de etapa, marcar perdido, alta de vendedores |
+   | `07_mover.sql` | mover un negocio a mano, sin la pregunta de avance |
+   | `09_arreglos_seguridad.sql` | arreglos de la revisión de seguridad (nadie borra la medición) |
+   | `10_plan_cuadre15.sql` | etapas, motivos, precio, meta de pilotos y referidores del plan «Cuadre en 15» (ver `founder/crm-plan.md`) |
    | `05_ejemplos.sql` | *opcional* — 15 negocios de ejemplo, nombres inventados |
 
    Cada archivo empieza con `set search_path = ventas, public`, así que hay que
@@ -40,7 +43,12 @@ tablas distintas: no hay forma de que una pise a la otra.
    El paso 4 va antes que el 04: ese archivo busca tu correo en `auth.users`
    para darte el perfil de super, y si no lo encuentra se detiene avisando.
 
-   El 05 va de último y solo si quieres datos de prueba. Para borrarlos:
+   Después del 10 no vuelvas a correr el 04 ni el 06: devuelven las etapas y
+   las reglas del proceso anterior. Si pasa, corre el 10 otra vez.
+
+   El 05 va de último y solo si quieres datos de prueba. Está escrito con las
+   etapas viejas: si ya corriste el 10, sus negocios quedan en etapas apagadas;
+   vuelve a correr el 10 y los pasa a las nuevas. Para borrarlos:
    `delete from ventas.contactos where notas like 'EJEMPLO%';`
 
 6. `npm install` y `npm run dev`.

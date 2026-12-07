@@ -14,6 +14,7 @@ const ENLACES = [
   { href: '/proceso',       texto: 'Proceso' },
   { href: '/pipeline',      texto: 'Pipeline' },
   { href: '/contactos',     texto: 'Contactos' },
+  { href: '/referidores',   texto: 'Referidores' },
   { href: '/configuracion', texto: 'Configuración', soloSuper: true },
   { href: '/agentes',       texto: 'Agentes',       soloSuper: true },
 ]

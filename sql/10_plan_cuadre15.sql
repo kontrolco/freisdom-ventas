@@ -254,6 +254,7 @@ create table if not exists ventas.referidores (
                          check (estado in ('Por contactar', 'Contactado', 'Reunión agendada',
                                            'Reunión hecha', 'Refirió', 'No interesado')),
   fecha_primer_contacto  date,
+  ultimo_contacto        date,
   fecha_reunion          date,
   -- A6: el programa con comisión está pospuesto (junta-3.md). Por defecto nadie
   -- cobra. El contador de FREISDOM nunca (parte relacionada).
@@ -277,6 +278,7 @@ returns trigger language plpgsql set search_path = ventas, public as $$
 begin
   if new.estado <> 'Por contactar' and new.fecha_primer_contacto is null then
     new.fecha_primer_contacto := current_date;
+    new.ultimo_contacto := coalesce(new.ultimo_contacto, current_date);
   end if;
   new.actualizado_en := now();
   return new;
@@ -368,6 +370,11 @@ update ventas.metas
 --                                               siguiente pregunta lo exige)
 --   5 Cotizado            → Precio mostrado    (tiene el precio; falta la demo
 --                                               con el informe de ejemplo)
+-- Los contactos cuyo nombre empieza por «CANAL» (así los pide anotar
+-- plan-contadores.md §7 mientras no exista la tabla de referidores) NO se
+-- mueven: son contadores, no empresas, y meterlos al embudo nuevo lo
+-- ensuciaría. Se quedan en su etapa vieja (apagada), visibles en Contactos, y
+-- se pasan a mano a Referidores.
 -- Cada movimiento queda en avances como 'ajuste', con el vendedor del negocio
 -- y una nota que dice que lo hizo esta migración. No se inventa historial de
 -- etapas intermedias. Ganado y Perdido no se tocan.
@@ -387,6 +394,7 @@ mov as (
     join mapa m           on m.orden_viejo = ev.orden
     join ventas.etapas en on en.clave = m.clave_nueva
    where ev.tipo = 'activa' and ev.clave is null
+     and c.nombre not ilike 'CANAL%'
 ),
 movidos as (
   update ventas.contactos c
@@ -699,7 +707,8 @@ grant execute on function ventas.fn_referidor_fechas()       to authenticated, s
 
 -- ------------------------------------------------------------------
 -- Comprobación. Debe salir: las 7 etapas nuevas activas, Mensualidad activa
--- y Perdido; las viejas 1 a 5 con activa = false y 0 negocios.
+-- y Perdido; las viejas 1 a 5 con activa = false y 0 negocios (salvo los
+-- contadores anotados como «CANAL ·», que se pasan a mano a Referidores).
 -- ------------------------------------------------------------------
 
 select e.orden, e.clave, e.nombre, e.tipo, e.activa,

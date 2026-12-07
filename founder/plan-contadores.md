@@ -234,6 +234,8 @@ Solo escríbele al colega si el contador te confirma que el colega aceptó.
 
 ## 7. Qué anotar en el CRM
 
+> **Actualización (7 dic):** cuando apliques `sql/10_plan_cuadre15.sql` (ver `crm-plan.md`), cada contador se anota en la pantalla nueva **Referidores** del CRM, no como contacto «CANAL ·». Lo de abajo sirve solo mientras no hayas aplicado ese archivo.
+
 El CRM todavía tiene las etapas del proceso viejo (piloto antes del precio; H10). Hasta que se ajusten (A12, 29 ene 2027), anota así y no uses «Piloto activo» para el canal.
 
 **Cada contador o revisor es un contacto:**
