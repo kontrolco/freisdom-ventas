@@ -1,5 +1,3 @@
-set search_path = ventas, public;
-
 -- ============================================
 -- FREISDOM · Herramienta de seguimiento comercial
 -- 10 · El CRM sigue el plan aprobado de «Cuadre en 15»
@@ -18,6 +16,10 @@ set search_path = ventas, public;
 -- Uso: Supabase > SQL Editor > pega TODO el archivo > Run. Va después del 09.
 -- Haz una copia de seguridad antes (Database > Backups, o exporta contactos).
 --
+-- Va entero en una transacción (begin … commit): si algo falla, o si la
+-- comprobación del final no encuentra las 7 etapas nuevas, no queda NADA a
+-- medias. El SQL Editor de Supabase respeta el begin/commit del archivo.
+--
 -- Se puede correr dos veces sin daño:
 --   - Solo AGREGA tablas, columnas nullable, índices y funciones.
 --   - No borra tablas ni datos. Las etapas y motivos viejos se APAGAN
@@ -31,8 +33,17 @@ set search_path = ventas, public;
 -- devuelve el nombre «Ganado» a la etapa final y reactiva los motivos viejos;
 -- el 06 reinstala las reglas viejas (exigir «módulos» y el valor desde la
 -- etapa 5) y bloquearía los avances. Si lo haces por error, corre este 10
--- otra vez y queda como estaba.
+-- otra vez y queda como estaba. Tampoco vuelvas a correr 05: mete ejemplos en
+-- las etapas viejas, ya apagadas, y las reglas de abajo no lo dejan cargar el
+-- de «Ganado» sin fuente ni precio.
+--
+-- Fechas: «hoy» es hoy en Bogotá, no en UTC (Supabase corre en UTC: a las
+-- 7 p. m. de Bogotá ya es mañana).
 -- ============================================
+
+begin;
+
+set search_path = ventas, public;
 
 
 -- ------------------------------------------------------------------
@@ -284,8 +295,8 @@ create or replace function ventas.fn_referidor_fechas()
 returns trigger language plpgsql set search_path = ventas, public as $$
 begin
   if new.estado <> 'Por contactar' and new.fecha_primer_contacto is null then
-    new.fecha_primer_contacto := current_date;
-    new.ultimo_contacto := coalesce(new.ultimo_contacto, current_date);
+    new.fecha_primer_contacto := (now() at time zone 'America/Bogota')::date;
+    new.ultimo_contacto := coalesce(new.ultimo_contacto, (now() at time zone 'America/Bogota')::date);
   end if;
   new.actualizado_en := now();
   return new;
@@ -334,6 +345,23 @@ begin
   end if;
 end $$;
 
+-- El arranque nunca baja del piso de 1.000.000 (hoja-maestra.md, pricing.md),
+-- lo guarde quien lo guarde. Se agrega NOT VALID para que un dato viejo raro no
+-- tumbe el archivo; si no hay ninguno por debajo, se valida de una vez.
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'contactos_tarifa_arranque_piso') then
+    alter table ventas.contactos
+      add constraint contactos_tarifa_arranque_piso
+      check (tarifa_arranque is null or tarifa_arranque >= 1000000) not valid;
+  end if;
+  if exists (select 1 from pg_constraint
+              where conname = 'contactos_tarifa_arranque_piso' and not convalidated)
+     and not exists (select 1 from ventas.contactos where tarifa_arranque < 1000000) then
+    alter table ventas.contactos validate constraint contactos_tarifa_arranque_piso;
+  end if;
+end $$;
+
 
 -- ------------------------------------------------------------------
 -- 7. La meta: 3 pilotos pagados al 31 de marzo de 2027
@@ -377,47 +405,59 @@ update ventas.metas
 --                                               siguiente pregunta lo exige)
 --   5 Cotizado            → Precio mostrado    (tiene el precio; falta la demo
 --                                               con el informe de ejemplo)
--- Los contactos cuyo nombre empieza por «CANAL» (así los pide anotar
+-- Los contactos cuyo nombre empieza por «CANAL ·» (así los pide anotar
 -- plan-contadores.md §7 mientras no exista la tabla de referidores) NO se
 -- mueven: son contadores, no empresas, y meterlos al embudo nuevo lo
 -- ensuciaría. Se quedan en su etapa vieja (apagada), visibles en Contactos, y
--- se pasan a mano a Referidores.
+-- se pasan a mano a Referidores. Ojo: es «CANAL ·» con el punto, no «CANAL» a
+-- secas: una empresa como «Canalizaciones del Norte» SÍ se mueve.
 -- Cada movimiento queda en avances como 'ajuste', con el vendedor del negocio
 -- y una nota que dice que lo hizo esta migración. No se inventa historial de
 -- etapas intermedias. Ganado y Perdido no se tocan.
+-- La fecha de entrada a la etapa se CONSERVA: el trigger de 01/09 la pone en
+-- «ahora» al cambiar de etapa, y eso dejaría a todos los negocios viejos como
+-- recién llegados (sin alertas de plazo). Por eso se guarda antes y se
+-- devuelve en un segundo update, que no cambia la etapa.
 -- Después, las etapas 1 a 5 se apagan (activa = false). No se borran.
 -- Al volver a correr, ya no queda ningún negocio en ellas y no pasa nada.
 -- ------------------------------------------------------------------
 
-with mapa(orden_viejo, clave_nueva) as (
-  values (1, 'contacto'), (2, 'reunion'), (3, 'reunion'), (4, 'reunion'), (5, 'precio')
-),
-mov as (
-  select c.id as contacto_id, c.vendedor_id,
-         ev.id as etapa_vieja, ev.nombre as nombre_viejo,
-         en.id as etapa_nueva, en.nombre as nombre_nuevo
-    from ventas.contactos c
-    join ventas.etapas ev on ev.id = c.etapa_id
-    join mapa m           on m.orden_viejo = ev.orden
-    join ventas.etapas en on en.clave = m.clave_nueva
-   where ev.tipo = 'activa' and ev.clave is null
-     and c.nombre not ilike 'CANAL%'
-),
-movidos as (
-  update ventas.contactos c
-     set etapa_id = mov.etapa_nueva
-    from mov
-   where c.id = mov.contacto_id
-  returning c.id
-)
+-- Las reglas del plan (sección 10) se vuelven a crear más abajo, dentro de
+-- esta misma transacción; aquí se quitan para que no frenen la migración (los
+-- negocios viejos no tienen fuente).
+drop trigger if exists tg_contacto_reglas_plan on ventas.contactos;
+
+drop table if exists tmp_mov_10;
+create temp table tmp_mov_10 on commit drop as
+select c.id as contacto_id, c.vendedor_id, c.fecha_entrada_etapa,
+       ev.id as etapa_vieja, ev.nombre as nombre_viejo,
+       en.id as etapa_nueva, en.nombre as nombre_nuevo
+  from ventas.contactos c
+  join ventas.etapas ev on ev.id = c.etapa_id
+  join (values (1, 'contacto'), (2, 'reunion'), (3, 'reunion'), (4, 'reunion'), (5, 'precio'))
+       as m(orden_viejo, clave_nueva) on m.orden_viejo = ev.orden
+  join ventas.etapas en on en.clave = m.clave_nueva
+ where ev.tipo = 'activa' and ev.clave is null
+   and c.nombre not like 'CANAL ·%';
+
+update ventas.contactos c
+   set etapa_id = t.etapa_nueva
+  from tmp_mov_10 t
+ where c.id = t.contacto_id;
+
+update ventas.contactos c
+   set fecha_entrada_etapa = t.fecha_entrada_etapa
+  from tmp_mov_10 t
+ where c.id = t.contacto_id
+   and c.fecha_entrada_etapa is distinct from t.fecha_entrada_etapa;
+
 insert into ventas.avances
   (contacto_id, etapa_id, respuesta_texto, efecto, etapa_destino_id, vendedor_id)
-select mov.contacto_id, mov.etapa_vieja,
-       'Plan Cuadre en 15 (sql/10): movido de ' || mov.nombre_viejo || ' a ' || mov.nombre_nuevo
+select t.contacto_id, t.etapa_vieja,
+       'Plan Cuadre en 15 (sql/10): movido de ' || t.nombre_viejo || ' a ' || t.nombre_nuevo
          || '. Lo hizo la migración, no es un avance del cliente.',
-       'ajuste', mov.etapa_nueva, mov.vendedor_id
-  from mov
-  join movidos on movidos.id = mov.contacto_id;
+       'ajuste', t.etapa_nueva, t.vendedor_id
+  from tmp_mov_10 t;
 
 update ventas.etapas set activa = false
  where orden between 1 and 5 and tipo = 'activa' and clave is null and activa;
@@ -458,7 +498,9 @@ select
   c.motivo_perdida_id,
   mp.texto                      as motivo_perdida,
   floor(extract(epoch from (now() - c.fecha_entrada_etapa)) / 86400)::int as dias_en_etapa,
-  (e.tipo = 'activa'
+  -- Solo etapas encendidas: los «CANAL ·» que se quedan en una etapa vieja
+  -- apagada no salen en riesgo.
+  (e.tipo = 'activa' and e.activa
    and now() > c.fecha_entrada_etapa + make_interval(days => e.sla_dias)) as en_riesgo,
   -- nuevas (10)
   e.clave                       as etapa_clave,
@@ -471,30 +513,190 @@ select
   c.referidor_no_es_revisor,
   c.comision_revelada_fecha,
   c.tarifa_arranque,
-  c.mensualidad
+  c.mensualidad,
+  e.activa                      as etapa_activa
 from ventas.contactos c
 join ventas.etapas    e  on e.id  = c.etapa_id
 join ventas.perfiles  p  on p.id  = c.vendedor_id
 left join ventas.motivos_perdida mp on mp.id = c.motivo_perdida_id
 left join ventas.referidores     r  on r.id  = c.referidor_id;
 
+-- El tablero (03) contaba como abierto todo lo que está en una etapa de tipo
+-- 'activa', aunque esté apagada. Igual que 03, salvo «abiertos»: solo etapas
+-- encendidas. (en_riesgo ya lo filtra la vista.)
+create or replace function ventas.tablero()
+returns table (
+  cierres_mes           bigint,
+  valor_ganado_mes      numeric,
+  contactos_nuevos_hoy  bigint,
+  contactos_nuevos_mes  bigint,
+  actividades_hoy       bigint,
+  negocios_abiertos     bigint,
+  negocios_en_riesgo    bigint,
+  adopcion              numeric
+)
+language sql stable set search_path = ventas, public as $$
+  with mes as (select date_trunc('month', now()) as inicio),
+  abiertos as (
+    select v.id, v.fecha_ultimo_contacto
+      from v_negocios v where v.etapa_tipo = 'activa' and v.etapa_activa
+  )
+  select
+    (select count(*) from v_negocios v, mes
+      where v.etapa_tipo = 'ganado' and v.fecha_entrada_etapa >= mes.inicio),
+    (select coalesce(sum(v.valor), 0) from v_negocios v, mes
+      where v.etapa_tipo = 'ganado' and v.fecha_entrada_etapa >= mes.inicio),
+    (select count(*) from contactos c where c.creado_en >= date_trunc('day', now())),
+    (select count(*) from contactos c, mes where c.creado_en >= mes.inicio),
+    (select count(*) from actividades a where a.fecha >= date_trunc('day', now())),
+    (select count(*) from abiertos),
+    (select count(*) from v_negocios v where v.en_riesgo),
+    (select case when count(*) = 0 then null
+                 else round(
+                   count(*) filter (where fecha_ultimo_contacto >= now() - interval '2 days')::numeric
+                   * 100 / count(*), 1)
+            end
+       from abiertos);
+$$;
+
 
 -- ------------------------------------------------------------------
--- 10. Avanzar con las reglas del plan nuevo
+-- 10. Las reglas del plan, en la base
 --
--- Igual que en 06, cambian solo los datos que se exigen. Ya no se piden
--- «módulos» (se vende un solo módulo). Se exige, según a dónde va:
---   - desde la Reunión: la fuente del negocio.
---   - desde la Propuesta: cuántos activos tiene, tarifa de arranque y
---     mensualidad; el arranque no puede quedar por debajo del piso.
---     Si el valor está vacío se llena con el primer año: arranque + 12
---     mensualidades, para que el tablero siga sumando valor ganado.
---   - desde el Piloto pagado, si el referidor cobra comisión (A6): la
+-- Se exige, según a dónde va el negocio:
+--   - a la Reunión o más adelante: la fuente del negocio.
+--   - a la Propuesta o más adelante: cuántos activos tiene, tarifa de
+--     arranque y mensualidad; el arranque no puede quedar por debajo del piso.
+--   - al Piloto pagado o más adelante, si el referidor cobra comisión (A6): la
 --     declaración de que no es revisor fiscal de la empresa y la fecha en que
 --     se le reveló la comisión al cliente.
+-- Ya no se piden «módulos» (se vende un solo módulo).
+--
+-- La autoridad es un TRIGGER sobre contactos, no las funciones: vale igual
+-- para avanzar_negocio (la pregunta), mover_negocio («Solo muévelo»), el alta
+-- y un PATCH directo por la API. Solo mira los movimientos HACIA ADELANTE
+-- (orden de destino mayor que el actual) y nunca frena pasar a Perdido ni
+-- devolver un negocio. Al crear un negocio se aplica según la etapa donde nace.
 -- Las etapas se buscan por clave, no por número.
 -- ------------------------------------------------------------------
 
+-- ¿El referidor de este negocio cobra comisión? Va con SECURITY DEFINER porque
+-- quien mueve el negocio puede no ver al referidor (lo cargó otro vendedor) y
+-- con RLS la regla A6 se saltaría sin decir nada. Solo devuelve un sí/no, y
+-- solo a quien tiene perfil activo (o a la base misma, sin sesión).
+create or replace function ventas.referidor_cobra_comision(p_referidor uuid)
+returns boolean
+language sql stable security definer set search_path = ventas, public as $$
+  select coalesce(
+    (select r.cobra_comision
+       from ventas.referidores r
+      where r.id = p_referidor
+        and (auth.uid() is null or ventas.tiene_acceso())),
+    false)
+$$;
+
+create or replace function ventas.fn_contacto_reglas_plan()
+returns trigger
+language plpgsql security invoker set search_path = ventas, public as $$
+declare
+  v_destino     etapas;
+  v_o_origen    int;
+  v_o_reunion   int;
+  v_o_propuesta int;
+  v_o_piloto    int;
+  v_piso        numeric;
+begin
+  select * into v_destino from etapas where id = new.etapa_id;
+  if not found then
+    raise exception 'La etapa de destino no existe o no tienes acceso a ella';
+  end if;
+
+  -- Perder un negocio nunca se frena por datos (lo exige el motivo, en 01).
+  if v_destino.tipo = 'perdido' then
+    return new;
+  end if;
+
+  if tg_op = 'UPDATE' then
+    if new.etapa_id is not distinct from old.etapa_id then
+      return new;
+    end if;
+    select orden into v_o_origen from etapas where id = old.etapa_id;
+    if not found then
+      raise exception 'No encuentro la etapa actual del negocio o no tienes acceso a ella';
+    end if;
+    -- Hacia atrás o de lado: corregir nunca se frena.
+    if v_destino.orden <= v_o_origen then
+      return new;
+    end if;
+  end if;
+
+  select orden into v_o_reunion   from etapas where clave = 'reunion';
+  select orden into v_o_propuesta from etapas where clave = 'propuesta';
+  select orden into v_o_piloto    from etapas where clave = 'piloto_pagado';
+
+  if v_o_reunion is not null and v_destino.orden >= v_o_reunion
+     and new.fuente is null then
+    raise exception 'Falta la fuente del negocio: referido, red propia, llegó por su cuenta u otro';
+  end if;
+
+  if v_o_propuesta is not null and v_destino.orden >= v_o_propuesta then
+    if new.cantidad_activos is null
+       or new.tarifa_arranque is null
+       or new.mensualidad is null then
+      raise exception 'Faltan los datos de la propuesta: cuántos activos tiene, tarifa de arranque y mensualidad';
+    end if;
+    select coalesce(min(arranque_piso), 1000000) into v_piso from productos where activo;
+    if new.tarifa_arranque < greatest(v_piso, 1000000) then
+      raise exception 'La tarifa de arranque (%) está por debajo del piso aprobado (%)',
+        new.tarifa_arranque, greatest(v_piso, 1000000);
+    end if;
+  end if;
+
+  if v_o_piloto is not null and v_destino.orden >= v_o_piloto
+     and new.referidor_id is not null
+     and ventas.referidor_cobra_comision(new.referidor_id)
+     and (not coalesce(new.referidor_no_es_revisor, false)
+          or new.comision_revelada_fecha is null) then
+    raise exception 'Antes del pago: falta la declaración del referidor (no es revisor fiscal de esta empresa) y la fecha en que se le reveló la comisión al cliente';
+  end if;
+
+  return new;
+end $$;
+
+-- Se crea al final de la sección 8 de cada corrida (allí se quita para la
+-- migración). Corre después del de marcas de tiempo (orden alfabético).
+create trigger tg_contacto_reglas_plan
+  before insert or update of etapa_id on ventas.contactos
+  for each row execute function ventas.fn_contacto_reglas_plan();
+
+
+-- Las respuestas del cliente ('avanza' y 'se_queda') solo entran por
+-- avanzar_negocio. De ahí sale la meta de pilotos (sección 11), así que no se
+-- pueden fabricar con un INSERT directo por la API. La política de inserción
+-- de avances (09) se deja: mover_negocio y marcar_perdido son SECURITY
+-- INVOKER e insertan ahí 'ajuste' y 'perdido' (la app no inserta en avances
+-- directo; todo pasa por esas funciones). La marca es una variable local de la
+-- transacción que solo pone avanzar_negocio; por la API (PostgREST) no hay
+-- forma de ponerla.
+create or replace function ventas.fn_avance_solo_por_funcion()
+returns trigger
+language plpgsql security invoker set search_path = ventas, public as $$
+begin
+  if new.efecto in ('avanza', 'se_queda')
+     and coalesce(current_setting('ventas.avance_por_funcion', true), '') <> 'si' then
+    raise exception 'Las respuestas del cliente solo se registran contestando la pregunta de avance (avanzar_negocio)';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists tg_avance_solo_por_funcion on ventas.avances;
+create trigger tg_avance_solo_por_funcion
+  before insert on ventas.avances
+  for each row execute function ventas.fn_avance_solo_por_funcion();
+
+
+-- Avanzar contestando la pregunta. Las reglas de datos las pone el trigger
+-- de arriba (con los mismos mensajes); aquí solo se decide el destino.
 create or replace function ventas.avanzar_negocio(p_contacto uuid, p_respuesta uuid)
 returns uuid
 language plpgsql security invoker set search_path = ventas, public as $$
@@ -503,11 +705,7 @@ declare
   v_origen      etapas;
   v_destino     etapas;
   v_negocio     contactos;
-  v_o_reunion   int;
   v_o_propuesta int;
-  v_o_piloto    int;
-  v_piso        numeric;
-  v_cobra       boolean;
 begin
   select * into v_resp from respuestas_etapa where id = p_respuesta;
   if not found then
@@ -523,9 +721,7 @@ begin
     raise exception 'El negocio ya no está en la etapa % ', v_origen.nombre;
   end if;
 
-  select orden into v_o_reunion   from etapas where clave = 'reunion';
   select orden into v_o_propuesta from etapas where clave = 'propuesta';
-  select orden into v_o_piloto    from etapas where clave = 'piloto_pagado';
 
   if v_resp.efecto = 'avanza' then
     select * into v_destino
@@ -535,37 +731,6 @@ begin
     if not found then
       select * into v_destino from etapas where tipo = 'ganado' limit 1;
     end if;
-
-    if v_o_reunion is not null and v_destino.orden >= v_o_reunion
-       and v_negocio.fuente is null then
-      raise exception 'Falta la fuente del negocio: referido, red propia, llegó por su cuenta u otro';
-    end if;
-
-    if v_o_propuesta is not null and v_destino.orden >= v_o_propuesta then
-      if v_negocio.cantidad_activos is null
-         or v_negocio.tarifa_arranque is null
-         or v_negocio.mensualidad is null then
-        raise exception 'Faltan los datos de la propuesta: cuántos activos tiene, tarifa de arranque y mensualidad';
-      end if;
-      select min(arranque_piso) into v_piso from productos where activo;
-      if v_piso is not null and v_negocio.tarifa_arranque < v_piso then
-        raise exception 'La tarifa de arranque (%) está por debajo del piso aprobado (%)',
-          v_negocio.tarifa_arranque, v_piso;
-      end if;
-    end if;
-
-    if v_o_piloto is not null and v_destino.orden >= v_o_piloto
-       and v_negocio.referidor_id is not null then
-      -- Si el referidor no es visible para quien mueve (RLS), no se exige aquí.
-      select cobra_comision into v_cobra from referidores where id = v_negocio.referidor_id;
-      if coalesce(v_cobra, false) and (
-           not coalesce(v_negocio.referidor_no_es_revisor, false)
-        or v_negocio.comision_revelada_fecha is null
-      ) then
-        raise exception 'Antes del pago: falta la declaración del referidor (no es revisor fiscal de esta empresa) y la fecha en que se le reveló la comisión al cliente';
-      end if;
-    end if;
-
   elsif v_resp.efecto = 'perdido' then
     select * into v_destino from etapas where tipo = 'perdido' limit 1;
     if v_resp.motivo_perdida_id is null then
@@ -575,23 +740,27 @@ begin
     v_destino := v_origen;
   end if;
 
+  -- Aquí salta el trigger de reglas si faltan datos.
   update contactos set
     etapa_id          = v_destino.id,
     motivo_perdida_id = case when v_resp.efecto = 'perdido'
                              then v_resp.motivo_perdida_id else motivo_perdida_id end,
     proxima_revision  = case when v_resp.efecto = 'se_queda' and v_resp.revisar_en_dias is not null
-                             then current_date + v_resp.revisar_en_dias else proxima_revision end,
+                             then (now() at time zone 'America/Bogota')::date + v_resp.revisar_en_dias
+                             else proxima_revision end,
     valor             = case when v_resp.efecto = 'avanza'
                               and v_o_propuesta is not null and v_destino.orden >= v_o_propuesta
                               and valor is null
                              then tarifa_arranque + 12 * mensualidad else valor end
   where id = p_contacto;
 
+  perform set_config('ventas.avance_por_funcion', 'si', true);
   insert into avances (
     contacto_id, etapa_id, respuesta_id, respuesta_texto, efecto, etapa_destino_id, vendedor_id
   ) values (
     p_contacto, v_origen.id, v_resp.id, v_resp.texto, v_resp.efecto, v_destino.id, auth.uid()
   );
+  perform set_config('ventas.avance_por_funcion', '', true);
 
   return v_destino.id;
 end $$;
@@ -601,10 +770,14 @@ end $$;
 -- 11. Números del plan, calculados en la base (como el tablero)
 -- ------------------------------------------------------------------
 
--- Pilotos pagados y entregados contra la meta. Sale de historial_etapas: un
--- negocio cuenta si ALGUNA VEZ entró a Piloto pagado, aunque hoy ya esté en
--- Mensualidad activa o se haya perdido por la garantía. Los de 05_ejemplos no
--- cuentan.
+-- Pilotos pagados y entregados contra la meta. Sale de avances: un negocio
+-- cuenta si ALGUNA VEZ se contestó que avanzó a Piloto pagado (o a Día 15),
+-- aunque hoy ya esté en Mensualidad activa o se haya perdido por la garantía.
+-- Solo cuentan las respuestas del cliente (efecto 'avanza'), que entran
+-- únicamente por avanzar_negocio (ver tg_avance_solo_por_funcion): un «Solo
+-- muévelo» ('ajuste') o una fila de historial_etapas metida por la API no
+-- suman a la meta. Los de 05_ejemplos no cuentan. El corte es el 31 de marzo
+-- de 2027 a medianoche de Bogotá.
 create or replace function ventas.avance_pilotos()
 returns table (
   meta            int,
@@ -615,24 +788,26 @@ returns table (
 )
 language sql stable security invoker set search_path = ventas, public as $$
   with m as (
-    select pilotos_meta, pilotos_fecha_limite from metas where ambito = 'global' limit 1
+    select pilotos_meta, pilotos_fecha_limite,
+           ((pilotos_fecha_limite + 1)::timestamp at time zone 'America/Bogota') as corte
+      from metas where ambito = 'global' limit 1
   ),
   paso as (
-    select distinct h.contacto_id, e.clave
-      from historial_etapas h
-      join etapas e    on e.id = h.etapa_id
-      join contactos c on c.id = h.contacto_id
-     where e.clave in ('piloto_pagado', 'dia15')
+    select distinct a.contacto_id, e.clave
+      from avances a
+      join etapas e    on e.id = a.etapa_destino_id
+      join contactos c on c.id = a.contacto_id
+     where a.efecto = 'avanza'
+       and e.clave in ('piloto_pagado', 'dia15')
        and coalesce(c.notas, '') not like 'EJEMPLO%'
-       and ((select pilotos_fecha_limite from m) is null
-            or h.entro_en < ((select pilotos_fecha_limite from m) + 1)::timestamptz)
+       and ((select corte from m) is null or a.creado_en < (select corte from m))
   )
   select
     (select pilotos_meta from m),
     (select pilotos_fecha_limite from m),
     (select count(*) from paso where clave = 'piloto_pagado'),
     (select count(*) from paso where clave = 'dia15'),
-    (select pilotos_fecha_limite - current_date from m);
+    (select pilotos_fecha_limite - (now() at time zone 'America/Bogota')::date from m);
 $$;
 
 -- El canal: cuántos contadores y revisores van contactados y con reunión,
@@ -701,15 +876,82 @@ revoke all on ventas.productos, ventas.referidores from anon, authenticated;
 grant select, insert, update, delete on ventas.productos, ventas.referidores to authenticated;
 grant all on ventas.productos, ventas.referidores to service_role;
 
--- Funciones: nadie sin sesión las invoca (como en 09).
-revoke execute on function ventas.avanzar_negocio(uuid, uuid) from public;
-revoke execute on function ventas.avance_pilotos()            from public;
-revoke execute on function ventas.canal_resumen()             from public;
-revoke execute on function ventas.fn_referidor_fechas()       from public;
-grant execute on function ventas.avanzar_negocio(uuid, uuid) to authenticated, service_role;
-grant execute on function ventas.avance_pilotos()            to authenticated, service_role;
-grant execute on function ventas.canal_resumen()             to authenticated, service_role;
-grant execute on function ventas.fn_referidor_fechas()       to authenticated, service_role;
+-- ------------------------------------------------------------------
+-- 13. Un vendedor desactivado ya no ve sus negocios
+--
+-- alcanza_vendedor (02) devolvía true para «mis propios negocios» aunque el
+-- perfil estuviera desactivado: quien salía de la empresa seguía leyendo y
+-- editando sus contactos y referidores con su sesión. Ahora lo propio también
+-- exige perfil activo. Misma firma, seguridad y search_path que en 02.
+-- ------------------------------------------------------------------
+
+create or replace function ventas.alcanza_vendedor(v uuid)
+returns boolean language sql stable security definer set search_path = ventas, public as $$
+  select case
+    when auth.uid() is null then false
+    when v = auth.uid()     then ventas.tiene_acceso()
+    when ventas.mi_rol() = 'super' then true
+    when ventas.mi_rol() = 'jefe'  then exists (
+      select 1 from ventas.perfiles p
+       where p.id = v
+         and p.equipo_id is not null
+         and p.equipo_id = ventas.mi_equipo()
+    )
+    else false
+  end
+$$;
+
+
+-- Funciones: nadie sin sesión las invoca (como en 09). Las de trigger no
+-- necesitan EXECUTE para dispararse, así que no se le dan a nadie.
+revoke execute on function ventas.avanzar_negocio(uuid, uuid)       from public, anon;
+revoke execute on function ventas.avance_pilotos()                  from public, anon;
+revoke execute on function ventas.canal_resumen()                   from public, anon;
+revoke execute on function ventas.tablero()                         from public, anon;
+revoke execute on function ventas.alcanza_vendedor(uuid)            from public, anon;
+revoke execute on function ventas.referidor_cobra_comision(uuid)    from public, anon;
+revoke execute on function ventas.fn_referidor_fechas()             from public, anon, authenticated;
+revoke execute on function ventas.fn_contacto_reglas_plan()         from public, anon, authenticated;
+revoke execute on function ventas.fn_avance_solo_por_funcion()      from public, anon, authenticated;
+grant execute on function ventas.avanzar_negocio(uuid, uuid)       to authenticated, service_role;
+grant execute on function ventas.avance_pilotos()                  to authenticated, service_role;
+grant execute on function ventas.canal_resumen()                   to authenticated, service_role;
+grant execute on function ventas.tablero()                         to authenticated, service_role;
+grant execute on function ventas.alcanza_vendedor(uuid)            to authenticated, service_role;
+grant execute on function ventas.referidor_cobra_comision(uuid)    to authenticated, service_role;
+
+
+-- ------------------------------------------------------------------
+-- Comprobación dura: si falta alguna de las 7 etapas nuevas (por ejemplo,
+-- porque ya había otra etapa con orden 10, 20, …) o si quedó un negocio que
+-- no es «CANAL ·» en una etapa apagada, se cancela TODO el archivo.
+-- ------------------------------------------------------------------
+
+do $$
+declare
+  v_faltan text;
+  v_n      int;
+begin
+  select string_agg(k, ', ') into v_faltan
+    from unnest(array['contacto', 'reunion', 'precio', 'demo',
+                      'propuesta', 'piloto_pagado', 'dia15']) as k
+   where not exists (select 1 from ventas.etapas e
+                      where e.clave = k and e.tipo = 'activa' and e.activa);
+  if v_faltan is not null then
+    raise exception 'sql/10 cancelado, no se guardó nada: faltan las etapas % (¿ya había otra etapa con ese orden?)', v_faltan;
+  end if;
+
+  select count(*) into v_n
+    from ventas.contactos c
+    join ventas.etapas e on e.id = c.etapa_id
+   where not e.activa
+     and c.nombre not like 'CANAL ·%';
+  if v_n > 0 then
+    raise exception 'sql/10 cancelado, no se guardó nada: % negocio(s) que no son «CANAL ·» quedarían en una etapa apagada', v_n;
+  end if;
+end $$;
+
+commit;
 
 
 -- ------------------------------------------------------------------

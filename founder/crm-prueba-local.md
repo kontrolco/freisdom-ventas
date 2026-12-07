@@ -221,3 +221,25 @@ conviene saberlo al leer el embudo las primeras semanas.
   archivo).
 - **Diferencias del Postgres de Supabase** (versión, extensiones, permisos del
   rol `postgres` en el SQL Editor): el stub es mínimo.
+
+## Correcciones tras auditoría (7 dic)
+
+Se corrigió `sql/10_plan_cuadre15.sql` y la aplicación según las dos revisiones (auditor y seguridad), y se volvió a probar **solo en local**: base nueva `crm_v2` en un Postgres 16 local (puerto 55433, datos en `/var/tmp/crm-pg`, porque la carpeta temporal de la prueba anterior perdía los permisos y tumbaba el servidor), con el mismo stub de Supabase. Orden: 01, 02, 03, 04, 06, 05, 07, 09, datos de prueba, 10 y 10 otra vez. Ninguna base remota tocada.
+
+| Prueba | Resultado |
+|---|---|
+| 01 → 09 y el 10 dos veces seguidas, sin errores; la segunda no duplica nada (16 ajustes de migración, uno por negocio) | PASA |
+| El archivo va en `begin … commit`; si falta una etapa nueva (se apagó «demo» en una copia) sale «sql/10 cancelado…» y no queda nada a medias (el negocio viejo sigue en su etapa, sin avances nuevos) | PASA |
+| «Canalizaciones del Norte» (etapa vieja 3) pasa a Reunión de 20 min; «CANAL · Contador Prueba» se queda en su etapa apagada | PASA |
+| La fecha de entrada a la etapa de los 19 negocios es la misma antes y después del 10 | PASA |
+| Script del auditor (`aud_bypass.sql`): poner arranque 0 lo frena la restricción del piso; `mover_negocio` directo a Mensualidad activa lo frena el trigger («Falta la fuente…»); la meta de pilotos sigue en 0 | PASA (bloqueado) |
+| PATCH directo de etapa, alta directa en Piloto pagado, «Solo muévelo» y la pregunta: todos frenados sin fuente / sin datos de propuesta / sin A6; la A6 se exige aunque el vendedor no vea al referidor que cobra comisión | PASA |
+| Devolver un negocio a una etapa anterior y pasarlo a Perdido sin datos | PASA |
+| INSERT directo en `avances` con efecto «avanza» por la API: rechazado. Con todo completo, «Firmó y pagó» por la pregunta sube la meta a 1; una fila de `historial_etapas` metida a mano no la sube | PASA |
+| Vendedor desactivado: activo veía 1 negocio y 1 referidor; desactivado ve 0 y no puede editar | PASA |
+| Tablero: abiertos 16 (no cuenta el «CANAL ·» de la etapa apagada), y el «CANAL ·» no sale en riesgo | PASA |
+| Fecha del primer contacto de un referidor: la de Bogotá (6 dic a las 11:34 p. m. de Bogotá, cuando en UTC ya era 7 dic) | PASA |
+| `anon` sin EXECUTE en ninguna función; las tres funciones de trigger nuevas sin EXECUTE para nadie y aun así se disparan | PASA |
+| `npx eslint app lib` y `npm run build` (variables de relleno, 13 rutas) | PASA |
+
+Queda abierto (no se tocó): `historial_etapas` todavía acepta un INSERT directo por la API (lo necesita `mover_negocio`, que es SECURITY INVOKER). Ya no afecta la meta de pilotos, pero sí puede inflar el embudo. Tampoco se cambió `tablero()` para contar «hoy» y «este mes» en hora de Bogotá (sigue en UTC, como en 03).

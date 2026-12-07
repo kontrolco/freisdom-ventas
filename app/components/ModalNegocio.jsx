@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabaseClient'
-import { MODULOS, CONTROL_ACTUAL, TIPOS_ACTIVIDAD, FUENTES, faltaAutorizacion } from '../../lib/reglas'
+import { MODULOS, CONTROL_ACTUAL, TIPOS_ACTIVIDAD, FUENTES, PISO_ARRANQUE, faltaAutorizacion, mensajeBase } from '../../lib/reglas'
 import { fecha, fechaHora, diasTexto, pesos } from '../../lib/formato'
 import { useSesion } from './Marco'
 import DialogoAvance from './DialogoAvance'
@@ -81,7 +81,11 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
     const faltaAut = faltaAutorizacion(borrador)
     if (faltaAut.length) { setError(`Para un referido falta: ${faltaAut.join(', ')}`); return }
     const vacioANull = (v) => (v === '' || v === undefined ? null : v)
-    const esReferido = borrador.fuente === 'Referido'
+    const arranque = vacioANull(borrador.tarifa_arranque)
+    if (arranque !== null && Number(arranque) < PISO_ARRANQUE) {
+      setError('La tarifa de arranque no puede quedar por debajo del piso de 1.000.000')
+      return
+    }
     const { error: err } = await supabase
       .from('contactos')
       .update({
@@ -96,16 +100,19 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
         control_actual: borrador.control_actual || null,
         notas: borrador.notas,
         fuente: borrador.fuente || null,
-        referidor_id: esReferido ? vacioANull(borrador.referidor_id) : null,
-        autorizacion_fecha: esReferido ? vacioANull(borrador.autorizacion_fecha) : null,
-        autorizacion_medio: esReferido ? vacioANull(borrador.autorizacion_medio) : null,
-        referidor_no_es_revisor: esReferido ? borrador.referidor_no_es_revisor ?? null : null,
-        comision_revelada_fecha: esReferido ? vacioANull(borrador.comision_revelada_fecha) : null,
+        // La evidencia del referido (A4, A6) se guarda tal cual aunque la
+        // fuente cambie: cambiar la fuente no la borra. Para borrarla está el
+        // botón «Borrar datos del referido», que es una decisión explícita.
+        referidor_id: vacioANull(borrador.referidor_id),
+        autorizacion_fecha: vacioANull(borrador.autorizacion_fecha),
+        autorizacion_medio: vacioANull(borrador.autorizacion_medio),
+        referidor_no_es_revisor: borrador.referidor_no_es_revisor ?? null,
+        comision_revelada_fecha: vacioANull(borrador.comision_revelada_fecha),
         tarifa_arranque: vacioANull(borrador.tarifa_arranque),
         mensualidad: vacioANull(borrador.mensualidad),
       })
       .eq('id', negocioId)
-    if (err) { setError(err.message); return }
+    if (err) { setError(mensajeBase(err)); return }
     setMensaje('Datos guardados')
     await cargar()
     onCambio?.()
@@ -149,6 +156,11 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
 
   const terminal = negocio.etapa_tipo !== 'activa'
   const referidor = referidores.find((r) => r.id === borrador.referidor_id)
+  // Datos de referido guardados en un negocio que ya no dice «Referido».
+  const evidenciaReferido = borrador.fuente !== 'Referido' && Boolean(
+    borrador.referidor_id || borrador.autorizacion_fecha || borrador.autorizacion_medio
+    || borrador.referidor_no_es_revisor || borrador.comision_revelada_fecha
+  )
 
   return (
     <>
@@ -212,6 +224,32 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
                     {FUENTES.map((f) => <option key={f} value={f}>{f}</option>)}
                   </select>
                 </div>
+
+                {evidenciaReferido && (
+                  <div className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 space-y-2">
+                    <p>
+                      Este negocio tiene datos de referido guardados
+                      {borrador.referidor_id ? `: ${referidor?.nombre || negocio.referidor_nombre || 'referidor'}` : ''}
+                      {borrador.autorizacion_fecha ? ` · autorización del ${borrador.autorizacion_fecha}` : ''}.
+                      Se conservan aunque cambies la fuente: son la prueba del permiso del cliente.
+                      Bórralos solo si se anotaron por error.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setBorrador({
+                        ...borrador,
+                        referidor_id: null,
+                        autorizacion_fecha: null,
+                        autorizacion_medio: null,
+                        referidor_no_es_revisor: null,
+                        comision_revelada_fecha: null,
+                      })}
+                      className="underline text-amber-900"
+                    >
+                      Borrar datos del referido (se aplica al guardar)
+                    </button>
+                  </div>
+                )}
 
                 {borrador.fuente === 'Referido' && (
                   <div className="border border-slate-200 rounded-md p-3 space-y-3 bg-slate-50">

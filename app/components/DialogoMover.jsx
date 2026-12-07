@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabaseClient'
-import { camposFaltantes, etapaDestino } from '../../lib/reglas'
+import { camposFaltantes, etapaDestino, mensajeBase } from '../../lib/reglas'
 import { diasTexto } from '../../lib/formato'
 
 // Mover un negocio a una etapa concreta, elegida antes de abrir esto (soltando
@@ -72,7 +72,7 @@ export default function DialogoMover({ negocio, etapaDestinoId, onCerrar, onList
         })
 
     setGuardando(false)
-    if (err) { setError(err.message); return }
+    if (err) { setError(mensajeBase(err)); return }
     onListo?.()
   }
 
@@ -165,8 +165,9 @@ export default function DialogoMover({ negocio, etapaDestinoId, onCerrar, onList
               )}
               {faltantes.length > 0 && (
                 <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2">
-                  Le faltan datos de esta etapa: {faltantes.join(', ')}. Puedes moverlo igual y
-                  llenarlos después, pero mientras tanto el negocio está mal clasificado.
+                  Para moverlo hacia adelante hace falta llenar: {faltantes.join(', ')}. La base
+                  no lo deja pasar sin esos datos, aunque sea a mano. Complétalos en la ficha.
+                  Devolverlo a una etapa anterior o pasarlo a Perdido sí se puede siempre.
                 </p>
               )}
             </div>
@@ -174,8 +175,8 @@ export default function DialogoMover({ negocio, etapaDestinoId, onCerrar, onList
 
           {elegida !== 'ajuste' && faltantes.length > 0 && (
             <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2">
-              Para avanzar contestando hace falta llenar: {faltantes.join(', ')}. Complétalos en la
-              ficha, o usa «Solo muévelo».
+              Para avanzar hace falta llenar: {faltantes.join(', ')}. Complétalos en la ficha.
+              «Solo muévelo» tampoco lo deja pasar sin esos datos.
             </p>
           )}
 
@@ -190,7 +191,7 @@ export default function DialogoMover({ negocio, etapaDestinoId, onCerrar, onList
           </button>
           <button
             onClick={guardar}
-            disabled={guardando || (elegida !== 'ajuste' && faltantes.length > 0)}
+            disabled={guardando || faltantes.length > 0}
             className="px-4 py-2 text-sm font-medium text-white bg-marca-600 hover:bg-marca-700 disabled:opacity-40 rounded-md"
           >
             {guardando ? 'Moviendo…' : 'Mover'}

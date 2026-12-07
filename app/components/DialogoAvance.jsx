@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabaseClient'
-import { camposFaltantes, etapaDestino } from '../../lib/reglas'
+import { camposFaltantes, etapaDestino, mensajeBase } from '../../lib/reglas'
 import { diasTexto } from '../../lib/formato'
 
 // La automatización 2 del proceso: al mover un negocio, la pregunta de avance
@@ -54,7 +54,7 @@ export default function DialogoAvance({ negocio, onCerrar, onListo }) {
       p_respuesta: elegida,
     })
     setGuardando(false)
-    if (err) { setError(err.message); return }
+    if (err) { setError(mensajeBase(err)); return }
     onListo?.()
   }
 
