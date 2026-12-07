@@ -54,6 +54,7 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 - Pedir cotización a Giitic y a SmartAssets como comprador.
 
 ## Decisiones que necesito de ti
+0. **Nueva, de la junta 3 (7 dic): ¿quién construye el módulo y con qué plata?** La recomendación (a) («sin desarrollador hasta el desembolso») choca con `launch.md`, que necesita al desarrollador del 8 al 22 de enero. La junta pide decidirlo por escrito, con contrato y cesión del código, a más tardar el 18 de diciembre. Si no hay cómo, el piloto 1 se corre por escrito. Ver `junta-3.md`.
 1. **¿Con qué plata se paga lo de diciembre a marzo?** Antes del fondo hay gastos (abogado, desarrollador, etiquetas, ruta del SENA) y no hay plata propia. Si el fondo llega el mes 4, el contador calcula que hay que cubrir **43,0 M** antes. Opciones: (a) arrancar solo con lo que pagan los pilotos y tu tiempo, sin salario ni desarrollador hasta el desembolso; (b) un socio o préstamo pequeño por verificar; (c) aplazar los pilotos. La junta pidió que el gasto no empiece antes del desembolso. **Recomendación del CEO: (a).** Fecha: 18 de diciembre.
 2. ¿Aceptas las «elecciones del CEO» de la tabla del mandato (SAP B1 después, 10 clientes antes de otro módulo, webinars trimestrales, recorte condicionado del desarrollador)?
 
@@ -63,6 +64,8 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 - 6 dic 2026: auditoría interna: control deficiente. El CEO escribió `hoja-maestra.md` (A5) y se alinearon seis documentos.
 - 6 dic 2026: `idea.md` pasó al foco aprobado (la anterior quedó en `idea-v1.md`). Plan recompilado: «Todavía no». Cuadro de control actualizado.
 - 6 dic 2026: el contador revisó el módulo contra NIIF y Estatuto Tributario (`contador-modulo.md`): adaptado con brechas, solo en diseño. 14 cambios al producto (C1–C14); C1–C8 antes del piloto 1.
+
+- 7 dic 2026: junta 3: 3 FINANCIAR SI, 4,3/10. Lo más grave: el módulo no existe como código y nadie tiene pagado construirlo; cero compradores contactados. Lista con fechas en `junta-3.md`.
 
 ## Recomendaciones del contador
 - CFO: separar la inversión inicial de 11,0 M en activo (portátil 3,5 M), gasto (4,5 M) y efectivo restringido (reserva 3,0 M). Fuente: `contador.md`.
