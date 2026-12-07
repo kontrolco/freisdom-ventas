@@ -17,6 +17,8 @@ Los documentos de la junta (`asamblea.md`, `aval-fondo.md`, `asamblea/fondo-brie
 | Quién cuenta | **El personal del cliente**, en parejas, con su celular y la app. El fundador acompaña y arranca el primer conteo el día 5. FREISDOM no cuenta por el cliente | `ops.md`, `offer.md` bono 2 |
 | Quién carga los datos | FREISDOM limpia y carga el Excel que exporta el cliente. El equipo del cliente no digita | `ops.md` |
 | Integración | Importar y exportar Excel. Sin API con SAP B1 en el año 1 | `ceo.md` |
+| Quién vende y factura | El fundador como **persona natural** hasta que exista la SAS; la SAS se constituye después del 1 de enero de 2027 y los contratos traen una cláusula para cederse a ella | Decisión del accionista, 7 dic 2026 |
+| Gastos antes del fondo | Los paga el fundador, solo los indispensables; sin salarios ni desarrollador pagado hasta el desembolso | Decisión del accionista, 7 dic 2026 |
 
 ## Precio y garantía
 

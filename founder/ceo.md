@@ -44,8 +44,8 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 | 14 | Términos del programa de referidos sin pago al revisor fiscal de la empresa referida (A6) | auditoría H4 | /founder-marketing | Pendiente | |
 
 ## Te toca a ti (solo una persona puede hacerlo)
-- **Esta semana:** corregir el CANVAS de la tesis: «piloto interno de validación, sin pago» (A1, antes del 11 dic).
-- **Esta semana:** con el contador externo, decidir quién factura y sacar el RUT (A9, 11 dic).
+- **Hecho por el CEO, falta que lo pegues:** CANVAS corregido en `tesis/FREISDOM-canvas-corregido.docx` (A1). Reemplaza tu archivo de la tesis por ese o copia las dos frases.
+- **Decidido (7 dic):** hasta que exista la SAS factura el fundador como persona natural. SAS después del 1 de enero de 2027. Antes del 11 dic: RUT de persona natural con la actividad del servicio y preguntar a un contador si debe responder IVA y habilitarse para factura electrónica (A9).
 - Empezar la ruta emprendedora del SENA y confirmar tu perfil de estudiante para 2027.
 - Del 14 al 18 de diciembre: primer contacto con 30 contadores y revisores fiscales (`launch.md`).
 - Abogado: política de datos, encargo del tratamiento y contrato SaaS con la garantía (A2, A8).
@@ -55,7 +55,7 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 
 ## Decisiones que necesito de ti
 0. **Nueva, de la junta 3 (7 dic): ¿quién construye el módulo y con qué plata?** La recomendación (a) («sin desarrollador hasta el desembolso») choca con `launch.md`, que necesita al desarrollador del 8 al 22 de enero. La junta pide decidirlo por escrito, con contrato y cesión del código, a más tardar el 18 de diciembre. Si no hay cómo, el piloto 1 se corre por escrito. Ver `junta-3.md`.
-1. **¿Con qué plata se paga lo de diciembre a marzo?** Antes del fondo hay gastos (abogado, desarrollador, etiquetas, ruta del SENA) y no hay plata propia. Si el fondo llega el mes 4, el contador calcula que hay que cubrir **43,0 M** antes. Opciones: (a) arrancar solo con lo que pagan los pilotos y tu tiempo, sin salario ni desarrollador hasta el desembolso; (b) un socio o préstamo pequeño por verificar; (c) aplazar los pilotos. La junta pidió que el gasto no empiece antes del desembolso. **Recomendación del CEO: (a).** Fecha: 18 de diciembre.
+1. **Decidido por el accionista (7 dic): opción (a).** Lo poco que se gaste antes del fondo lo paga el fundador; no hay plata para salarios ni desarrollador. Queda abierto quién construye (punto 0): ver `plan-producto.md` y `legal/desarrollador-explicado.md`.
 2. ¿Aceptas las «elecciones del CEO» de la tabla del mandato (SAP B1 después, 10 clientes antes de otro módulo, webinars trimestrales, recorte condicionado del desarrollador)?
 
 ## Bitácora
@@ -66,6 +66,8 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 - 6 dic 2026: el contador revisó el módulo contra NIIF y Estatuto Tributario (`contador-modulo.md`): adaptado con brechas, solo en diseño. 14 cambios al producto (C1–C14); C1–C8 antes del piloto 1.
 
 - 7 dic 2026: junta 3: 3 FINANCIAR SI, 4,3/10. Lo más grave: el módulo no existe como código y nadie tiene pagado construirlo; cero compradores contactados. Lista con fechas en `junta-3.md`.
+
+- 7 dic 2026: el accionista decidió: persona natural factura hasta la SAS (enero 2027); los gastos previos al fondo los paga él (opción a). CANVAS corregido. Encargados: borradores legales, plan de contadores, ruta SENA, plan de producto con plantillas y CRM alineado al plan.
 
 ## Recomendaciones del contador
 - CFO: separar la inversión inicial de 11,0 M en activo (portátil 3,5 M), gasto (4,5 M) y efectivo restringido (reserva 3,0 M). Fuente: `contador.md`.
@@ -82,7 +84,7 @@ Fuente: `founder/auditoria-interna.md` (6 dic 2026). Opinión: **control deficie
 
 | # | Recomendación | Hallazgo | Responsable | Fecha | Estado |
 |---|---|---|---|---|---|
-| A1 | Corregir el CANVAS: «piloto interno de validación, sin pago; 3 pilotos pagados programados feb–mar 2027». Quitar «plataforma desplegada» si no hay cliente operando. Guardar soporte del piloto interno | H1 | Fundador | 11 dic 2026 | Pendiente |
+| A1 | Corregir el CANVAS: «piloto interno de validación, sin pago; 3 pilotos pagados programados feb–mar 2027». Quitar «plataforma desplegada» si no hay cliente operando. Guardar soporte del piloto interno | H1 | Fundador | 11 dic 2026 | Hecho por el CEO (`tesis/FREISDOM-canvas-corregido.docx`); falta reemplazarlo en la tesis |
 | A2 | Política de tratamiento, aviso de privacidad y acuerdo de encargo revisados por abogado, antes de cargar datos reales | H2 | Fundador · abogado | 15 ene 2027 | Pendiente |
 | A3 | Versionar el esquema del producto y probar por escrito que una empresa no ve los datos de otra (RLS por empresa) | H2 | Desarrollador | 15 ene 2027 | Pendiente |
 | A4 | CRM en un proyecto de Supabase separado; confirmar que `07` y `09` están aplicados; campo de fuente y fecha de la autorización del referido; sacar el correo personal del código | H2 | Desarrollador · Fundador | 15 ene 2027 | Pendiente |
@@ -90,7 +92,7 @@ Fuente: `founder/auditoria-interna.md` (6 dic 2026). Opinión: **control deficie
 | A6 | Términos escritos del programa de referidos: nada de valor al revisor fiscal de la empresa referida; declaración del referidor; revelación firmada de la comisión del contador; el contador de FREISDOM no cobra comisión | H4 | /founder-marketing · abogado · contador externo | 15 ene 2027 | Pendiente |
 | A7 | Contrato escrito del desarrollador (por entregables o laboral, según el abogado), cesión de derechos del código, confidencialidad, accesos a nombre de la empresa, verificación mensual de aportes; confirmar titularidad del registro DNDA | H5 | Fundador · abogado | 18 dic 2026 | Pendiente |
 | A8 | Contrato SaaS con anexos de alcance, garantía y datos; aceptación electrónica registrada; ningún pago sin aceptación | H6 | Fundador · /founder-offer · abogado | 22 ene 2027 | Pendiente |
-| A9 | Decidir la entidad que factura; RUT; factura electrónica de prueba; concepto escrito de IVA, ICA y retenciones; procedimiento de nota crédito para la garantía | H7 | Contador externo · Fundador | 11 dic 2026 (entidad) · 15 ene 2027 (factura) | Pendiente |
+| A9 | Decidir la entidad que factura; RUT; factura electrónica de prueba; concepto escrito de IVA, ICA y retenciones; procedimiento de nota crédito para la garantía | H7 | Contador externo · Fundador | 11 dic 2026 (entidad) · 15 ene 2027 (factura) | Entidad decidida: persona natural hasta la SAS (después del 1 ene 2027). Falta RUT, IVA y factura electrónica |
 | A10 | Un solo presupuesto oficial para el fondo; libro de soportes desde hoy; ficha de cada indicador; confirmar en los términos 2027 gastos previos, autoempleo, SaaS y Tecnoparque | H8 | /founder-cfo · /contador · /founder-plan · Fundador | 22 ene 2027 | Pendiente |
 | A11 | Actualizar este tablero cada semana con estado real; constituir la SAS y llevar libro de actas; aclarar si hay revisor fiscal o solo contador; revisión mensual del contador externo a pagos y facturas | H9 | CEO · Fundador · contador externo | 11 dic 2026 | Pendiente |
 | A12 | Ajustar etapas del CRM al proceso aprobado (precio antes de la demo, piloto pagado); decir «sin señal» y nombrar ERP solo después del ensayo; comparaciones solo con fuente verificada | H10 | Fundador · /founder-marketing | 29 ene 2027 | Pendiente |
