@@ -117,3 +117,12 @@ cerraron.
 `founder/auditoria-interna.md`. Al final, en máximo cinco líneas: la opinión, los
 tres hallazgos más graves y a quién le toca cada uno. Si existe
 `founder/ceo.md`, agrega las recomendaciones como órdenes nuevas en su tablero.
+
+## Control técnico: los agentes auditor y seguridad
+
+La auditoría interna tiene dos agentes a su cargo para lo técnico: `auditor`
+(SQL, RLS, permisos, funciones SECURITY DEFINER, errores en un cambio) y
+`seguridad` (llaves y secretos, superficie de ataque, dependencias). Cuando un
+hallazgo dependa del código o de la base de datos del CRM o del producto,
+pídeles la revisión con el Agent tool y cita su informe como evidencia. Ninguno
+de los dos corre nada contra una base remota ni arregla: reportan.

@@ -177,7 +177,7 @@ h3.sec{font-size:17px;margin:26px 0 8px}
 <div class="box" style="padding:18px 14px">
  <div class="org">
   <div class="lvl"><div class="nodo top"><b>Accionista mayoritario</b><span>Fundador · aprueba lo que decide la asamblea</span></div></div>
-  <div class="lvl"><div class="nodo junta"><b>Junta directiva</b><span>Lentes Offers · Monopoly · Product</span><span><code>/founder-board</code></span></div><div class="nodo ctrl"><b>Auditoría interna</b><span>Procesos y regulación · reporta a la junta</span><span><code>/auditoria-interna</code></span></div></div>
+  <div class="lvl"><div class="nodo junta"><b>Junta directiva</b><span>Lentes Offers · Monopoly · Product</span><span><code>/founder-board</code></span></div><div class="nodo ctrl"><b>Auditoría interna</b><span>Procesos y regulación · reporta a la junta</span><span><code>/auditoria-interna</code></span><span>Control técnico: agentes <code>auditor</code> y <code>seguridad</code></span></div></div>
   <div class="lvl"><div class="nodo top"><b>CEO</b><span>Convierte lo que decide la junta en órdenes</span><span><code>/founder-ceo</code></span></div></div>
   <div class="lvl"><div class="areas" id="org-areas"></div></div>
  </div>
@@ -277,8 +277,10 @@ const areas=[
  ['Finanzas',[['CFO','founder-cfo'],['Contador (NIIF)','contador'],['Precio','founder-pricing']]],
  ['Comercial',[['Competidores','founder-competitors'],['Panel de compradores','founder-consumer'],['Oferta','founder-offer'],['Marketing','founder-marketing'],['Marca','founder-brand']]],
  ['Operaciones',[['Operaciones','founder-ops'],['Lanzamiento','founder-launch']]],
- ['Planeación',[['Plan de negocio','founder-plan']]]];
-document.getElementById('org-areas').innerHTML=areas.map(a=>`<div class="box area"><h4>${esc(a[0])}</h4><ul>${a[1].map(x=>`<li>${esc(x[0])} <code>/${esc(x[1])}</code></li>`).join('')}</ul></div>`).join('');
+ ['Planeación',[['Plan de negocio','founder-plan']]],
+ ['Personas',[['Talento humano','talento-humano']]],
+ ['Tecnología (CRM y producto)',[['Investigador','@investigador'],['Analista digital','@analista-digital'],['Creativo (diseño)','@creativo'],['Tester','@tester']]]];
+document.getElementById('org-areas').innerHTML=areas.map(a=>`<div class="box area"><h4>${esc(a[0])}</h4><ul>${a[1].map(x=>`<li>${esc(x[0])} <code>${x[1][0]==='@'?'agente '+esc(x[1].slice(1)):'/'+esc(x[1])}</code></li>`).join('')}</ul></div>`).join('');
 const hoy=['Corregir el CANVAS de la tesis (antes del 11 de diciembre).','Con el contador externo, decidir quién factura y sacar el RUT (11 de diciembre).','Del 14 al 18 de diciembre, contactar a 30 contadores y revisores fiscales.','Decidir con qué plata se paga diciembre a marzo (18 de diciembre).'];
 document.getElementById('hoy-lista').innerHTML=hoy.map(h=>`<li style="padding:4px 0">${esc(h)}</li>`).join('');
 const ES={ok:['Hecho','t-ok'],mid:['En curso','t-mid'],no:['Pendiente','t-no'],tu:['Te toca','t-mo']};
@@ -295,7 +297,9 @@ const equipo=[
  ['Oferta','«Cuadre en 15»: garantía que devuelve el arranque y 3 bonos.','ok','founder/offer.md · founder/pitch.md'],
  ['Marketing','Un solo canal: contadores y revisores fiscales. Falta escribir los términos del referido.','mid','founder/marketing.md'],
  ['Lanzamiento','Pilotos del 3 de febrero al 18 de marzo de 2027; decisión el 31 de marzo.','ok','founder/launch.md'],
- ['Plan de negocio','Recalculó el veredicto: «Todavía no».','ok','founder/business-plan.md']];
+ ['Plan de negocio','Recalculó el veredicto: «Todavía no».','ok','founder/business-plan.md'],
+ ['Talento humano','Evaluó los 8 agentes del CRM: ninguno se había usado. Se retiró influencer, director pasó al CEO, 4 se actualizaron; auditor y seguridad se mantienen.','ok','founder/talento-humano.md'],
+ ['Tecnología (agentes)','Auditor y seguridad revisan el SQL 10 y los cambios del CRM antes de correrlo en Supabase. Investigador, analista, creativo y tester trabajan el CRM y el módulo.','mid','.claude/agents/']];
 document.getElementById('equipo-lista').innerHTML=equipo.map(e=>`<tr><td>${esc(e[0])}</td><td>${esc(e[1])}</td><td><span class="tag ${ES[e[2]][1]}">${ES[e[2]][0]}</span></td><td><code>${esc(e[3])}</code></td></tr>`).join('');
 const T={ok:['Completo','t-ok'],mid:['En borrador','t-mid'],no:['Vacío','t-no']};
 const caps=[

@@ -74,6 +74,14 @@ Bloqueado (con el motivo). Ordena las órdenes como las ordenó la junta.
 | juntar todo y recalcular el veredicto | `/founder-plan` |
 | revisar procesos, control interno y cumplimiento normativo | `/auditoria-interna` (reporta a la junta, no al CEO) |
 | políticas contables NIIF, estados financieros proyectados, TIR y VPN | `/contador` |
+| revisar el módulo contra NIIF y Estatuto Tributario | `/contador módulo` |
+| evaluar skills y agentes, quién sirve y quién sobra | `/talento-humano` |
+| dónde está algo en el código del CRM o cómo funciona hoy | agente `investigador` (solo lee) |
+| números del tablero, embudo, consultas lentas, índices | agente `analista-digital` (solo lee) |
+| diseñar o arreglar una pantalla del CRM | agente `creativo` (el único que edita `app/`) |
+| probar el CRM usándolo, antes de darlo por terminado | agente `tester` |
+| revisar SQL, RLS, permisos y errores antes de correr algo en Supabase | agente `auditor` (reporta a auditoría interna) |
+| llaves, secretos, superficie de ataque | agente `seguridad` (reporta a auditoría interna) |
 
 Son **del Fundador**, nunca de una skill:
 - hablar con clientes, contadores o revisores fiscales;
