@@ -62,6 +62,7 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 - 6 dic 2026: órdenes 2 a 10 hechas por las áreas. El CEO alineó las fechas de los pilotos (manda `launch.md`), corrigió quién cuenta en `pricing.md` y subió la reserva de la garantía a 4,5 M. Se recalculó el contador.
 - 6 dic 2026: auditoría interna: control deficiente. El CEO escribió `hoja-maestra.md` (A5) y se alinearon seis documentos.
 - 6 dic 2026: `idea.md` pasó al foco aprobado (la anterior quedó en `idea-v1.md`). Plan recompilado: «Todavía no». Cuadro de control actualizado.
+- 6 dic 2026: el contador revisó el módulo contra NIIF y Estatuto Tributario (`contador-modulo.md`): adaptado con brechas, solo en diseño. 14 cambios al producto (C1–C14); C1–C8 antes del piloto 1.
 
 ## Recomendaciones del contador
 - CFO: separar la inversión inicial de 11,0 M en activo (portátil 3,5 M), gasto (4,5 M) y efectivo restringido (reserva 3,0 M). Fuente: `contador.md`.
