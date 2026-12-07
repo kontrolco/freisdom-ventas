@@ -119,3 +119,15 @@ Fuente: `founder/contador-modulo.md` (6 dic 2026). Opinión: **adaptado con brec
 | C12 | Exportación para la conciliación fiscal: valor contable, fiscal, causa y soporte por faltante y baja; total anual de faltantes | ET arts. 64 y 772-1 | Desarrollador · /founder-ops | Después del piloto 1 |
 | C13 | Resumen por cuenta y clase para las notas de inventarios y PPE | NIIF pymes 8, 13 y 17 | Desarrollador · /founder-ops | Después del piloto 1 |
 | C14 | Regla de conservación y entrega completa de datos, fotos, actas y registro al terminar | Ley 962 de 2005 art. 28; ET art. 632 | Desarrollador · /founder-ops | Después del piloto 1 (cláusula en el contrato antes) |
+
+## Recomendaciones de talento humano
+Fuente: `founder/talento-humano.md` (7 dic 2026). Se evaluaron los 8 agentes de `.claude/agents/` en detalle y las 15 skills en tabla breve. Ninguno de los 8 agentes tiene evidencia de uso: 0 invocaciones en las transcripciones de este equipo y solo el commit de creación del 20 sep 2026. Las 15 skills se mantienen. No se borró ni editó nada.
+
+| # | Decisión pendiente | Recomendación | Por qué | Estado |
+|---|---|---|---|---|
+| T1 | influencer | Retirar | Describe otros módulos (caja menor, producción…) que la hoja maestra prohíbe decir, apunta a pymes y redes cuando el canal son contadores y la pauta es 0. founder-marketing ya cubre los mensajes | Decide el accionista |
+| T2 | director | Fusionar con founder-ceo | Duplica la priorización del CEO con premisas viejas («no hay precio») | Decide el accionista |
+| T3 | investigador, analista-digital, creativo, tester | Reescribir | Describen el CRM anterior a `sql/10` (5 etapas, exigencias viejas), usan rutas de Windows, y creativo y tester piden herramientas `mcp__Claude_Browser__*` que no se pudieron verificar | Decide el accionista |
+| T4 | auditor, seguridad | Mantener | Sirven ya: revisar `sql/10` antes de correrlo (antes del 14 dic) y A3/A4 | Encargar la revisión de `sql/10` |
+| T5 | Hueco: nadie construye ni prueba el módulo «Cuadre en 15» (C1–C8 antes del 1 feb 2027) | Asignar dueño | Va con la decisión 0 (junta 3) | Decide el accionista |
+| T6 | Hueco: `seguridad.md` dice que la service role key de producción no se ha rotado; ninguna orden lo recoge | Confirmar y, si falta, rotarla | No verificable desde aquí | Fundador |
