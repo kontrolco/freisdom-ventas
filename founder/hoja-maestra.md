@@ -18,6 +18,7 @@ Los documentos de la junta (`asamblea.md`, `aval-fondo.md`, `asamblea/fondo-brie
 | Quién carga los datos | FREISDOM limpia y carga el Excel que exporta el cliente. El equipo del cliente no digita | `ops.md` |
 | Integración | Importar y exportar Excel. Sin API con SAP B1 en el año 1 | `ceo.md` |
 | Quién vende y factura | El fundador como **persona natural** hasta que exista la SAS; la SAS se constituye después del 1 de enero de 2027 y los contratos traen una cláusula para cederse a ella | Decisión del accionista, 7 dic 2026 |
+| El fundador | **Contador público** (dicho por el accionista, 7 dic 2026). Lleva él la contabilidad, el RUT, el IVA y la factura de FREISDOM; firma la revisión NIIF y tributaria del módulo. No puede ser revisor fiscal de FREISDOM ni de un cliente al que le vende (independencia, por verificar en la Ley 43 de 1990) | Accionista |
 | Gastos antes del fondo | Los paga el fundador, solo los indispensables; sin salarios ni desarrollador pagado hasta el desembolso | Decisión del accionista, 7 dic 2026 |
 
 ## Precio y garantía

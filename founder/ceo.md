@@ -69,6 +69,8 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 
 - 7 dic 2026: el accionista decidió: persona natural factura hasta la SAS (enero 2027); los gastos previos al fondo los paga él (opción a). CANVAS corregido. Encargados: borradores legales, plan de contadores, ruta SENA, plan de producto con plantillas y CRM alineado al plan.
 
+- 7 dic 2026: el accionista es **contador público**. Consecuencias: A9 (RUT, IVA, factura) y la revisión del módulo (`contador-modulo.md`, pendientes con contador público) los firma él; el contador externo de 800.000/mes (`numbers.json`) puede cubrirlo él en el año 1 (orden al CFO cuando se rehagan los números); con los 30 contadores habla como colega. Límite: no puede ser revisor fiscal de FREISDOM ni de un cliente (por verificar).
+
 ## Recomendaciones del contador
 - CFO: separar la inversión inicial de 11,0 M en activo (portátil 3,5 M), gasto (4,5 M) y efectivo restringido (reserva 3,0 M). Fuente: `contador.md`.
 - CFO: meter la tarifa de arranque en el modelo (+19,0 M en el año 1) con su recaudo del 3 % y con el costo de la carga (20 h por cliente; a 50.000/h se come toda la tarifa de 1,0 M y el VPN al 15 % pasa a -13,2 M). Medir las horas reales en los pilotos.
