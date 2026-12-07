@@ -127,6 +127,13 @@ insert into ventas.motivos_perdida (texto, orden) values
   ('Sin responsable que lo asuma adentro',                    16)
 on conflict (texto) do nothing;
 
+-- Estos dos ya existían (04) con orden 1 y 2: se llevan al final sin pisar un
+-- orden que ya se haya ajustado a mano.
+update ventas.motivos_perdida set orden = 15
+ where texto = 'Se enfrió: dejó de responder' and orden < 15;
+update ventas.motivos_perdida set orden = 16
+ where texto = 'Sin responsable que lo asuma adentro' and orden < 15;
+
 -- Los que eran del proceso viejo o quedaron partidos en dos se apagan. Los
 -- negocios que ya los tienen los conservan; solo dejan de salir en la lista.
 update ventas.motivos_perdida set activo = false
@@ -690,7 +697,7 @@ create policy referidores_borrado on ventas.referidores
   for delete to authenticated using (ventas.es_super());
 
 -- Permisos: solo lo que la API usa (sin TRUNCATE, ver auditoría H2). anon nada.
-revoke all on ventas.productos, ventas.referidores from anon;
+revoke all on ventas.productos, ventas.referidores from anon, authenticated;
 grant select, insert, update, delete on ventas.productos, ventas.referidores to authenticated;
 grant all on ventas.productos, ventas.referidores to service_role;
 
