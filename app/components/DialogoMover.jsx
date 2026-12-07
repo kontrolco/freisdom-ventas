@@ -48,7 +48,7 @@ export default function DialogoMover({ negocio, etapaDestinoId, onCerrar, onList
     : []
 
   const vaAdelante = origen && destino && destino.orden > origen.orden
-  const faltantes = destino && vaAdelante ? camposFaltantes(negocio, destino.orden) : []
+  const faltantes = destino && vaAdelante ? camposFaltantes(negocio, destino, etapas) : []
   const exigeMotivo = destino?.tipo === 'perdido'
 
   async function guardar() {

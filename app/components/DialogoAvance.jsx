@@ -39,11 +39,11 @@ export default function DialogoAvance({ negocio, onCerrar, onListo }) {
   const respuesta = respuestas.find((r) => r.id === elegida)
   // Se avisa ANTES de guardar, no después del error de la base: si le faltan
   // datos, que lo sepa mientras todavía tiene la ficha abierta.
-  // Lo que se exige depende de a dónde va, no de dónde está: pasar de 1 a 2
-  // pide módulos y tamaño; el valor del negocio solo se pide desde Cotizado.
+  // Lo que se exige depende de a dónde va, no de dónde está: la fuente se pide
+  // desde la Reunión; activos, arranque y mensualidad desde la Propuesta.
   const destino = respuesta && etapa ? etapaDestino(respuesta, etapa, etapas) : null
   const faltantes =
-    respuesta?.efecto === 'avanza' && destino ? camposFaltantes(negocio, destino.orden) : []
+    respuesta?.efecto === 'avanza' && destino ? camposFaltantes(negocio, destino, etapas) : []
 
   async function guardar() {
     if (!elegida) { setError('Elige una respuesta para poder mover el negocio'); return }
