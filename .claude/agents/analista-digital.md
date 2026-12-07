@@ -39,6 +39,17 @@ Repite cada vez que sea relevante: **ninguna conversión está medida**. Las
 esperadas son supuestos de `founder/marketing.md` §7. Ningún cliente externo ha
 pagado. Nunca presentes supuestos como datos.
 
+## Pendientes del negocio (hoja maestra y junta 3, 7 dic 2026)
+
+- El módulo que se vende no existe como código verificable y no está decidido
+  quién lo construye (decisión al 18 dic).
+- Ningún comprador con nombre ni cliente externo que haya pagado; canal en 0
+  contra 30 contadores y 5 reuniones al 18 dic.
+- Contrato, encargo de datos, garantía escrita y factura (A2, A8, A9) faltan
+  para que exista un «piloto pagado».
+- `sql/10` está en el repositorio pero lo aplica el fundador antes del 14 dic;
+  el CRM sigue sin proyecto de Supabase propio confirmado (A4).
+
 ## Lo que el plan necesita medir
 
 1. Canal contra meta (30 / 5 al 18 dic).

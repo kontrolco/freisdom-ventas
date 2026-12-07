@@ -74,8 +74,9 @@ Hoy hay un vendedor. El día que sean mil, no hay que migrar nada:
 Estas cosas vienen del documento del proceso y siguen pendientes. La herramienta
 las deja editables justamente porque van a cambiar:
 
-- **No hay precio ni lista de precios.** La etapa 5 (Cotizado) no se puede
-  ejecutar de verdad hasta que exista. Es el pendiente número uno.
+- **Precio ya definido** (`sql/10_plan_cuadre15.sql`, tabla `productos`):
+  600.000 al mes y 1.500.000 de arranque (piso 1.000.000). Falta probarlo con
+  los 3 pilotos pagados.
 - **Ninguna conversión está medida.** Las cinco están en 60% porque se aplicó el
   mismo número a todos los pasos. El embudo ya muestra la real contra la
   esperada: donde más se separen, ahí está el problema.

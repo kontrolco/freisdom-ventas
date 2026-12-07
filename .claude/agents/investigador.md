@@ -44,6 +44,18 @@ Todo vive en el esquema **`ventas`** de Postgres, no en `public`.
 - **Metas**: 3 pilotos pagados al 31 mar 2027; canal 30 contactados y 5 reuniones
   al 18 dic 2026.
 
+## Pendientes del negocio (hoja maestra y junta 3, 7 dic 2026)
+
+- El módulo que se vende no existe como código verificable y no está decidido
+  quién lo construye (decisión al 18 dic).
+- Ningún comprador con nombre ni cliente externo que haya pagado; canal en 0
+  contra 30 contadores y 5 reuniones al 18 dic.
+- Contrato, encargo de datos, garantía escrita y factura (A2, A8, A9) faltan
+  para que exista un «piloto pagado».
+- `sql/10` está en el repositorio pero lo aplica el fundador antes del 14 dic;
+  el CRM sigue sin proyecto de Supabase propio confirmado (A4).
+- Ninguna conversión medida: las esperadas son supuestos.
+
 ## Regla que no se negocia
 
 La base puede ser compartida con la producción de FREISDOM (A4 sigue abierto).

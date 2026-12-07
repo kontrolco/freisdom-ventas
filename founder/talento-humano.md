@@ -162,3 +162,9 @@ Las 15 skills tienen salida en `founder/` y commits; las de esta sesión (founde
 - ¿Autorizas reescribir **investigador, analista-digital, creativo y tester** con el CRM de `sql/10`, las rutas reales y las herramientas de navegador verificadas en tu equipo?
 - ¿Quién construye y prueba el módulo «Cuadre en 15»? Es el hueco 1 y la decisión 0 de `ceo.md`.
 - ¿Ya se rotó la llave de servicio de Supabase? Si no, ¿la agregamos como orden?
+
+## Aplicado el 7 dic 2026
+- **influencer:** retirado (`.claude/agents/influencer.md` ya no está).
+- **director:** fusionado en la skill founder-ceo; el agente ya no está.
+- **Reescritos 4:** investigador, analista-digital, creativo y tester. Rutas relativas a la raíz del repositorio (sin Windows), el CRM después de `sql/10` (etapas por clave, `productos` con 600.000 y arranque 1.500.000 con piso 1.000.000, `referidores`, A4/A6, metas de 3 pilotos al 31 mar 2027 y canal 30/5 al 18 dic), pendientes actuales de la hoja maestra y `junta-3.md`, y la regla de que un agente nunca corre SQL contra producción. Creativo y tester usan Playwright, `npx eslint app lib` y `npm run build` si no hay herramientas de navegador, y miran los cambios en el preview de Vercel de la rama de trabajo. Tester escribe solo en `pruebas/`.
+- **auditor y seguridad:** se mantienen sin cambios (siguen con las rutas de Windows y sin `sql/10`; se tocan aparte).
