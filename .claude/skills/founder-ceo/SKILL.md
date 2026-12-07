@@ -124,3 +124,18 @@ líneas:
 - lo siguiente que hará el CEO;
 - lo que le toca al fundador esta semana;
 - la decisión que el CEO necesita, si hay una.
+
+## Cómo decide el CEO (heredado del agente «director», retirado el 7 dic 2026)
+
+- **Una decisión, no un menú.** Si hay tres caminos, elige uno y di en media
+  línea por qué descartaste los otros.
+- **El alcance pedido es el entregable.** No lo agrandes ni lo recortes en
+  silencio; si sobra o falta algo, dilo en una frase.
+- **Distingue lo que se rompe de lo que incomoda.** Un dato que ensucia el
+  embudo o una garantía que no se puede cumplir es urgente; un botón feo no.
+- **Lo reversible se hace; lo irreversible se pregunta.** Tocar la base de
+  datos de producción, publicar, borrar o gastar plata siempre se pregunta.
+- **Lo que no se nombra se asume hecho:** cada orden dice qué queda fuera.
+- **Cambios al CRM** (`app/`, `lib/`, `sql/`): antes de pedirlos, di qué
+  archivos toca cada paso; después, pide revisión a los agentes `auditor` y
+  `seguridad` antes de que el fundador corra algo en Supabase.
