@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabaseClient'
-import { MODULOS, CONTROL_ACTUAL, TIPOS_ACTIVIDAD } from '../../lib/reglas'
-import { fecha, fechaHora, diasTexto } from '../../lib/formato'
+import { MODULOS, CONTROL_ACTUAL, TIPOS_ACTIVIDAD, FUENTES, PISO_ARRANQUE, faltaAutorizacion, mensajeBase } from '../../lib/reglas'
+import { fecha, fechaHora, diasTexto, pesos } from '../../lib/formato'
 import { useSesion } from './Marco'
 import DialogoAvance from './DialogoAvance'
 import DialogoMover from './DialogoMover'
@@ -25,6 +25,8 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
   const [destinoDirecto, setDestinoDirecto] = useState(null)
   const [perdiendo, setPerdiendo] = useState(false)
   const [motivoElegido, setMotivoElegido] = useState('')
+  const [referidores, setReferidores] = useState([])
+  const [producto, setProducto] = useState(null)
 
   // Actividad nueva: el contacto ya viene fijo, el vendedor arranca en quien
   // está usando la herramienta pero se puede cambiar (los dos son obligatorios).
@@ -62,6 +64,11 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
       .then(({ data }) => setMotivos(data || []))
     supabase.from('etapas').select('id, nombre, orden').eq('activa', true).order('orden')
       .then(({ data }) => setEtapas(data || []))
+    supabase.from('referidores').select('id, nombre, tipo, cobra_comision').eq('activo', true).order('nombre')
+      .then(({ data }) => setReferidores(data || []))
+    // El precio de lista sale de la base (sql/10), no del código.
+    supabase.from('productos').select('*').eq('activo', true).order('creado_en').limit(1)
+      .then(({ data }) => setProducto(data?.[0] || null))
   }, [])
 
   // El vendedor arranca en quien está usando la herramienta, pero se deriva en
@@ -71,6 +78,14 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
 
   async function guardarDatos() {
     setError(''); setMensaje('')
+    const faltaAut = faltaAutorizacion(borrador)
+    if (faltaAut.length) { setError(`Para un referido falta: ${faltaAut.join(', ')}`); return }
+    const vacioANull = (v) => (v === '' || v === undefined ? null : v)
+    const arranque = vacioANull(borrador.tarifa_arranque)
+    if (arranque !== null && Number(arranque) < PISO_ARRANQUE) {
+      setError('La tarifa de arranque no puede quedar por debajo del piso de 1.000.000')
+      return
+    }
     const { error: err } = await supabase
       .from('contactos')
       .update({
@@ -84,9 +99,20 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
         cantidad_activos: borrador.cantidad_activos === '' ? null : borrador.cantidad_activos,
         control_actual: borrador.control_actual || null,
         notas: borrador.notas,
+        fuente: borrador.fuente || null,
+        // La evidencia del referido (A4, A6) se guarda tal cual aunque la
+        // fuente cambie: cambiar la fuente no la borra. Para borrarla está el
+        // botón «Borrar datos del referido», que es una decisión explícita.
+        referidor_id: vacioANull(borrador.referidor_id),
+        autorizacion_fecha: vacioANull(borrador.autorizacion_fecha),
+        autorizacion_medio: vacioANull(borrador.autorizacion_medio),
+        referidor_no_es_revisor: borrador.referidor_no_es_revisor ?? null,
+        comision_revelada_fecha: vacioANull(borrador.comision_revelada_fecha),
+        tarifa_arranque: vacioANull(borrador.tarifa_arranque),
+        mensualidad: vacioANull(borrador.mensualidad),
       })
       .eq('id', negocioId)
-    if (err) { setError(err.message); return }
+    if (err) { setError(mensajeBase(err)); return }
     setMensaje('Datos guardados')
     await cargar()
     onCambio?.()
@@ -129,6 +155,12 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
   }
 
   const terminal = negocio.etapa_tipo !== 'activa'
+  const referidor = referidores.find((r) => r.id === borrador.referidor_id)
+  // Datos de referido guardados en un negocio que ya no dice «Referido».
+  const evidenciaReferido = borrador.fuente !== 'Referido' && Boolean(
+    borrador.referidor_id || borrador.autorizacion_fecha || borrador.autorizacion_medio
+    || borrador.referidor_no_es_revisor || borrador.comision_revelada_fecha
+  )
 
   return (
     <>
@@ -181,7 +213,140 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
 
                 <div>
                   <label className="block text-xs text-slate-500 mb-1">
-                    Valor del negocio (COP) · obligatorio desde Cotizado
+                    De dónde vino · obligatorio desde la Reunión
+                  </label>
+                  <select
+                    value={borrador.fuente || ''}
+                    onChange={(e) => setBorrador({ ...borrador, fuente: e.target.value })}
+                    className="w-full border border-slate-300 rounded-md px-3 py-1.5 text-sm bg-white"
+                  >
+                    <option value="">—</option>
+                    {FUENTES.map((f) => <option key={f} value={f}>{f}</option>)}
+                  </select>
+                </div>
+
+                {evidenciaReferido && (
+                  <div className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 space-y-2">
+                    <p>
+                      Este negocio tiene datos de referido guardados
+                      {borrador.referidor_id ? `: ${referidor?.nombre || negocio.referidor_nombre || 'referidor'}` : ''}
+                      {borrador.autorizacion_fecha ? ` · autorización del ${borrador.autorizacion_fecha}` : ''}.
+                      Se conservan aunque cambies la fuente: son la prueba del permiso del cliente.
+                      Bórralos solo si se anotaron por error.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setBorrador({
+                        ...borrador,
+                        referidor_id: null,
+                        autorizacion_fecha: null,
+                        autorizacion_medio: null,
+                        referidor_no_es_revisor: null,
+                        comision_revelada_fecha: null,
+                      })}
+                      className="underline text-amber-900"
+                    >
+                      Borrar datos del referido (se aplica al guardar)
+                    </button>
+                  </div>
+                )}
+
+                {borrador.fuente === 'Referido' && (
+                  <div className="border border-slate-200 rounded-md p-3 space-y-3 bg-slate-50">
+                    <div>
+                      <label className="block text-xs text-slate-500 mb-1">Quién lo refirió *</label>
+                      <select
+                        value={borrador.referidor_id || ''}
+                        onChange={(e) => setBorrador({ ...borrador, referidor_id: e.target.value })}
+                        className="w-full border border-slate-300 rounded-md px-3 py-1.5 text-sm bg-white"
+                      >
+                        <option value="">Elige…</option>
+                        {referidores.map((r) => (
+                          <option key={r.id} value={r.id}>{r.nombre} · {r.tipo}</option>
+                        ))}
+                        {/* Si el referidor ya no está activo, que siga saliendo su nombre. */}
+                        {borrador.referidor_id && !referidor && (
+                          <option value={borrador.referidor_id}>{negocio.referidor_nombre || 'Referidor'}</option>
+                        )}
+                      </select>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs text-slate-500 mb-1">Autorización del cliente *</label>
+                        <input
+                          type="date" value={borrador.autorizacion_fecha || ''}
+                          onChange={(e) => setBorrador({ ...borrador, autorizacion_fecha: e.target.value })}
+                          className="w-full border border-slate-300 rounded-md px-3 py-1.5 text-sm"
+                        />
+                      </div>
+                      <Campo etiqueta="Cómo la dio *" valor={borrador.autorizacion_medio}
+                        alCambiar={(v) => setBorrador({ ...borrador, autorizacion_medio: v })} />
+                    </div>
+                    {referidor?.cobra_comision && (
+                      <div className="grid grid-cols-2 gap-3">
+                        <label className="flex items-center gap-2 text-xs text-slate-600">
+                          <input
+                            type="checkbox" checked={!!borrador.referidor_no_es_revisor}
+                            onChange={(e) => setBorrador({ ...borrador, referidor_no_es_revisor: e.target.checked })}
+                          />
+                          Declaró que no es revisor fiscal de esta empresa
+                        </label>
+                        <div>
+                          <label className="block text-xs text-slate-500 mb-1">Comisión revelada al cliente</label>
+                          <input
+                            type="date" value={borrador.comision_revelada_fecha || ''}
+                            onChange={(e) => setBorrador({ ...borrador, comision_revelada_fecha: e.target.value })}
+                            className="w-full border border-slate-300 rounded-md px-3 py-1.5 text-sm"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div>
+                  <div className="flex items-baseline justify-between mb-1">
+                    <label className="block text-xs text-slate-500">
+                      Precio · obligatorio desde Propuesta
+                    </label>
+                    {producto && (
+                      <button
+                        type="button"
+                        onClick={() => setBorrador({
+                          ...borrador,
+                          tarifa_arranque: producto.arranque_lista,
+                          mensualidad: producto.mensualidad,
+                        })}
+                        className="text-xs text-marca-700 underline"
+                      >
+                        Usar precio de lista
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <input
+                      type="number" value={borrador.tarifa_arranque ?? ''} placeholder="Arranque"
+                      onChange={(e) => setBorrador({ ...borrador, tarifa_arranque: e.target.value })}
+                      className="w-full border border-slate-300 rounded-md px-3 py-1.5 text-sm"
+                    />
+                    <input
+                      type="number" value={borrador.mensualidad ?? ''} placeholder="Mensualidad"
+                      onChange={(e) => setBorrador({ ...borrador, mensualidad: e.target.value })}
+                      className="w-full border border-slate-300 rounded-md px-3 py-1.5 text-sm"
+                    />
+                  </div>
+                  {producto && (
+                    <p className="text-xs text-slate-400 mt-1">
+                      {producto.nombre} · {producto.peldano}: arranque {pesos(producto.arranque_lista)}
+                      {' '}(piso {pesos(producto.arranque_piso)}) + {pesos(producto.mensualidad)} al mes, antes de IVA
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs text-slate-500 mb-1">
+                    Valor del primer año (COP) · si lo dejas vacío, al pasar a Propuesta
+                    se llena con arranque + 12 mensualidades
                   </label>
                   <input
                     type="number" value={borrador.valor ?? ''}
@@ -192,7 +357,7 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
 
                 <div>
                   <label className="block text-xs text-slate-500 mb-1">
-                    Módulos que pidió · obligatorio desde Necesidad conocida
+                    Módulos que pidió · del proceso anterior, ya no se exige
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {MODULOS.map((m) => {
@@ -220,7 +385,7 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Cuántos activos</label>
+                    <label className="block text-xs text-slate-500 mb-1">Cuántos activos · desde Propuesta</label>
                     <input
                       type="number" value={borrador.cantidad_activos ?? ''}
                       onChange={(e) => setBorrador({ ...borrador, cantidad_activos: e.target.value })}

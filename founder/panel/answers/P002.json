@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mi Excel funciona más o menos y lo controlo yo; no voy a meter a mis jefes de área a cargar datos y entrar cada semana a un piloto de un software que nadie más ha usado y cuyo precio ni siquiera me dicen antes.",
+  "objection": "Es una empresa colombiana sin un solo cliente publicado; si algo falla, ¿quién me responde? El soporte de los software de aquí suele ser malo y yo no tengo tiempo de andar persiguiendo a nadie.",
+  "would_change_my_mind": "Que un dueño de una pyme como la mía me cuente que lleva meses usándolo y que cuando algo falla le contestan rápido por WhatsApp, y que me digan el precio desde el principio.",
+  "price_too_cheap": 80000,
+  "price_cheap": 250000,
+  "price_expensive": 600000,
+  "price_too_expensive": 1000000
+}

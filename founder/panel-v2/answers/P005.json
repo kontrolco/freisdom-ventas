@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Mi Excel lleva años funcionando más o menos y la gerencia no me ha pedido cambiarlo. Meter los datos de 800 activos en una empresa nueva que nadie conoce y que no tiene un solo cliente publicado es un riesgo que yo tendría que explicarle a gerencia si sale mal.",
+  "objection": "¿Quién más lo usa? No conozco a ninguna empresa que tenga FREISDOM, y si mañana cierran o el piloto se enreda, el que queda mal ante gerencia soy yo.",
+  "would_change_my_mind": "Hablar con el director administrativo de una empresa de mi tamaño que lo lleve varios meses usando y me diga que le funcionó.",
+  "price_too_cheap": 200000,
+  "price_cheap": 500000,
+  "price_expensive": 1200000,
+  "price_too_expensive": 2000000
+}

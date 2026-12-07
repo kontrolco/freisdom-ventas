@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ya pagué un sistema que nadie usó y el soporte desapareció; una empresa nueva sin un solo cliente externo me está pidiendo que yo sea el conejillo de indias. Con Excel y el contable sobrevivimos, y no le voy a vender a la junta otro software sin pruebas.",
+  "objection": "Que esto sea otra vez lo mismo: lindo en la demo, la gente de terreno no lo abre, y en seis meses FREISDOM ya no exista o no conteste el WhatsApp, y yo quedo como el que botó la plata frente a los socios.",
+  "would_change_my_mind": "Hablar con un gerente de una empresa parecida a la mía, con vehículos en terreno, que lleve al menos tres meses usándolo de verdad y me diga que su gente sí lo abre.",
+  "price_too_cheap": 150000,
+  "price_cheap": 400000,
+  "price_expensive": 900000,
+  "price_too_expensive": 1500000
+}

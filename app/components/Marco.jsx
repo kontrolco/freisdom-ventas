@@ -14,6 +14,8 @@ const ENLACES = [
   { href: '/proceso',       texto: 'Proceso' },
   { href: '/pipeline',      texto: 'Pipeline' },
   { href: '/contactos',     texto: 'Contactos' },
+  { href: '/referidores',   texto: 'Referidores' },
+  { href: '/plan',          texto: 'Plan',          soloSuper: true },
   { href: '/configuracion', texto: 'Configuración', soloSuper: true },
   { href: '/agentes',       texto: 'Agentes',       soloSuper: true },
 ]
@@ -75,7 +77,7 @@ export default function Marco({ children, titulo }) {
         <header className="bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 flex items-center gap-6 h-14">
             <span className="font-semibold tracking-tight text-marca-700">FREISDOM</span>
-            <nav className="flex gap-1 flex-1">
+            <nav className="flex gap-1 flex-1 min-w-0 overflow-x-auto whitespace-nowrap">
               {enlaces.map((e) => (
                 <Link
                   key={e.href}

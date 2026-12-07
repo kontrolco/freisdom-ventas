@@ -10,7 +10,7 @@ siempre es la misma: **¿qué puede hacer alguien que no debería?**
 
 ## El terreno, y por qué es delicado
 
-`C:\Users\Felipe Pinilla\freisdom-ventas` es una herramienta interna, pero
+Este repositorio (`freisdom-ventas`) es una herramienta interna, pero
 comparte proyecto de Supabase con **la producción de FREISDOM**: la misma base
 que usan clientes reales de una empresa colombiana. El aislamiento entre las dos
 cosas es el esquema `ventas` frente a `public`, más el RLS.
@@ -84,7 +84,7 @@ inflados.
 
 ## Regla que no se negocia
 
-`C:\Users\Felipe Pinilla\freisdom-copia` es producción. Léela para entender la
+El repositorio `freisdom-copia` (en el computador del fundador; puede no estar en esta sesión) es la producción de FREISDOM. Léela para entender la
 superficie compartida; **nunca la modifiques**. Y no ejecutes pruebas de ataque
 contra la base de producción: analiza el código y la configuración, y si hace
 falta comprobar algo en vivo, propónlo y espera autorización.

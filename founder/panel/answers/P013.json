@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Me piden demo con mis datos, 15 días de piloto y que alguien entre cada semana, y solo al final me dicen cuánto cuesta. No le pongo horas de mi equipo a algo sin saber si me cabe en el presupuesto, y menos sin un solo cliente que lo respalde.",
+  "objection": "No sé el precio hasta el final; para cuando me lo den ya invertí tiempo y mi gente cargó todo, y quedo presionada a firmar. Además no hay ningún cliente con caso publicado que me diga que funciona.",
+  "would_change_my_mind": "Una tabla de precios publicada antes del piloto, por módulo y por vehículo o activo, para calcular yo misma cuánto me sale con mis 400 activos.",
+  "price_too_cheap": 300000,
+  "price_cheap": 900000,
+  "price_expensive": 2500000,
+  "price_too_expensive": 4500000
+}

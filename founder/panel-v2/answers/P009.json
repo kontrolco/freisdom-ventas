@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Me gusta que pongan el precio de una, eso sí, pero mi Excel funciona más o menos y con 700 activos me toca el plan Completo a 1.500.000 al mes; no le voy a llevar eso a gerencia para cambiar algo que no está roto, y menos con una empresa que no tiene ni un cliente.",
+  "objection": "Son nuevos y no tienen un solo caso; si en seis meses desaparecen, yo quedo como el que metió a la empresa en un software de nadie y me toca volver al Excel.",
+  "would_change_my_mind": "Que una empresa de mi tamaño que yo pueda llamar me cuente que lo usa hace meses y que le cerró la caja menor sin descuadres, más el piloto gratis cargando mi propio Excel.",
+  "price_too_cheap": 200000,
+  "price_cheap": 500000,
+  "price_expensive": 1000000,
+  "price_too_expensive": 1500000
+}

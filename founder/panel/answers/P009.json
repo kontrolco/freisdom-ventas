@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mi Excel de caja menor y gastos funciona; no voy a meter a mi equipo en 15 días de piloto, cargando equipos y vehículos y entrando cada semana, sin saber primero cuánto me va a costar. Y no puedo llevarle a gerencia algo sin precio y sin un solo cliente que lo respalde.",
+  "objection": "Que el precio llega solo al final, cuando ya invertí el tiempo de mi gente en el piloto; eso huele a que me van a amarrar. Además nadie fuera de ellos lo usa todavía.",
+  "would_change_my_mind": "Una tabla de precios por módulo y por cantidad de activos publicada desde el principio, y que el piloto sea solo con caja menor y legalización de gastos sin obligarme a cargar todos los activos.",
+  "price_too_cheap": 150000,
+  "price_cheap": 400000,
+  "price_expensive": 1200000,
+  "price_too_expensive": 2500000
+}

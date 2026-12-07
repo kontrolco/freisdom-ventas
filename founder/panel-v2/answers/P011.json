@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ya tengo Siigo y el Excel que mis jefes de área medio llenan; meter otro sistema aparte del contable es duplicar trabajo y tener que explicárselo a la junta. La garantía está bien pensada, pero una empresa nueva sin un solo cliente publicado no me da para llevarlo a los socios esta semana.",
+  "objection": "Que sea otra plataforma más que nadie abre después del piloto y que no se conecte con Siigo, entonces termino con la información partida en dos lados.",
+  "would_change_my_mind": "Ver que se integra o exporta directo a Siigo sin redigitar, y hablar con una empresa de mi tamaño que ya lo esté usando.",
+  "price_too_cheap": 200000,
+  "price_cheap": 450000,
+  "price_expensive": 900000,
+  "price_too_expensive": 1500000
+}

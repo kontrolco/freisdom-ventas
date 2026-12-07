@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Me gusta que pongan el precio desde el principio y la garantía del piloto, pero tengo unos 400 activos y el Arranque solo cubre 150, así que me toca pagar 900.000 por Operación con tres módulos cuando solo necesito uno. Pagar por lo que no uso no lo apruebo yo ni me lo aprueba la junta.",
+  "objection": "Los planes me obligan a subir de nivel por la cantidad de activos, no por lo que uso, y encima es una empresa nueva sin ningún cliente que me muestre que funciona; ante los socios no tengo cómo defender 10,8 millones al año.",
+  "would_change_my_mind": "Un plan de un solo módulo hasta 500 activos por unos 600.000 al mes, o un precio por activo, con una referencia de otra pyme que ya lo use.",
+  "price_too_cheap": 200000,
+  "price_cheap": 400000,
+  "price_expensive": 750000,
+  "price_too_expensive": 1200000
+}

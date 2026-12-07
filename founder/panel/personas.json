@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Idris",
+  "age": 49,
+  "segment": "Pyme mediana (250 a 600 activos), gerente con junta o socios",
+  "income": 122662000,
+  "behaviour": "Apagando incendios",
+  "behaviour_how": "Tuvo un faltante en caja menor, un equipo perdido o un vehículo sin mantenimiento hace poco y quiere control ya.",
+  "objection": "Ya tengo Excel y el contable; otro sistema más es otra cosa que nadie va a abrir",
+  "habit": "tu contador externo viene una vez al mes"
+ },
+ {
+  "id": "P002",
+  "name": "Noah",
+  "age": 47,
+  "segment": "Pyme pequeña (100 a 250 activos), el dueño decide todo",
+  "income": 121885000,
+  "behaviour": "Fiel a su Excel",
+  "behaviour_how": "Lleva años con su hoja de cálculo; funciona más o menos y no ve por qué cambiar.",
+  "objection": "El soporte de los software colombianos es malo; ¿quién me ayuda cuando algo falle?",
+  "habit": "tienes un grupo de WhatsApp con tus jefes de área"
+ },
+ {
+  "id": "P003",
+  "name": "Omar",
+  "age": 49,
+  "segment": "Pyme pequeña (100 a 250 activos), el dueño decide todo",
+  "income": 142405000,
+  "behaviour": "Cuida cada peso",
+  "behaviour_how": "Compara precios, pide descuentos y paga solo lo que usa; los especialistas por vehículo o por usuario le parecen justos.",
+  "objection": "Ya tengo Excel y el contable; otro sistema más es otra cosa que nadie va a abrir",
+  "habit": "tu contador externo viene una vez al mes"
+ },
+ {
+  "id": "P004",
+  "name": "Luca",
+  "age": 44,
+  "segment": "Pyme pequeña (100 a 250 activos), el dueño decide todo",
+  "income": 106650000,
+  "behaviour": "Cuida cada peso",
+  "behaviour_how": "Compara precios, pide descuentos y paga solo lo que usa; los especialistas por vehículo o por usuario le parecen justos.",
+  "objection": "Hay apps baratas que hacen solo lo que necesito (flota, caja menor)",
+  "habit": "tus vehículos o equipos salen todos los días a terreno"
+ },
+ {
+  "id": "P005",
+  "name": "June",
+  "age": 61,
+  "segment": "Pyme grande (600 a 900 activos), director administrativo que responde a gerencia",
+  "income": 150088000,
+  "behaviour": "Fiel a su Excel",
+  "behaviour_how": "Lleva años con su hoja de cálculo; funciona más o menos y no ve por qué cambiar.",
+  "objection": "¿Quién más lo usa? No conozco a ninguna empresa que tenga FREISDOM",
+  "habit": "pasas medio día a la semana en la planta o en la bodega"
+ },
+ {
+  "id": "P006",
+  "name": "Rohan",
+  "age": 56,
+  "segment": "Pyme mediana (250 a 600 activos), gerente con junta o socios",
+  "income": 209991000,
+  "behaviour": "Quemado por un software anterior",
+  "behaviour_how": "Ya pagó un sistema que nadie usó o que tuvo mal soporte; desconfía de los vendedores de software.",
+  "objection": "Ya tengo Excel y el contable; otro sistema más es otra cosa que nadie va a abrir",
+  "habit": "revisas la caja menor con tu contadora los viernes en la tarde"
+ },
+ {
+  "id": "P007",
+  "name": "Eli",
+  "age": 52,
+  "segment": "Pyme pequeña (100 a 250 activos), el dueño decide todo",
+  "income": 70067000,
+  "behaviour": "Delega en su gente",
+  "behaviour_how": "La decisión la toma él, pero quien carga los datos y usa el sistema es su contadora o su jefe de operaciones, que ya están ocupados.",
+  "objection": "El soporte de los software colombianos es malo; ¿quién me ayuda cuando algo falle?",
+  "habit": "pasas medio día a la semana en la planta o en la bodega"
+ },
+ {
+  "id": "P008",
+  "name": "Jasper",
+  "age": 48,
+  "segment": "Pyme mediana (250 a 600 activos), gerente con junta o socios",
+  "income": 114768000,
+  "behaviour": "Quemado por un software anterior",
+  "behaviour_how": "Ya pagó un sistema que nadie usó o que tuvo mal soporte; desconfía de los vendedores de software.",
+  "objection": "Ya tengo Excel y el contable; otro sistema más es otra cosa que nadie va a abrir",
+  "habit": "tus vehículos o equipos salen todos los días a terreno"
+ },
+ {
+  "id": "P009",
+  "name": "Ethan",
+  "age": 40,
+  "segment": "Pyme grande (600 a 900 activos), director administrativo que responde a gerencia",
+  "income": 145276000,
+  "behaviour": "Fiel a su Excel",
+  "behaviour_how": "Lleva años con su hoja de cálculo; funciona más o menos y no ve por qué cambiar.",
+  "objection": "No sé cuánto cuesta; no me gusta que me den el precio solo al final",
+  "habit": "revisas la caja menor con tu contadora los viernes en la tarde"
+ },
+ {
+  "id": "P010",
+  "name": "Hamza",
+  "age": 36,
+  "segment": "Pyme grande (600 a 900 activos), director administrativo que responde a gerencia",
+  "income": 92215000,
+  "behaviour": "Delega en su gente",
+  "behaviour_how": "La decisión la toma él, pero quien carga los datos y usa el sistema es su contadora o su jefe de operaciones, que ya están ocupados.",
+  "objection": "¿Quién más lo usa? No conozco a ninguna empresa que tenga FREISDOM",
+  "habit": "pasas medio día a la semana en la planta o en la bodega"
+ },
+ {
+  "id": "P011",
+  "name": "Noor",
+  "age": 49,
+  "segment": "Pyme mediana (250 a 600 activos), gerente con junta o socios",
+  "income": 102713000,
+  "behaviour": "Con el ERP contable de siempre",
+  "behaviour_how": "Usa Siigo, Alegra u otro contable y prefiere que todo viva ahí, aunque lo operativo se lleve aparte.",
+  "objection": "Ya tengo Excel y el contable; otro sistema más es otra cosa que nadie va a abrir",
+  "habit": "tienes un grupo de WhatsApp con tus jefes de área"
+ },
+ {
+  "id": "P012",
+  "name": "Ava",
+  "age": 37,
+  "segment": "Pyme grande (600 a 900 activos), director administrativo que responde a gerencia",
+  "income": 137793000,
+  "behaviour": "Fiel a su Excel",
+  "behaviour_how": "Lleva años con su hoja de cálculo; funciona más o menos y no ve por qué cambiar.",
+  "objection": "¿Quién más lo usa? No conozco a ninguna empresa que tenga FREISDOM",
+  "habit": "tus vehículos o equipos salen todos los días a terreno"
+ },
+ {
+  "id": "P013",
+  "name": "Isla",
+  "age": 32,
+  "segment": "Pyme mediana (250 a 600 activos), gerente con junta o socios",
+  "income": 145572000,
+  "behaviour": "Cuida cada peso",
+  "behaviour_how": "Compara precios, pide descuentos y paga solo lo que usa; los especialistas por vehículo o por usuario le parecen justos.",
+  "objection": "No sé cuánto cuesta; no me gusta que me den el precio solo al final",
+  "habit": "pasas medio día a la semana en la planta o en la bodega"
+ },
+ {
+  "id": "P014",
+  "name": "Levi",
+  "age": 47,
+  "segment": "Pyme mediana (250 a 600 activos), gerente con junta o socios",
+  "income": 128218000,
+  "behaviour": "Quemado por un software anterior",
+  "behaviour_how": "Ya pagó un sistema que nadie usó o que tuvo mal soporte; desconfía de los vendedores de software.",
+  "objection": "Mi gente no es de sistemas; va a volver al papel en un mes",
+  "habit": "pasas medio día a la semana en la planta o en la bodega"
+ },
+ {
+  "id": "P015",
+  "name": "Diego",
+  "age": 33,
+  "segment": "Pyme mediana (250 a 600 activos), gerente con junta o socios",
+  "income": 190813000,
+  "behaviour": "Delega en su gente",
+  "behaviour_how": "La decisión la toma él, pero quien carga los datos y usa el sistema es su contadora o su jefe de operaciones, que ya están ocupados.",
+  "objection": "No tengo tiempo ni gente para cargar cientos de activos en un sistema nuevo",
+  "habit": "revisas la caja menor con tu contadora los viernes en la tarde"
+ },
+ {
+  "id": "P016",
+  "name": "Freya",
+  "age": 41,
+  "segment": "Pyme pequeña (100 a 250 activos), el dueño decide todo",
+  "income": 61872000,
+  "behaviour": "Con el ERP contable de siempre",
+  "behaviour_how": "Usa Siigo, Alegra u otro contable y prefiere que todo viva ahí, aunque lo operativo se lleve aparte.",
+  "objection": "No sé cuánto cuesta; no me gusta que me den el precio solo al final",
+  "habit": "tu contador externo viene una vez al mes"
+ },
+ {
+  "id": "P017",
+  "name": "Ruby",
+  "age": 39,
+  "segment": "Pyme pequeña (100 a 250 activos), el dueño decide todo",
+  "income": 127573000,
+  "behaviour": "Apagando incendios",
+  "behaviour_how": "Tuvo un faltante en caja menor, un equipo perdido o un vehículo sin mantenimiento hace poco y quiere control ya.",
+  "objection": "No tengo tiempo ni gente para cargar cientos de activos en un sistema nuevo",
+  "habit": "tienes un grupo de WhatsApp con tus jefes de área"
+ },
+ {
+  "id": "P018",
+  "name": "Owen",
+  "age": 46,
+  "segment": "Pyme pequeña (100 a 250 activos), el dueño decide todo",
+  "income": 92635000,
+  "behaviour": "Apagando incendios",
+  "behaviour_how": "Tuvo un faltante en caja menor, un equipo perdido o un vehículo sin mantenimiento hace poco y quiere control ya.",
+  "objection": "Mi gente no es de sistemas; va a volver al papel en un mes",
+  "habit": "revisas la caja menor con tu contadora los viernes en la tarde"
+ },
+ {
+  "id": "P019",
+  "name": "Anya",
+  "age": 41,
+  "segment": "Pyme pequeña (100 a 250 activos), el dueño decide todo",
+  "income": 138571000,
+  "behaviour": "Fiel a su Excel",
+  "behaviour_how": "Lleva años con su hoja de cálculo; funciona más o menos y no ve por qué cambiar.",
+  "objection": "No tengo tiempo ni gente para cargar cientos de activos en un sistema nuevo",
+  "habit": "tus vehículos o equipos salen todos los días a terreno"
+ },
+ {
+  "id": "P020",
+  "name": "Bilal",
+  "age": 30,
+  "segment": "Pyme mediana (250 a 600 activos), gerente con junta o socios",
+  "income": 191143000,
+  "behaviour": "Con el ERP contable de siempre",
+  "behaviour_how": "Usa Siigo, Alegra u otro contable y prefiere que todo viva ahí, aunque lo operativo se lleve aparte.",
+  "objection": "¿Quién más lo usa? No conozco a ninguna empresa que tenga FREISDOM",
+  "habit": "pasas medio día a la semana en la planta o en la bodega"
+ }
+]

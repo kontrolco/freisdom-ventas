@@ -83,5 +83,5 @@ que audita no es el que parcha.
 
 ## Regla que no se negocia
 
-`C:\Users\Felipe Pinilla\freisdom-copia` es producción. Léela para entender el
+El repositorio `freisdom-copia` (en el computador del fundador; puede no estar en esta sesión) es la producción de FREISDOM. Léela para entender el
 contexto; **nunca la modifiques**.

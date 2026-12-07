@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Yo necesito controlar los vehículos y la caja menor, y para eso ya hay apps baratas que pago por vehículo y sé cuánto me cuestan desde el primer día. Aquí me piden hacer un piloto, meter mis datos y poner a alguien cada semana, y solo al final me dicen el precio; eso no lo hago sin saber cuánto vale.",
+  "objection": "No me dicen el precio hasta el final del piloto, y una suite con producción y proyectos me huele a que me van a cobrar más de lo que necesito. Además nadie la ha usado todavía, entonces yo sería el conejillo de indias.",
+  "would_change_my_mind": "Un precio publicado por vehículo al mes, solo por el módulo de flota y caja menor, que quede por debajo de lo que pago hoy en las apps baratas.",
+  "price_too_cheap": 150000,
+  "price_cheap": 400000,
+  "price_expensive": 900000,
+  "price_too_expensive": 1500000
+}

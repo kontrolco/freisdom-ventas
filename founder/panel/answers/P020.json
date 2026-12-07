@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "No conozco a nadie que use FREISDOM y no tienen ni un caso publicado; no voy a meter a mi equipo a cargar 400 activos en un piloto para luego recibir un precio que no sé cuál será. Además todo lo contable ya vive en Siigo y no quiero otro sistema suelto sin saber si se conecta.",
+  "objection": "¿Quién más lo usa? Si nadie lo ha probado, el conejillo de indias soy yo, y encima me piden que alguien de mi empresa entre cada semana antes de saber cuánto cuesta.",
+  "would_change_my_mind": "Hablar con dos o tres empresas parecidas a la mía que ya lo usen, y ver un rango de precio por escrito antes del piloto con integración a Siigo.",
+  "price_too_cheap": 300000,
+  "price_cheap": 900000,
+  "price_expensive": 2500000,
+  "price_too_expensive": 4500000
+}

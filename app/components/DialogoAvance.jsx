@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabaseClient'
-import { camposFaltantes, etapaDestino } from '../../lib/reglas'
+import { camposFaltantes, etapaDestino, mensajeBase } from '../../lib/reglas'
 import { diasTexto } from '../../lib/formato'
 
 // La automatización 2 del proceso: al mover un negocio, la pregunta de avance
@@ -39,11 +39,11 @@ export default function DialogoAvance({ negocio, onCerrar, onListo }) {
   const respuesta = respuestas.find((r) => r.id === elegida)
   // Se avisa ANTES de guardar, no después del error de la base: si le faltan
   // datos, que lo sepa mientras todavía tiene la ficha abierta.
-  // Lo que se exige depende de a dónde va, no de dónde está: pasar de 1 a 2
-  // pide módulos y tamaño; el valor del negocio solo se pide desde Cotizado.
+  // Lo que se exige depende de a dónde va, no de dónde está: la fuente se pide
+  // desde la Reunión; activos, arranque y mensualidad desde la Propuesta.
   const destino = respuesta && etapa ? etapaDestino(respuesta, etapa, etapas) : null
   const faltantes =
-    respuesta?.efecto === 'avanza' && destino ? camposFaltantes(negocio, destino.orden) : []
+    respuesta?.efecto === 'avanza' && destino ? camposFaltantes(negocio, destino, etapas) : []
 
   async function guardar() {
     if (!elegida) { setError('Elige una respuesta para poder mover el negocio'); return }
@@ -54,7 +54,7 @@ export default function DialogoAvance({ negocio, onCerrar, onListo }) {
       p_respuesta: elegida,
     })
     setGuardando(false)
-    if (err) { setError(err.message); return }
+    if (err) { setError(mensajeBase(err)); return }
     onListo?.()
   }
 

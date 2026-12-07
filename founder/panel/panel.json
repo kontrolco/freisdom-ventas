@@ -1,0 +1,89 @@
+{
+ "n": 20,
+ "seed": 705896,
+ "customer": {
+  "business": "FREISDOM: software de control operativo por módulos (caja menor, legalizaciones de gastos, producción, proyectos, equipos y vehículos) para pymes colombianas",
+  "target": "Dueños, gerentes y directores administrativos de pymes colombianas con 100 a 900 activos que hoy controlan caja menor, gastos, equipos o vehículos en Excel, papel u otro software",
+  "where": "Colombia (Bogotá, Medellín, Cali, Eje Cafetero y ciudades intermedias)",
+  "age": [
+   30,
+   62
+  ],
+  "segments": [
+   {
+    "name": "Pyme pequeña (100 a 250 activos), el dueño decide todo",
+    "share": 0.4,
+    "income": [
+     60000000,
+     150000000
+    ]
+   },
+   {
+    "name": "Pyme mediana (250 a 600 activos), gerente con junta o socios",
+    "share": 0.4,
+    "income": [
+     90000000,
+     220000000
+    ]
+   },
+   {
+    "name": "Pyme grande (600 a 900 activos), director administrativo que responde a gerencia",
+    "share": 0.2,
+    "income": [
+     80000000,
+     180000000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Fiel a su Excel",
+    "share": 0.25,
+    "how": "Lleva años con su hoja de cálculo; funciona más o menos y no ve por qué cambiar."
+   },
+   {
+    "name": "Quemado por un software anterior",
+    "share": 0.15,
+    "how": "Ya pagó un sistema que nadie usó o que tuvo mal soporte; desconfía de los vendedores de software."
+   },
+   {
+    "name": "Con el ERP contable de siempre",
+    "share": 0.15,
+    "how": "Usa Siigo, Alegra u otro contable y prefiere que todo viva ahí, aunque lo operativo se lleve aparte."
+   },
+   {
+    "name": "Apagando incendios",
+    "share": 0.15,
+    "how": "Tuvo un faltante en caja menor, un equipo perdido o un vehículo sin mantenimiento hace poco y quiere control ya."
+   },
+   {
+    "name": "Cuida cada peso",
+    "share": 0.15,
+    "how": "Compara precios, pide descuentos y paga solo lo que usa; los especialistas por vehículo o por usuario le parecen justos."
+   },
+   {
+    "name": "Delega en su gente",
+    "share": 0.15,
+    "how": "La decisión la toma él, pero quien carga los datos y usa el sistema es su contadora o su jefe de operaciones, que ya están ocupados."
+   }
+  ],
+  "objections": [
+   "No tengo tiempo ni gente para cargar cientos de activos en un sistema nuevo",
+   "Ya tengo Excel y el contable; otro sistema más es otra cosa que nadie va a abrir",
+   "No sé cuánto cuesta; no me gusta que me den el precio solo al final",
+   "Hay apps baratas que hacen solo lo que necesito (flota, caja menor)",
+   "¿Quién más lo usa? No conozco a ninguna empresa que tenga FREISDOM",
+   "El soporte de los software colombianos es malo; ¿quién me ayuda cuando algo falle?",
+   "Mi gente no es de sistemas; va a volver al papel en un mes"
+  ],
+  "habits": [
+   "revisas la caja menor con tu contadora los viernes en la tarde",
+   "pasas medio día a la semana en la planta o en la bodega",
+   "tus vehículos o equipos salen todos los días a terreno",
+   "tu contador externo viene una vez al mes",
+   "te enteras de los gastos cuando llegan las facturas a fin de mes",
+   "tienes un grupo de WhatsApp con tus jefes de área"
+  ]
+ },
+ "pitch": "FREISDOM es un software en línea para controlar la operación de tu empresa en un solo lugar: caja menor, legalización de gastos, producción, proyectos, equipos y vehículos. Contratas solo los módulos que necesites.\n\nAsí se arranca: un vendedor te muestra el sistema funcionando con tus propios datos y luego tienes un piloto de 15 días con tus equipos y vehículos reales cargados. En el piloto tu equipo carga sus datos y alguien de tu empresa debe entrar cada semana.\n\nEl precio se cotiza por escrito al terminar el piloto, según los módulos y la cantidad de activos. Los precios se expresan en pesos colombianos (COP) por mes.\n\nFREISDOM es una empresa colombiana; todavía no tiene clientes externos con caso publicado."
+}

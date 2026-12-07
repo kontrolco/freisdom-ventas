@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Marco from '../components/Marco'
 import ModalNegocio from '../components/ModalNegocio'
 import { supabase } from '../../lib/supabaseClient'
-import { pesos, numero, porcentaje, diasTexto } from '../../lib/formato'
+import { pesos, numero, porcentaje, diasTexto, fecha } from '../../lib/formato'
 
 export default function TableroPage() {
   return (
@@ -21,6 +21,7 @@ function Tablero() {
   const [porVendedor, setPorVendedor] = useState([])
   const [riesgo, setRiesgo] = useState([])
   const [meta, setMeta] = useState(null)
+  const [pilotos, setPilotos] = useState(null)
   const [abierto, setAbierto] = useState(null)
 
   const cargar = useCallback(() => {
@@ -34,12 +35,15 @@ function Tablero() {
       supabase.from('v_negocios').select('*').eq('en_riesgo', true)
         .order('dias_en_etapa', { ascending: false }).limit(25),
       supabase.from('metas').select('*').eq('ambito', 'global').maybeSingle(),
-    ]).then(([r1, r2, r3, r4, r5]) => {
+      supabase.rpc('avance_pilotos'),
+    ]).then(([r1, r2, r3, r4, r5, r6]) => {
       setResumen(r1.data?.[0] || null)
       setEmbudo(r2.data || [])
       setPorVendedor(r3.data || [])
       setRiesgo(r4.data || [])
       setMeta(r5.data || null)
+      // Si sql/10 no se ha corrido, la función no existe y la tarjeta no sale.
+      setPilotos(r6.error ? null : r6.data?.[0] || null)
     })
   }, [])
 
@@ -63,6 +67,20 @@ function Tablero() {
         </span>
         <span className="text-slate-400" aria-hidden="true">→</span>
       </Link>
+
+      {/* La meta del plan (sql/10): sin un piloto pagado y entregado a esa fecha
+          no se radica en el fondo (hoja-maestra.md). */}
+      {pilotos?.meta != null && (
+        <section className="grid gap-4 sm:grid-cols-2">
+          <Dato
+            etiqueta={`Pilotos pagados · meta al ${fecha(pilotos.fecha_limite)}`}
+            valor={`${numero(pilotos.pagados)} / ${numero(pilotos.meta)}`}
+            pie={`${numero(pilotos.entregados)} con el día 15 entregado · ${
+              pilotos.dias_restantes >= 0 ? `quedan ${diasTexto(pilotos.dias_restantes)}` : 'fecha vencida'}`}
+            alerta={Number(pilotos.pagados) < Number(pilotos.meta)}
+          />
+        </section>
+      )}
 
       {/* Metas del mes y actividad del día */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

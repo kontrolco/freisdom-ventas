@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ya me vendieron un sistema con demo bonita y después nadie lo usó y el soporte desapareció. Una empresa sin un solo cliente publicado y sin precio hasta el final del piloto es exactamente lo que me quemó la vez pasada.",
+  "objection": "Mi gente de planta y bodega no es de sistemas; en un piloto de 15 días cargan los datos porque los está mirando el vendedor, pero al mes vuelven al papel y yo quedo pagando una mensualidad por algo muerto. Y no sé cuánto me va a costar hasta que ya invertí el tiempo de mi equipo.",
+  "would_change_my_mind": "Hablar con el gerente de otra pyme parecida que lleve al menos seis meses usándolo con su gente de bodega, y tener el precio por escrito antes del piloto, con salida mes a mes sin permanencia.",
+  "price_too_cheap": 300000,
+  "price_cheap": 800000,
+  "price_expensive": 2000000,
+  "price_too_expensive": 3500000
+}

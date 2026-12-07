@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mi Excel funciona más o menos y lo conozco de memoria; meter un piloto donde mi gente tiene que cargar cientos de activos mientras los carros están en terreno todo el día no me cabe en la semana. Y que no me digan el precio hasta el final me huele a que me van a amarrar.",
+  "objection": "No tengo tiempo ni gente para cargar 200 vehículos y equipos en un sistema nuevo, y menos para que alguien entre cada semana; además nadie más lo ha usado con caso publicado, entonces yo sería el conejillo de indias.",
+  "would_change_my_mind": "Que ellos mismos me carguen todo desde mi Excel actual sin que mi equipo mueva un dedo, y que me den el precio por escrito antes de empezar el piloto.",
+  "price_too_cheap": 150000,
+  "price_cheap": 400000,
+  "price_expensive": 1200000,
+  "price_too_expensive": 2500000
+}
