@@ -111,6 +111,13 @@ h3.sec{font-size:17px;margin:26px 0 8px}
 @media(max-width:760px){.ver,.cmp{grid-template-columns:minmax(0,1fr)}.tension{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.checks{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}th,td{padding:8px}.tareas li{grid-template-columns:36px minmax(0,1fr)}.tareas .f{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.limp-f{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.limp-f button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--bd);border-radius:20px;background:#fff;cursor:pointer}.limp-f button.on{background:var(--mo);color:#fff;border-color:var(--mo)}
+.limp li[hidden]{display:none}.limp .tp{font-size:12px}
+.caja{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:150px;padding:8px 0;border-bottom:1px solid var(--bd);position:relative}
+.caja i{display:block;background:var(--mo);border-radius:2px 2px 0 0;min-height:2px}.caja i.neg{background:var(--ro)}
+.caja-m{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:11.5px;color:var(--mu);text-align:center}
+.j5{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.j5 .box{padding:12px 14px}.j5 b{display:block}.j5 span{font-size:13.5px;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -119,12 +126,39 @@ h3.sec{font-size:17px;margin:26px 0 8px}
  <p class="marca">FREISDOM · Paquete Founder · 6 de diciembre de 2026</p>
  <h1>Todavía no, pero ya hay una sola versión: «Cuadre en 15», a 600.000 al mes</h1>
  <p class="lead">El accionista aprobó lo que decidió la asamblea y el CEO puso a trabajar a todas las áreas. Foco: toma física y conciliación de inventarios y activos fijos. El veredicto lo calcula la herramienta del plan; lo que falta se prueba con 3 pilotos pagados el 3 de febrero, el 17 de febrero y el 3 de marzo de 2027.</p>
- <nav class="nav"><a href="#hoy">Esta semana</a><a href="#numeros">Números</a><a href="#panel">Panel</a><a href="#precio">Precio</a><a href="#tareas">Qué hacer</a><a href="#condiciones">Junta</a><a href="#pasos">Los 11 pasos</a><a href="#equipo">Equipo</a><a class="ts" href="#tesis">Mi tesis</a></nav>
+ <nav class="nav"><a href="#junta5">Junta 5</a><a href="#limpiar">Limpiar pendientes</a><a href="#presupuesto">Presupuesto 2027</a><a href="#hoy">Esta semana</a><a href="#numeros">Números</a><a href="#panel">Panel</a><a href="#precio">Precio</a><a href="#tareas">Qué hacer</a><a href="#condiciones">Junta</a><a href="#pasos">Los 11 pasos</a><a href="#equipo">Equipo</a><a class="ts" href="#tesis">Mi tesis</a></nav>
  <div class="ver">
   <div class="big"><b>Veredicto del plan</b><div class="v">Todavía no</div><span>Pasan 2 de 4 pruebas. Falla el año 1 (−83,5 M) y el panel, que es del foco anterior: la prueba de verdad son los pilotos pagados.</span></div>
   <div class="checks" id="checks"></div>
  </div>
 </header>
+
+<h2 id="junta5">Para la junta 5</h2>
+<p class="sub">Lo que se preparó el 14 de diciembre de 2026. Todo está en <code>founder/</code>.</p>
+<div class="j5">
+ <div class="box"><b>Auditoría de todo</b><span>Control deficiente, con mejoras. 37 pendientes con dueño. <code>auditoria-junta-5.md</code></span></div>
+ <div class="box"><b>Presupuesto 2027 v3</b><span>Base: 10 clientes en diciembre, caja 34,8 M; faltan 11,7 M propios antes del fondo. <code>presupuesto.md</code></span></div>
+ <div class="box"><b>¿Ramificar?</b><span>Después, no ahora: con 3 pilotos pagados y 2 renovaciones. Una SAS, una marca. <code>vertientes.md</code></span></div>
+ <div class="box"><b>Página principal</b><span>Borrador estático, sin publicar en freisdom.com. <code>web/index.html</code></span></div>
+ <div class="box"><b>Video</b><span>79 s, 9 escenas, sin voz. <code>video/freisdom-junta.mp4</code></span></div>
+ <div class="box"><b>Asistente de IA del CRM</b><span>Listo, apagado hasta poner la llave y el tope de gasto. <code>crm-asistente-ia.md</code></span></div>
+</div>
+
+<h2 id="limpiar">Limpiar pendientes</h2>
+<p class="sub">Todos los pendientes en una sola lista (auditoría para la junta 5). <b>Decidir</b>: eliges tú. <b>Cerrar</b>: hay que hacerlo. <b>Descartar</b>: se saca del cuadro. Márcalos; se guardan en este navegador.</p>
+<div class="box">
+ <div class="limp-f" id="limp-f"><button data-t="todos" class="on">Todos</button><button data-t="decidir">Decidir</button><button data-t="cerrar">Cerrar</button><button data-t="descartar">Descartar</button><button data-t="abiertos">Solo abiertos</button></div>
+ <div class="prog"><span id="limp-cuenta">0 de 0</span><div class="m"><div id="limp-barra"></div></div></div>
+ <ul class="tareas limp" id="limp-lista"></ul>
+</div>
+
+<h2 id="presupuesto">Presupuesto 2027</h2>
+<p class="sub">Caja a fin de cada mes, escenario elegido. Ya incluye el aporte de capital propio de enero: sin él, la caja queda negativa hacia mayo. El fondo (73,5 M) llega en julio: <b>supuesto</b>.</p>
+<div class="box">
+ <div class="limp-f" id="pres-f"><button data-e="conservador">Conservador</button><button data-e="base" class="on">Base</button><button data-e="optimista">Optimista</button></div>
+ <div class="caja" id="caja"></div><div class="caja-m" id="caja-m"></div>
+ <p class="sub" id="pres-txt" style="margin-top:10px"></p>
+</div>
 
 <h2 id="hoy">Lo que te toca esta semana</h2>
 <p class="sub">Del tablero del CEO (<code>founder/ceo.md</code>). Solo tú puedes hacerlo.</p>
@@ -361,6 +395,26 @@ const pintarT=()=>{let n=0;tt.forEach((t,i)=>{const on=tok.includes(i);document.
 ut.addEventListener('change',e=>{const i=+e.target.id.slice(2);tok=e.target.checked?[...new Set([...tok,i])]:tok.filter(x=>x!==i);try{localStorage.setItem(KT,JSON.stringify(tok))}catch(err){}pintarT()});
 pintarT();
 document.getElementById("lista-pasos").innerHTML=pasos.map((p,i)=>`<div class="box paso"><i>${i+1}</i><h3>${esc(p[1])} <span class="tag ${p[0]==="brand"||p[0]==="consumer"?"t-mid":"t-ok"}">${p[0]==="brand"||p[0]==="consumer"?"Del foco anterior":"Hecho"}</span></h3><p>${esc(p[2])}</p><p><code>founder/${esc(p[3])}</code> · <code>/founder-${esc(p[0])}</code></p></div>`).join('');
+}
+</script>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=[[1, "Reanudar 30 contactos / 5 reuniones, o correr pilotos y regla de salida por escrito", "Fundador", "decidir", "decidir", "18 dic", "G1; ceo.md orden 19"], [2, "Escribir la decisión 0: construye el fundador con agentes; código suyo, cedido a la SAS", "Fundador", "decidir", "decidir", "18 dic", "G2"], [3, "Repo freisdom-ventas a privado (o sacar founder/)", "Fundador", "cerrar", "cerrar", "16 dic", "V1"], [4, "Sacar el correo personal de sql/04 y sql/compacto", "agente seguridad · Fundador", "cerrar", "cerrar", "16 dic", "V1; A4"], [5, "Rotar la llave de servicio de producción y anotar la fecha", "Fundador", "cerrar", "cerrar", "16 dic", "S2; T6"], [6, "Conseguir el código del 20 sep y compararlo con la copia; nada a main antes", "Fundador", "cerrar", "cerrar", "antes del 1.er merge", "P1"], [7, "Verificar la vuelta 1 (verificador, revisor contable, auditor, seguridad) y actualizar bucle-producto.md", "agentes del bucle", "cerrar", "cerrar", "18 dic", "P2"], [8, "Probar el plan B en modo avión", "Fundador", "cerrar", "cerrar", "17 dic", "junta-4.md:34"], [9, "Vuelta 2: cuadre libro-balance por cuenta", "constructor-producto", "cerrar", "cerrar", "8 ene", "P2"], [10, "Vuelta 3: informe de 6 puntos con C1–C8 (C2 y C7 primero)", "constructor-producto · revisor-contable", "cerrar", "cerrar", "22 ene", "P2, P3"], [11, "Prueba escrita de RLS por empresa y revisión de rutas con llave de servicio", "auditor · seguridad", "cerrar", "cerrar", "15 ene", "P4; A3"], [12, "Anotar qué SQL (01–11) corrió en Supabase", "Fundador", "cerrar", "cerrar", "18 dic", "V3; A4"], [13, "Pegar el CANVAS corregido en la tesis", "Fundador", "cerrar", "cerrar", "18 dic", "H1; A1"], [14, "RUT, concepto de IVA y factura electrónica de prueba", "Fundador (contador)", "cerrar", "cerrar", "15 ene", "L2; A9"], [15, "Solicitud de marca en la SIC (con búsqueda previa)", "Fundador", "cerrar", "cerrar", "31 dic", "L1; orden 20"], [16, "Llenar la cesión del código existente (quién lo escribió)", "Fundador", "cerrar", "cerrar", "18 dic", "L4; A7"], [17, "Abogado: 6 borradores legales + IA y titularidad del código", "Fundador · abogado", "cerrar", "cerrar", "15 ene", "L3, L4, L6; A2, A6, A8"], [18, "Tabla de subencargados con país (Supabase, Vercel, Anthropic, plan B)", "Fundador · abogado", "cerrar", "cerrar", "15 ene", "L5, V4"], [19, "ARL, SG-SST mínimo y pólizas para entrar a obra", "Fundador", "cerrar", "cerrar", "22 ene", "L7; A13"], [20, "Tope de gasto de Croma y revisión 1581 del bono 4", "CEO · /founder-offer", "cerrar", "cerrar", "antes de la 1.ª reunión", "V5; orden 18"], [21, "Activar el asistente de IA del CRM", "Fundador", "decidir", "decidir", "después de 18", "V4"], [22, "Columna comision_aplica antes de activar referidos", "auditor · Fundador", "cerrar", "cerrar", "antes de activar el programa", "V2"], [23, "Columna «antes del fondo» en el modelo (sin desarrollador ni contador externo)", "/founder-cfo · /contador", "cerrar", "cerrar", "15 ene", "F1"], [24, "Recalcular CFO y contador con arranque, comisión 12 meses, IVA, ICA", "/founder-cfo · /contador", "cerrar", "cerrar", "con datos de pilotos", "F2; orden 13"], [25, "Un solo presupuesto oficial y libro de soportes", "/founder-cfo · Fundador", "cerrar", "cerrar", "22 ene", "F4; A10"], [26, "Aceptar o cambiar las «elecciones del CEO»", "Fundador", "decidir", "decidir", "junta 5", "G4; ceo.md:65"], [27, "T1–T5 de talento humano (retirar, fusionar, reescribir agentes)", "Fundador", "decidir", "decidir", "junta 5", "G4"], [28, "Fecha de constitución de la SAS y libro de actas", "Fundador", "decidir", "decidir", "31 ene", "G6; A11"], [29, "Alinear freisdom.com con la hoja maestra (sin caja menor ni IA)", "Fundador · /founder-marketing", "cerrar", "cerrar", "antes de la 1.ª reunión", "P5"], [30, "Confirmar que sql/05 usa datos ficticios", "Fundador", "cerrar", "cerrar", "18 dic", "V6"], [31, "Pedir cotización a Giitic y SmartAssets", "Fundador", "cerrar", "cerrar", "31 mar", "ceo.md:60; junta-3.md:29"], [32, "Ruta SENA y perfil de estudiante 2027", "Fundador", "cerrar", "cerrar", "31 ene", "aval-fondo.md:48"], [33, "Revisión de precios con Firecrawl esta semana", "—", "descartar", "descartar", "—", "junta-4.md:25 (no esta semana)"], [34, "Hackathon en diciembre o enero", "—", "descartar", "descartar (salvo que cumpla las 3 condiciones)", "—", "junta-4.md:24"], [35, "Programa de referidos con comisión en los pilotos", "—", "descartar", "descartar hasta el piloto 3", "—", "junta-3.md:32"], [36, "C9–C14, webinars, «Varias obras», SAP B1, etiquetas QR propias", "—", "descartar", "descartar del cuadro hasta después del piloto 1", "—", "junta-3.md:32"], [37, "Condiciones duplicadas de board.md (primera junta) ya cubiertas por la asamblea y el tablero", "CEO", "descartar", "descartar (marcar como superadas)", "junta 5", "board.md:22-31"]];
+const KL='freisdom-limpiar-j5';let ok=[];try{ok=JSON.parse(localStorage.getItem(KL)||'[]')}catch(e){}
+let filtro='todos';
+const tag={decidir:'t-mo',cerrar:'t-mid',descartar:'t-no'};
+const ul=document.getElementById('limp-lista');
+ul.innerHTML=P.map(r=>`<li data-t="${r[3]}" data-n="${r[0]}"><input type="checkbox" id="lp${r[0]}"><label for="lp${r[0]}">${r[0]}. ${esc(r[1])}</label><span class="f">${esc(r[5])}</span><span class="q"><span class="tag tp ${tag[r[3]]}">${esc(r[4])}</span> · ${esc(r[2])} · ${esc(r[6])}</span></li>`).join('');
+const pintar=()=>{let h=0;ul.querySelectorAll('li').forEach(li=>{const n=+li.dataset.n,d=ok.includes(n);li.classList.toggle('ok',d);li.querySelector('input').checked=d;if(d)h++;li.hidden=!(filtro==='todos'||li.dataset.t===filtro||(filtro==='abiertos'&&!d))});document.getElementById('limp-cuenta').textContent=`${h} de ${P.length}`;document.getElementById('limp-barra').style.width=(100*h/P.length)+'%'};
+ul.addEventListener('change',e=>{const n=+e.target.id.slice(2);ok=e.target.checked?[...new Set([...ok,n])]:ok.filter(x=>x!==n);try{localStorage.setItem(KL,JSON.stringify(ok))}catch(err){}pintar()});
+document.getElementById('limp-f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.t;document.querySelectorAll('#limp-f button').forEach(x=>x.classList.toggle('on',x===b));pintar()});
+pintar();
+const E={"conservador": {"clientes": 4, "aporte": 14081296, "meses": [["ene", 10025136, 0], ["feb", 9217936, 1000000], ["mar", 8219584, 600000], ["abr", 6301552, 600000], ["may", 4500000, 1600000], ["jun", 4599616, 1200000], ["jul", 65260960, 2200000], ["ago", 55691062, 1800000], ["sep", 46268156, 2200000], ["oct", 36939218, 1800000], ["nov", 27666520, 2800000], ["dic", 18788990, 2400000]]}, "base": {"clientes": 10, "aporte": 11710992, "meses": [["ene", 7654832, 0], ["feb", 6261312, 1000000], ["mar", 6266960, 1600000], ["abr", 5278256, 2200000], ["may", 4500000, 2800000], ["jun", 5980352, 3400000], ["jul", 68116400, 4000000], ["ago", 60378646, 4600000], ["sep", 53393500, 5200000], ["oct", 46859762, 5800000], ["nov", 40476232, 6400000], ["dic", 34845310, 7000000]]}, "optimista": {"clientes": 19, "aporte": 8556160, "meses": [["ene", 4500000, 0], ["feb", 5030160, 3000000], ["mar", 6007296, 2700000], ["abr", 6867600, 4800000], ["may", 8450000, 6000000], ["jun", 12742416, 7200000], ["jul", 78141936, 8400000], ["ago", 74119062, 9600000], ["sep", 67987004, 10800000], ["oct", 62556962, 12000000], ["nov", 57527736, 13200000], ["dic", 53501726, 14400000]]}};const M=v=>(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+' M';
+const dib=k=>{const e=E[k],mx=Math.max(...e.meses.map(m=>Math.abs(m[1])),1);document.getElementById('caja').innerHTML=e.meses.map(m=>`<i class="${m[1]<0?'neg':''}" style="height:${Math.max(2,100*Math.abs(m[1])/mx)}%" title="${m[0]}: ${M(m[1])}"></i>`).join('');document.getElementById('caja-m').innerHTML=e.meses.map(m=>`<span>${m[0]}</span>`).join('');const ing=e.meses.reduce((a,m)=>a+m[2],0),fin=e.meses[e.meses.length-1][1],min=Math.min(...e.meses.map(m=>m[1]));document.getElementById('pres-txt').innerHTML=`<b>${e.clientes} clientes</b> pagando en diciembre · ingresos del año <b>${M(ing)}</b> · caja al 31 dic <b>${M(fin)}</b> · capital propio en enero <b>${M(e.aporte)}</b> (sin fuente hoy) · mes más bajo con el aporte: ${M(min)}.`};
+document.getElementById('pres-f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#pres-f button').forEach(x=>x.classList.toggle('on',x===b));dib(b.dataset.e)});
+dib('base');
 }
 </script>
 </body>

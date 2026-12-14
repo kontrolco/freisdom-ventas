@@ -79,6 +79,7 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 - 14 dic 2026: junta 4: 3 FINANCIAR SI, 4,7/10. Lo más grave: cero contadores contactados en 7 días; no hay Paso 0 ni decisión de quién construye. Solo se cumplió el CANVAS. Lista del 15 al 18 dic en `junta-4.md`. Si al 18 dic sigue en cero, Monopolio vota NO.
 - 14 dic 2026: por orden del fundador («coloca data pero no contactes»): tabla `ventas.prospectos` (`sql/11`), pantalla «Prospectos» y datos de 40 constructoras en el repositorio privado. Probado en base local. Sin contacto a nadie. Ver `crm-prospectos.md`. También: bono 4 en la oferta, términos de referidos (borrador) y bucle de producto con agentes (`bucle-producto.md`).
 - 14 dic 2026: IA en el CRM: «Asistente por negocio» (sugiere el siguiente paso, no envía nada, no recibe nombres ni datos de contacto). Falta la llave de IA en Vercel. Ver `crm-asistente-ia.md`.
+- 14 dic 2026: preparado lo de la junta 5. Archivos: auditoría de todo (`auditoria-junta-5.md`, 37 pendientes), presupuesto 2027 v3 (`presupuesto.md`/`.json`), vertientes (`vertientes.md`, ramificar después), página principal en borrador (`web/index.html`) y video (`video/freisdom-junta.mp4`). En el cuadro de control quedan las secciones «Junta 5», «Limpiar pendientes» y «Presupuesto 2027».
 
 ## Recomendaciones del contador
 - CFO: separar la inversión inicial de 11,0 M en activo (portátil 3,5 M), gasto (4,5 M) y efectivo restringido (reserva 3,0 M). Fuente: `contador.md`.
