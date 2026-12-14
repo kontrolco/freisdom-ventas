@@ -57,6 +57,7 @@ Valor para el comprador y costo de entregar, de 1 a 5. El costo sale de las hora
 | 10, 15 | **El fundador acompaña en sitio el primer conteo** (día 5, 4 h) + capacitación de 30 min | 5 | 3 | Sí. Bono 2 |
 | 14 | Fecha de corte y movimientos del periodo anotados aparte | 3 | 1 | Sí. Núcleo |
 | 16 | Reconteo de diferencias por otra pareja (día 10) | 4 | 1 | Sí. Núcleo |
+| 1, 3, 4, 9 | **Radiografía de inventarios y activos** de una página, gratis, con los estados financieros públicos de Supersociedades. Solo cuando un contador presentó a la empresa. Se entrega en la primera reunión (orden 18, junta 4) | 4 | 1 | Sí. Bono 4 |
 | 18, 9 | **Paquete para el revisor fiscal:** invitación al día 1, 14 y 15; registro de cada conteo; reconteo; cuadre; informe de diferencias explicadas | 5 | 1 | Sí. Bono 3 |
 | 19 | Informe dice «responsable asignado», con la explicación de cada uno. Actas de entrega por responsable | 4 | 1 | Sí. Núcleo |
 | 17 | Fecha del día 15 escrita en el minuto 0. Control del día 7 con aviso al gerente | 5 | 1 | Sí |
@@ -90,10 +91,17 @@ Qué recibe el cliente el día 15 (`ops.md`, día 15):
 
 **No incluye:** avalúos, depreciación, asientos contables, integración con ERP, otros módulos.
 
-### Los bonos (cada uno mata una objeción; todos están en `ops.md`)
+### Los bonos (cada uno mata una objeción; los bonos 1 a 3 están en `ops.md`; el 4 falta agregarlo ahí)
 - **Bono 1: «Tu libro, cuadrado antes de contar».** En los días 2 y 3 cuadramos tu auxiliar contra el balance de prueba, cuenta por cuenta (PUC 14 y 15). Si no cuadra, te lo decimos aparte y por escrito. Mata: «mi libro ni siquiera cuadra» y «mi Excel está desordenado». Costo: 2 h del fundador (~100.000).
 - **Bono 2: «Contamos contigo el primer día».** El fundador va a tu obra o bodega más grande el día 5 y arranca el conteo con tu gente. Antes, 30 minutos de capacitación. Mata: «mi gente no es de sistemas» y «no tengo tiempo». Costo: 5 h del fundador con desplazamiento (~250.000 + transporte por cotizar).
 - **Bono 3: «Listo para tu revisor fiscal».** Invitamos a tu revisor al día 1, al borrador del día 14 y a la entrega. Le dejamos el registro de cada conteo, el reconteo hecho por otra pareja, la fecha de corte y el cuadre. **No es un dictamen:** el revisor decide qué usa. Mata: «mi revisor no lo va a aceptar» y «tengo que justificarlo ante la junta». Costo: casi cero; sale del mismo registro del sistema.
+
+- **Bono 4: «Tu radiografía antes de firmar»** (agregado el 14 dic 2026, orden 18 del CEO, propuesta de la lente de Ofertas en la junta 4). Si tu contador nos presentó, llegamos a la primera reunión con una página sobre tu empresa hecha solo con los estados financieros que reportaste a Supersociedades: cuánto pesan tu inventario y tus activos sobre el total, cómo rota el inventario, cuánto te costaría un faltante del 1 % en pesos, hasta 3 preguntas que tus cifras dejan abiertas y lo que revisaría un revisor fiscal en el cierre. Es tuya aunque no compres. Formato: `../../freisdom/comercial/radiografia-plantilla.md`.
+  - **Mata:** «¿quién más lo usa?» (no lo cura, pero muestra que sabemos leer tus números antes de cobrarte), «son 7,2 millones al año» (lo pone al lado de lo que cuesta un faltante del 1 %), «mi Excel funciona» y «tengo que justificarlo ante la junta» (una página que el gerente puede mostrar).
+  - **Valor para el comprador:** 4 de 5. Un diagnóstico de su propio balance, gratis y antes de decidir; a un contador externo le tomaría más de una hora armarlo.
+  - **Costo de entrega:** ~20 min del fundador (~17.000 COP a 50.000 COP/h, ESTIMADO) + la consulta de datos en Croma: **costo por consulta por verificar**. Junta 4: poner un tope de gasto en consultas antes de la primera. Puntaje de costo: 1 de 5 si la consulta resulta barata.
+  - **Límites (se dicen así):** solo para empresas que reportan estados financieros a Supersociedades; si no hay datos públicos, no hay radiografía. Solo con referido de un contador, no a puerta fría. No es auditoría ni opinión: son preguntas, y las cifras no se han verificado con la empresa. Usa datos de la empresa, no de personas (Ley 1581: revisar con `/auditoria-interna` antes de la primera).
+  - **Volumen:** lo pone el número de reuniones (meta junta 4: 5 reuniones), no la lista de ~40 constructoras. Con 5 radiografías el costo es ~1,7 h del fundador más 5 consultas.
 
 Fuera de los bonos, en el núcleo: tus datos en Excel siempre, mes a mes sin permanencia.
 
@@ -186,6 +194,20 @@ Qué baja la tasa de reclamo (de `ops.md`): reloj desde archivos completos, cale
 
 **Lectura:** la oferta sube poco porque se dejó de prometer lo que no se puede cumplir. El techo lo pone la **probabilidad** (4). Ningún bono la sube más. Solo la suben los casos reales de los pilotos.
 
+### Re-puntaje con el bono 4 (14 dic 2026, orden 18)
+
+| Elemento | v2 (6 dic) | v2 + bono 4 | Qué cambió |
+|---|:-:|:-:|---|
+| Resultado soñado | 8 | 8 | Sin cambio. La radiografía pone el faltante del 1 % en pesos, pero el resultado prometido es el mismo |
+| Probabilidad percibida | 4 | **5** | El comprador ve, con sus propias cifras y antes de pagar, que FREISDOM sabe leer su inventario y sus activos, y llega de la mano de su contador. Sube 1 y no más: **sigue sin haber un cliente de referencia** |
+| Tiempo hasta el resultado | 8 | 8 | Sin cambio en el día 15. Se recibe algo útil en la primera reunión, pero no es el cuadre |
+| Esfuerzo del comprador | 6 | 6 | Sin cambio. La radiografía no le pide nada al comprador |
+| **Total** | **26 / 40** | **27 / 40** | |
+
+**Puntaje: 27 de 40 (6,75 de 10).** Con la fórmula: antes 32 ÷ 15 = 2,1; después (8 × 5) ÷ (3 × 5) = 40 ÷ 15 = **2,7**.
+
+**Sin probar:** el +1 en probabilidad es un juicio de esta skill, no una medición. No se corrió el panel de compradores. **Re-probar en el próximo panel** (y en las 5 reuniones de enero: anotar si la radiografía abrió la conversación o si el prospecto la ignoró).
+
 ---
 
 ## 6. La re-prueba: los 3 pilotos pagados
@@ -207,6 +229,7 @@ Qué baja la tasa de reclamo (de `ops.md`): reloj desde archivos completos, cale
 | 9 | Que las **etiquetas** aguantan | Revisar 20 etiquetas al día 30 | Menos de 10 % caídas o ilegibles |
 | 10 | El **costo real** de etiquetas y traslados | Facturas | Que quepa en los ~500.000 de margen del arranque de 1,5 M |
 | 11 | Qué **objeción** pesó más al decidir | Anotar cada sí y cada no con su razón (también de los prospectos que no compraron) | Ver si la confianza sigue siendo la n.º 1 |
+| 12b | Que la **radiografía** (bono 4) sirve | En cada primera reunión: ¿la leyó?, ¿preguntó por alguna de las 3 preguntas?, ¿pasó a la segunda reunión? Minutos reales y costo real de la consulta | Costo por radiografía conocido; al menos la mitad de los prospectos la comenta |
 | 12 | Que da el **caso y la referencia** | Permiso firmado para publicar y una llamada de referencia | Sí |
 
 **Regla de decisión:** la de `pricing.md` §6 y la regla de salida de `ceo.md`. Sin un piloto pagado y entregado al 31 de marzo de 2027, no se radica en el Fondo Emprender y se replantea la oferta. Si 2 o más dicen no a los 600.000, el problema puede ser el mercado o el precio, no la oferta. Se dice así.
@@ -222,7 +245,10 @@ Tres pilotos no son estadística. Son una señal de seguir o parar.
 3. **Reserva de la garantía.** Subida a 4,5 M: cubre 3 devoluciones a 1,5 M (§4).
 4. **Cupos y capacidad.** Los 5 cupos no caben todos antes del 31 de marzo: los cupos 4 y 5 se firman antes y arrancan el 1 y el 15 de abril (§3).
 
+5. **Bono 4 y Ley 1581.** La radiografía usa datos públicos de la empresa; si el informe incluye nombres de representantes o socios, son datos personales. La plantilla no los pide; mantenerla así.
+
 ## Siguiente
+- Verificar el costo por consulta de Croma y fijar el tope de gasto (bono 4). Re-probar la oferta con el bono 4 en el próximo panel.
 - `/founder-cfo` (orden 6): reponer la reserva de 4,5 M con los arranques cobrados.
 - `/founder-pricing`: corregir §3 (quién cuenta) y alinear el alcance con `ops.md`.
 - `/founder-marketing` (orden 8): usar el pitch de `pitch.md` con contadores y revisores fiscales.

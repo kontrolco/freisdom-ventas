@@ -45,7 +45,7 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 | 15 | Lista corta de ~40 constructoras y una radiografía de ejemplo (sin contactar) | junta 4 | CEO + Croma | Hecho | Repositorio privado `kontrolco/freisdom`, carpeta `comercial/` (lista-corta, radiografía plantilla y ejemplo). No se guarda aquí porque este repositorio es público |
 | 16 | Paso 0: qué hace freisdom.com | junta 3 y 4 | CEO + agente investigador | Hecho en parte | `paso-0/codigo-freisdom.md`: el módulo existe en parte (~8.000 líneas); faltan cuadre contra balance, conteo ciego y trabajo sin señal. La lista §a.1 la prueba el fundador a mano |
 | 17 | Cerrar las brechas del módulo, una por vuelta | junta 4 (Producto) | agentes constructor, verificador, revisor contable, auditor, seguridad | En curso | `bucle-producto.md`: vuelta 1 (conteo ciego sin señal) en construcción en la rama `copia/bucle-producto` |
-| 18 | Radiografía gratis como bono de la oferta | junta 4 (Ofertas) | /founder-offer | En curso | |
+| 18 | Radiografía gratis como bono de la oferta | junta 4 (Ofertas) | /founder-offer | Hecho | `offer.md` Bono 4 y `pitch.md`: 26/40 → 27/40 (juicio, sin panel). Falta: agregarlo a `ops.md`, tope de gasto en Croma y revisión Ley 1581 con /auditoria-interna |
 | 19 | 30 contactos y 5 reuniones | junta 3 y 4 | Fundador | En pausa | Por orden del fundador (14 dic): no contactar a nadie todavía |
 | 20 | Solicitud de marca FREISDOM en la SIC | junta 4 (Monopolio) | Fundador | Pendiente | Antes del 31 dic. Trámite: solo el fundador |
 

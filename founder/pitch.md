@@ -35,6 +35,7 @@ Para: gerente administrativo-financiero o dueño de una constructora mediana de 
 1. **Tu libro, cuadrado antes de contar.** El día 3 sabes si tu auxiliar cuadra con el balance. Si no, te lo decimos por escrito.
 2. **Contamos contigo el primer día.** El fundador va a tu obra el día 5 y arranca el conteo con tu gente.
 3. **Listo para tu revisor fiscal.** Lo invitamos al arranque, al borrador y a la entrega. Él decide qué usa. No es un dictamen.
+4. **Tu radiografía antes de firmar.** Si tu contador nos presentó, llegamos a la primera reunión con una página sobre tu empresa, hecha con los estados financieros que reportaste a Supersociedades: cuánto pesan tu inventario y tus activos y cuánto te costaría un faltante del 1 %. Es tuya aunque no compres. No es una auditoría: son preguntas.
 
 **Precio** (sin IVA)
 - Arranque: **1.500.000**, una vez. Hasta 500 activos y una bodega u obra en Bogotá. Etiquetas incluidas.
