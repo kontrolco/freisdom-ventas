@@ -1,5 +1,5 @@
 # Tablero del CEO
-Actualizado: 6 de diciembre de 2026, fin de la primera jornada
+Actualizado: 14 de diciembre de 2026, junta 4 (sin contacto con clientes por orden del fundador)
 
 ## Mandato del accionista mayoritario (6 de diciembre de 2026)
 
@@ -42,6 +42,12 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 | 12 | Recalcular el veredicto | — | /founder-plan | Hecho | `business-plan.md`, `summary.md`, `one-pager.md`: «Todavía no» (2 de 4 pruebas) |
 | 13 | Meter en el CFO lo que pidió el contador: arranque y su costo, fondo como pasivo, comisión solo el primer año, IVA e ICA | contador | /founder-cfo | Pendiente | Requiere datos reales de los pilotos |
 | 14 | Términos del programa de referidos sin pago al revisor fiscal de la empresa referida (A6) | auditoría H4 | /founder-marketing | Pendiente | |
+| 15 | Lista corta de ~40 constructoras y una radiografía de ejemplo (sin contactar) | junta 4 | CEO + Croma | Hecho | Repositorio privado `kontrolco/freisdom`, carpeta `comercial/` (lista-corta, radiografía plantilla y ejemplo). No se guarda aquí porque este repositorio es público |
+| 16 | Paso 0: qué hace freisdom.com | junta 3 y 4 | CEO + agente investigador | Hecho en parte | `paso-0/codigo-freisdom.md`: el módulo existe en parte (~8.000 líneas); faltan cuadre contra balance, conteo ciego y trabajo sin señal. La lista §a.1 la prueba el fundador a mano |
+| 17 | Cerrar las brechas del módulo, una por vuelta | junta 4 (Producto) | agentes constructor, verificador, revisor contable, auditor, seguridad | En curso | `bucle-producto.md`: vuelta 1 (conteo ciego sin señal) en construcción en la rama `copia/bucle-producto` |
+| 18 | Radiografía gratis como bono de la oferta | junta 4 (Ofertas) | /founder-offer | En curso | |
+| 19 | 30 contactos y 5 reuniones | junta 3 y 4 | Fundador | En pausa | Por orden del fundador (14 dic): no contactar a nadie todavía |
+| 20 | Solicitud de marca FREISDOM en la SIC | junta 4 (Monopolio) | Fundador | Pendiente | Antes del 31 dic. Trámite: solo el fundador |
 
 ## Te toca a ti (solo una persona puede hacerlo)
 - **Hecho por el CEO, falta que lo pegues:** CANVAS corregido en `tesis/FREISDOM-canvas-corregido.docx` (A1). Reemplaza tu archivo de la tesis por ese o copia las dos frases.
