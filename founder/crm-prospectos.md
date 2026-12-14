@@ -29,3 +29,6 @@ Postgres 16 local con la copia del CRM (`crm_v2`):
 2. Correr `sql/11_prospectos.sql`.
 3. Correr `comercial/crm-prospectos.sql` (del repositorio privado).
 4. Entrar al CRM como administrador → «Prospectos».
+
+## Auditoría (agente auditor, 14 dic)
+Sin hallazgos graves. Se corrigió lo bajo: la verificación de `sql/11` ahora exige exactamente 3 políticas, ninguna de borrado y sin permisos de borrado (si se vuelve a correr 02, hay que correr 11 otra vez); el archivo de datos actualiza las cifras al correrlo de nuevo sin pisar el estado ni las notas. Probado otra vez en base local: 40 filas, el estado cambiado a mano se respeta.

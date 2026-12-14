@@ -12,7 +12,8 @@
 --   - Estado por defecto «No contactar». Solo el super la ve y la edita.
 --   - Nada aquí envía correos ni mensajes: el CRM no tiene envío automático.
 --
--- Se puede correr dos veces. Requiere 01, 02 y 10. Los datos de las empresas
+-- Se puede correr dos veces. Requiere 01, 02 y 10. Si se vuelve a correr 02,
+-- correr 11 otra vez después: 02 devuelve permisos de borrado a todas las tablas. Los datos de las empresas
 -- NO están en este archivo (este repositorio es público): van en un archivo
 -- aparte en el repositorio privado del producto, comercial/crm-prospectos.sql.
 -- ============================================================================
@@ -76,6 +77,16 @@ begin
   end if;
   if not (select relrowsecurity from pg_class where oid = 'ventas.prospectos'::regclass) then
     raise exception 'RLS no quedó activa en ventas.prospectos';
+  end if;
+  if (select count(*) from pg_policies where schemaname = 'ventas' and tablename = 'prospectos') <> 3 then
+    raise exception 'ventas.prospectos debe tener exactamente 3 políticas (lectura, inserción, edición)';
+  end if;
+  if exists (select 1 from pg_policies where schemaname = 'ventas' and tablename = 'prospectos' and cmd in ('DELETE', 'ALL')) then
+    raise exception 'ventas.prospectos no debe tener política de borrado';
+  end if;
+  if has_table_privilege('authenticated', 'ventas.prospectos', 'DELETE')
+     or has_table_privilege('anon', 'ventas.prospectos', 'SELECT') then
+    raise exception 'Permisos de más en ventas.prospectos: corre 11 otra vez (02 los devuelve si se corre después)';
   end if;
 end $$;
 
