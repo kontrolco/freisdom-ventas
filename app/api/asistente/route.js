@@ -10,10 +10,6 @@ export const dynamic = 'force-dynamic'
 const RESPUESTA = (estado, cuerpo) => Response.json(cuerpo, { status: estado, headers: { 'cache-control': 'no-store' } })
 
 export async function POST(request) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return RESPUESTA(503, { error: 'El asistente no está activado: falta configurar la llave de IA en Vercel (ANTHROPIC_API_KEY).' })
-  }
-
   const auth = request.headers.get('authorization') || ''
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : ''
   if (!token) return RESPUESTA(401, { error: 'Sin sesión' })
@@ -35,6 +31,9 @@ export async function POST(request) {
   )
   const { data: { user } = {} } = await supabase.auth.getUser(token)
   if (!user) return RESPUESTA(401, { error: 'Sesión inválida' })
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return RESPUESTA(503, { error: 'El asistente no está activado todavía.' })
+  }
 
   const [{ data: negocio }, { data: actividades }, { data: avances }, { data: etapas }] = await Promise.all([
     supabase.from('v_negocios').select('*').eq('id', negocioId).maybeSingle(),
@@ -44,18 +43,18 @@ export async function POST(request) {
   ])
   if (!negocio) return RESPUESTA(404, { error: 'No encuentro el negocio o no tienes acceso' })
 
-  const datos = resumenParaIA({ negocio, actividades, avances, etapas })
+  const datos = resumenParaIA({ negocio, actividades, avances, etapas }, { textoLibre: process.env.ASISTENTE_TEXTO_LIBRE === 'si' })
 
   const client = new Anthropic()
   try {
     const respuesta = await client.beta.messages.create({
       model: 'claude-opus-5-5',
-      max_tokens: 2000,
+      max_tokens: 1200,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'low' },
       system: INSTRUCCIONES,
-      messages: [{ role: 'user', content: `Datos del negocio:\n${JSON.stringify(datos)}` }],
+      messages: [{ role: 'user', content: `<datos_del_negocio>\n${JSON.stringify(datos)}\n</datos_del_negocio>` }],
     })
     if (respuesta.stop_reason === 'refusal') {
       return RESPUESTA(422, { error: 'El asistente no pudo responder sobre este negocio.' })
