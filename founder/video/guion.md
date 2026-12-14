@@ -20,3 +20,9 @@
 | 9 | Estado y lo que pedimos | Hoy, con honestidad: ningún cliente externo ha pagado; hubo un piloto interno; el panel de compradores fue simulado. Junta 4: 4,7/10, 3 votos «financiar sí» con condiciones. Pedimos a la junta 5: (1) aval para salir por los 3 pilotos pagados (3 feb, 17 feb, 3 mar 2027) con plan B manual; (2) sostener la regla «un módulo a la vez»; (3) presentaciones a contadores y revisores fiscales. Regla de salida: sin un piloto pagado y entregado al 31 mar 2027, se replantea. | one-pager.md, junta-4.md, offer.md, bucle-producto.md |
 
 Nota: las cifras de precio y del voto de la junta 4 son las de los documentos fuente. No hay cifras de clientes ni de resultados porque todavía no existen.
+
+## Versión con voz (14 dic 2026)
+- **Archivo:** `freisdom-junta-voz.mp4`, de 130 s. Las mismas 9 escenas, alargadas para que quepa la narración.
+- **Voz:** sintética, hecha con Piper con la voz «es-carlfm». Es de baja calidad y tiene acento de España. No es la voz de una persona real.
+- **Si se quiere mejor:** que el fundador grabe la narración con su propia voz y se reemplaza la pista.
+- **Narración por escena:** está en el mismo orden de la tabla de arriba. Solo repite cifras que ya están en pantalla.
