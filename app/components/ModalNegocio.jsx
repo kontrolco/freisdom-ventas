@@ -7,6 +7,7 @@ import { fecha, fechaHora, diasTexto, pesos } from '../../lib/formato'
 import { useSesion } from './Marco'
 import DialogoAvance from './DialogoAvance'
 import DialogoMover from './DialogoMover'
+import AsistenteNegocio from './AsistenteNegocio'
 
 // El POPUP de la pantalla de Contactos: la ficha del negocio con el botón de
 // registrar actividad ya precargado con ese contacto.
@@ -437,6 +438,7 @@ export default function ModalNegocio({ negocioId, onCerrar, onCambio }) {
 
             {/* Actividad e historial */}
             <section>
+              <AsistenteNegocio negocioId={negocioId} />
               <h3 className="text-sm font-medium text-slate-900 mb-3">Registrar actividad</h3>
               <div className="border border-slate-200 rounded-md p-3 space-y-3 bg-slate-50">
                 <p className="text-xs text-slate-500">
