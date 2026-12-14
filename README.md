@@ -33,6 +33,7 @@ tablas distintas: no hay forma de que una pise a la otra.
    | `07_mover.sql` | mover un negocio a mano, sin la pregunta de avance |
    | `09_arreglos_seguridad.sql` | arreglos de la revisión de seguridad (nadie borra la medición) |
    | `10_plan_cuadre15.sql` | etapas, motivos, precio, meta de pilotos y referidores del plan «Cuadre en 15» (ver `founder/crm-plan.md`) |
+   | `11_prospectos.sql` | tabla de empresas candidatas **sin contactar** (no cuentan en el embudo; solo el administrador). Los datos van aparte, en el repositorio privado del producto (ver `founder/crm-prospectos.md`) |
    | `05_ejemplos.sql` | *opcional* — 15 negocios de ejemplo, nombres inventados |
 
    Cada archivo empieza con `set search_path = ventas, public`, así que hay que
