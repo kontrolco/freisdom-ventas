@@ -5,7 +5,7 @@ Desde el 14 dic 2026. Código: repositorio privado `kontrolco/freisdom`, carpeta
 **Regla del fundador (14 dic):** un módulo a la vez. No se abre la vuelta siguiente hasta cerrar la anterior.
 
 ## Cómo es una vuelta
-1. **Construir** (`constructor-producto`): una sola brecha, en la rama `claude/founder-skills-install-lfptj0` del repositorio del producto. Nunca en `main`.
+1. **Construir** (`constructor-producto`): una sola brecha, en la rama `copia/bucle-producto` del repositorio del producto (copia aparte, pedida por el fundador). Nunca en `main`.
 2. **Verificar** (`verificador-producto`): contra la «prueba de listo» de `plan-producto.md`.
 3. **Revisar contable** (`revisor-contable`): contra C1–C14.
 4. **Revisar seguridad** (`auditor` y `seguridad`): RLS por empresa, permisos, datos.

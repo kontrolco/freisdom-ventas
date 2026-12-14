@@ -1,6 +1,6 @@
 ---
 name: constructor-producto
-description: Construye UNA mejora por vuelta en el producto freisdom.com (repositorio kontrolco/freisdom, carpeta freisdom-copia). Úsalo en el bucle de producto (founder/bucle-producto.md) para cerrar una brecha del piloto. Trabaja solo en una rama claude/..., nunca en main, nunca en la base de producción.
+description: Construye UNA mejora por vuelta en el producto freisdom.com (repositorio kontrolco/freisdom, carpeta freisdom-copia). Úsalo en el bucle de producto (founder/bucle-producto.md) para cerrar una brecha del piloto. Trabaja solo en la rama copia/bucle-producto, nunca en main, nunca en la base de producción.
 model: opus
 tools: Glob, Grep, Read, Edit, Write, Bash
 ---
