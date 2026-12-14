@@ -70,6 +70,7 @@ El accionista mayoritario aprobó «todo lo que se dijo en la asamblea» y orden
 - 7 dic 2026: el accionista decidió: persona natural factura hasta la SAS (enero 2027); los gastos previos al fondo los paga él (opción a). CANVAS corregido. Encargados: borradores legales, plan de contadores, ruta SENA, plan de producto con plantillas y CRM alineado al plan.
 
 - 7 dic 2026: el accionista es **contador público**. Consecuencias: A9 (RUT, IVA, factura) y la revisión del módulo (`contador-modulo.md`, pendientes con contador público) los firma él; el contador externo de 800.000/mes (`numbers.json`) puede cubrirlo él en el año 1 (orden al CFO cuando se rehagan los números); con los 30 contadores habla como colega. Límite: no puede ser revisor fiscal de FREISDOM ni de un cliente (por verificar).
+- 14 dic 2026: junta 4: 3 FINANCIAR SI, 4,7/10. Lo más grave: cero contadores contactados en 7 días; no hay Paso 0 ni decisión de quién construye. Solo se cumplió el CANVAS. Lista del 15 al 18 dic en `junta-4.md`. Si al 18 dic sigue en cero, Monopolio vota NO.
 
 ## Recomendaciones del contador
 - CFO: separar la inversión inicial de 11,0 M en activo (portátil 3,5 M), gasto (4,5 M) y efectivo restringido (reserva 3,0 M). Fuente: `contador.md`.
