@@ -2,6 +2,8 @@
 
 Desde el 14 dic 2026. Código: repositorio privado `kontrolco/freisdom`, carpeta `freisdom-copia`. Diagnóstico de partida: `founder/paso-0/codigo-freisdom.md`.
 
+**Regla del fundador (14 dic):** un módulo a la vez. No se abre la vuelta siguiente hasta cerrar la anterior.
+
 ## Cómo es una vuelta
 1. **Construir** (`constructor-producto`): una sola brecha, en la rama `claude/founder-skills-install-lfptj0` del repositorio del producto. Nunca en `main`.
 2. **Verificar** (`verificador-producto`): contra la «prueba de listo» de `plan-producto.md`.
@@ -13,7 +15,7 @@ Desde el 14 dic 2026. Código: repositorio privado `kontrolco/freisdom`, carpeta
 ## Vueltas
 | # | Brecha | Prueba de «listo» (resumen) | Estado |
 |---|---|---|---|
-| 1 | Conteo ciego y sin señal en el inventario de muebles (`app/moviles/[id]/inventario`) | Nunca muestra la cantidad del libro; modo avión, 50 conteos, cerrar y abrir, reconectar: llegan 50 sin duplicados; estados C4; «no está en el libro» | Pendiente: falta permiso para subir la rama |
+| 1 | Conteo ciego y sin señal en el inventario de muebles (`app/moviles/[id]/inventario`) | Nunca muestra la cantidad del libro; modo avión, 50 conteos, cerrar y abrir, reconectar: llegan 50 sin duplicados; estados C4; «no está en el libro» | En construcción (local, sin subir) |
 | 2 | Cuadre libro-balance por cuenta (`app/moviles/importar/contable`) | Diferencia sembrada de 150.000 aparece aparte, por cuenta; archivo con 5 errores muestra los 5 | Pendiente |
 | 3 | Informe de 6 puntos con C1–C8 (`app/moviles/informe`) | El informe de ejemplo (`plantillas/informe-ejemplo.xlsx`) sale igual desde la app | Pendiente |
 | 4 | Cerrar ubicación (C8), reconteo por otra pareja, movimientos posteriores al corte (C1) | Ver Función 2 de `plan-producto.md` | Pendiente |
@@ -21,3 +23,4 @@ Desde el 14 dic 2026. Código: repositorio privado `kontrolco/freisdom`, carpeta
 ## Registro
 | Fecha | Vuelta | Intento | Resultado |
 |---|---|---|---|
+| 14 dic 2026 | 1 | 1 | Constructor trabajando en copia local |
