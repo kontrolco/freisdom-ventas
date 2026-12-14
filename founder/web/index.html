@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREISDOM · Cuadre en 15: inventario y activos fijos cuadrados con tu contabilidad</title>
+<meta name="description" content="FREISDOM deja el inventario de obra y los activos fijos contados, etiquetados y cuadrados con tu contabilidad en 15 días, sin digitar y sin cambiar de ERP.">
+<style>
+  :root {
+    --morado: #6C2BD9;
+    --morado-osc: #5520B0;
+    --azul: #1E40AF;
+    --tinta: #1A1626;
+    --tinta-suave: #4A4458;
+    --fondo: #FAF9FC;
+    --blanco: #FFFFFF;
+    --linea: #E4E0EC;
+    --suave: #F1ECFB;
+    --radio: 14px;
+    --ancho: 1120px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--tinta);
+    background: var(--fondo);
+    line-height: 1.6;
+    font-size: 1.0625rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  img, svg { max-width: 100%; height: auto; }
+  a { color: var(--azul); }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 6px;
+  }
+  .saltar {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--tinta); color: var(--blanco); padding: .6rem 1rem; z-index: 10;
+  }
+  .saltar:focus { left: 1rem; top: 1rem; }
+  .contenedor { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 1.25rem; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .75rem; font-weight: 800; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+  h3 { font-size: 1.2rem; }
+  p { margin: 0 0 1rem; }
+  section { padding: 4.5rem 0; }
+  .etiqueta-sec {
+    display: inline-block; font-size: .85rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--morado); margin-bottom: .5rem;
+  }
+  .lead { font-size: 1.2rem; color: var(--tinta-suave); max-width: 46rem; }
+
+  /* Encabezado */
+  header.barra { background: var(--blanco); border-bottom: 1px solid var(--linea); }
+  .barra .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .9rem; padding-bottom: .9rem; }
+  .logo { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.2rem; color: var(--tinta); text-decoration: none; letter-spacing: .02em; }
+  nav ul { list-style: none; display: flex; gap: 1.4rem; margin: 0; padding: 0; }
+  nav a { color: var(--tinta); text-decoration: none; font-weight: 600; font-size: .95rem; }
+  nav a:hover { color: var(--morado); }
+
+  /* Botones */
+  .boton {
+    display: inline-block; background: var(--morado); color: var(--blanco); font-weight: 700;
+    padding: .95rem 1.5rem; border-radius: 999px; text-decoration: none; font-size: 1.05rem;
+    border: 2px solid var(--morado); transition: background .15s;
+  }
+  .boton:hover { background: var(--morado-osc); border-color: var(--morado-osc); }
+  .boton.sec { background: transparent; color: var(--morado); }
+  .boton.sec:hover { background: var(--suave); }
+  .boton.chico { padding: .55rem 1.1rem; font-size: .95rem; }
+
+  /* Héroe */
+  .heroe { background: linear-gradient(180deg, var(--blanco) 0%, var(--fondo) 100%); padding: 4rem 0 4.5rem; }
+  .heroe .contenedor { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
+  .heroe .sello {
+    display: inline-block; background: var(--suave); color: var(--morado-osc); font-weight: 700;
+    font-size: .9rem; padding: .35rem .8rem; border-radius: 999px; margin-bottom: 1.1rem;
+  }
+  .heroe .acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.6rem 0 1rem; }
+  .heroe .nota { font-size: .95rem; color: var(--tinta-suave); }
+
+  /* Tarjetas */
+  .rejilla { display: grid; gap: 1.25rem; }
+  .r2 { grid-template-columns: repeat(2, 1fr); }
+  .r3 { grid-template-columns: repeat(3, 1fr); }
+  .tarjeta {
+    background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio);
+    padding: 1.5rem; min-width: 0;
+  }
+  .tarjeta p:last-child, .tarjeta ul:last-child { margin-bottom: 0; }
+  .num {
+    display: inline-flex; align-items: center; justify-content: center; width: 2.3rem; height: 2.3rem;
+    border-radius: 50%; background: var(--morado); color: var(--blanco); font-weight: 800; margin-bottom: .8rem;
+  }
+  .piloto {
+    display: inline-block; font-size: .8rem; font-weight: 700; color: var(--azul);
+    background: #E6ECFA; border-radius: 999px; padding: .15rem .6rem; margin-left: .35rem; vertical-align: middle;
+  }
+  ul.chulos { list-style: none; padding: 0; margin: 0 0 1rem; }
+  ul.chulos li { position: relative; padding-left: 1.7rem; margin-bottom: .5rem; }
+  ul.chulos li::before {
+    content: ""; position: absolute; left: 0; top: .45rem; width: 1rem; height: .55rem;
+    border-left: 3px solid var(--morado); border-bottom: 3px solid var(--morado); transform: rotate(-45deg);
+  }
+
+  .fondo-blanco { background: var(--blanco); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .problema .contenedor { display: grid; grid-template-columns: .9fr 1.1fr; gap: 3rem; align-items: center; }
+
+  .aviso {
+    background: var(--suave); border-left: 4px solid var(--morado); padding: 1rem 1.2rem;
+    border-radius: 0 var(--radio) var(--radio) 0; color: var(--tinta); font-size: .98rem;
+  }
+
+  /* Contadores */
+  .contadores { background: var(--tinta); color: #F3F0F8; }
+  .contadores h2, .contadores h3 { color: var(--blanco); }
+  .contadores .etiqueta-sec { color: #C9B3F5; }
+  .contadores .lead { color: #D9D3E3; }
+  .contadores .tarjeta { background: #2A2438; border-color: #3B3450; color: #F3F0F8; }
+  .contadores ul.chulos li::before { border-color: #C9B3F5; }
+  .proximamente {
+    display: inline-block; background: #C9B3F5; color: var(--tinta); font-weight: 800;
+    padding: .35rem .9rem; border-radius: 999px; font-size: .9rem; margin-bottom: 1rem;
+  }
+  .contadores .boton.sec { color: var(--blanco); border-color: #C9B3F5; }
+  .contadores .boton.sec:hover { background: #3B3450; }
+
+  /* Garantía */
+  .garantia .caja {
+    background: var(--blanco); border: 2px solid var(--morado); border-radius: 20px;
+    padding: 2.2rem; display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start;
+  }
+  .letra-chica { font-size: .92rem; color: var(--tinta-suave); }
+
+  /* Precio */
+  .precio-linea { font-size: 1.15rem; }
+  .precio-linea strong { font-size: 1.5rem; color: var(--morado-osc); }
+
+  /* FAQ */
+  details {
+    background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio);
+    padding: 0 1.25rem; margin-bottom: .8rem;
+  }
+  summary {
+    cursor: pointer; font-weight: 700; padding: 1.05rem 2rem 1.05rem 0; list-style: none; position: relative;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; position: absolute; right: 0; top: .85rem; font-size: 1.4rem; color: var(--morado); font-weight: 700;
+  }
+  details[open] summary::after { content: "−"; }
+  details > div { padding-bottom: 1rem; color: var(--tinta-suave); }
+
+  /* CTA final */
+  .cierre { text-align: center; }
+  .cierre .lead { margin-left: auto; margin-right: auto; }
+
+  /* Pie */
+  footer { background: var(--blanco); border-top: 1px solid var(--linea); padding: 2.5rem 0; font-size: .92rem; color: var(--tinta-suave); }
+  footer .contenedor { display: grid; gap: 1rem; }
+  footer strong { color: var(--tinta); }
+
+  @media (max-width: 900px) {
+    .heroe .contenedor, .problema .contenedor { grid-template-columns: 1fr; gap: 2rem; }
+    .r3 { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 3.2rem 0; }
+    .heroe { padding: 2.5rem 0 3rem; }
+    .r2 { grid-template-columns: 1fr; }
+    .garantia .caja { grid-template-columns: 1fr; padding: 1.5rem; gap: 1rem; }
+    .garantia .caja svg { width: 64px; height: 64px; }
+    .boton { width: 100%; text-align: center; }
+    .barra .boton { width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Correo por confirmar: contacto@freisdom.com aún no está verificado como buzón activo. -->
+<header class="barra">
+  <div class="contenedor">
+    <a class="logo" href="#" aria-label="FREISDOM, inicio">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="8" fill="#6C2BD9"/>
+        <rect x="7" y="8" width="18" height="3.2" rx="1.6" fill="#fff"/>
+        <rect x="7" y="14.4" width="12" height="3.2" rx="1.6" fill="#fff"/>
+        <rect x="7" y="20.8" width="18" height="3.2" rx="1.6" fill="#fff" opacity=".55"/>
+      </svg>
+      FREISDOM
+    </a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#para-quien">Para quién</a></li>
+        <li><a href="#contadores">Contadores</a></li>
+        <li><a href="#garantia">Garantía</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+      </ul>
+    </nav>
+    <a class="boton chico" href="mailto:contacto@freisdom.com?subject=Quiero%20el%20piloto%20Cuadre%20en%2015">Escríbenos</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- Héroe -->
+  <section class="heroe" aria-labelledby="titulo-heroe">
+    <div class="contenedor">
+      <div>
+        <span class="sello">Cuadre en 15 · inventarios y activos fijos</span>
+        <h1 id="titulo-heroe">Sabes qué tienes, dónde está y quién lo tiene. Cuadrado con tu contabilidad.</h1>
+        <p class="lead">FREISDOM deja tu inventario de obra y tus activos fijos contados, etiquetados y cuadrados contra el libro en 15 días. Tu gente no digita y no cambias de ERP.</p>
+        <div class="acciones">
+          <a class="boton" href="mailto:contacto@freisdom.com?subject=Quiero%20el%20piloto%20Cuadre%20en%2015">Quiero el piloto sin digitar</a>
+          <a class="boton sec" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+        <p class="nota">Somos nuevos. Buscamos 5 empresas fundadoras y solo hacemos 2 arranques al mes.</p>
+      </div>
+      <svg viewBox="0 0 420 340" role="img" aria-labelledby="ilus-titulo ilus-desc">
+        <title id="ilus-titulo">Libro contra físico</title>
+        <desc id="ilus-desc">Ilustración: a la izquierda una hoja del libro contable, a la derecha un celular con el conteo, y entre los dos una marca de cuadre.</desc>
+        <rect x="10" y="30" width="170" height="260" rx="16" fill="#fff" stroke="#E4E0EC" stroke-width="2"/>
+        <text x="30" y="65" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1A1626">Libro</text>
+        <rect x="30" y="85" width="130" height="10" rx="5" fill="#E4E0EC"/>
+        <rect x="30" y="110" width="100" height="10" rx="5" fill="#E4E0EC"/>
+        <rect x="30" y="135" width="120" height="10" rx="5" fill="#E4E0EC"/>
+        <rect x="30" y="160" width="90" height="10" rx="5" fill="#E4E0EC"/>
+        <rect x="30" y="185" width="130" height="10" rx="5" fill="#E4E0EC"/>
+        <rect x="30" y="240" width="130" height="28" rx="8" fill="#F1ECFB"/>
+        <rect x="42" y="250" width="70" height="8" rx="4" fill="#6C2BD9"/>
+        <rect x="250" y="20" width="150" height="290" rx="24" fill="#1A1626"/>
+        <rect x="262" y="40" width="126" height="250" rx="12" fill="#fff"/>
+        <text x="275" y="68" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1A1626">Conteo</text>
+        <g fill="#E4E0EC">
+          <rect x="275" y="85" width="100" height="26" rx="6"/>
+          <rect x="275" y="120" width="100" height="26" rx="6"/>
+          <rect x="275" y="155" width="100" height="26" rx="6"/>
+          <rect x="275" y="190" width="100" height="26" rx="6"/>
+        </g>
+        <rect x="275" y="240" width="100" height="32" rx="16" fill="#6C2BD9"/>
+        <circle cx="215" cy="160" r="30" fill="#6C2BD9"/>
+        <path d="M201 160 l10 10 l18 -20" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Problema -->
+  <section class="problema fondo-blanco" aria-labelledby="titulo-problema">
+    <div class="contenedor">
+      <div>
+        <span class="etiqueta-sec">El problema</span>
+        <h2 id="titulo-problema">El balance dice una cosa. La bodega y la obra, otra.</h2>
+        <p class="lead">En una pyme mediana, el inventario y los activos fijos son de lo más pesado del balance, y casi siempre se controlan en Excel.</p>
+      </div>
+      <div class="rejilla r2">
+        <div class="tarjeta">
+          <h3>Nadie sabe con certeza qué hay</h3>
+          <p>Ni dónde está ni quién lo tiene, hasta que aparece un faltante.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>El auxiliar no cuadra</h3>
+          <p>El libro de activos o de inventario no coincide con el balance, y nadie sabe desde cuándo.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>El hallazgo llega en el cierre</h3>
+          <p>El revisor fiscal encuentra diferencias entre libros y físico justo antes de la asamblea.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Contar es una foto de una vez</h3>
+          <p>Se cuenta una vez al año, se cuadra a mano y al mes siguiente ya no coincide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section id="como-funciona" aria-labelledby="titulo-como">
+    <div class="contenedor">
+      <span class="etiqueta-sec">Cómo funciona</span>
+      <h2 id="titulo-como">Tres pasos. Tu gente cuenta, nosotros cuadramos.</h2>
+      <p class="lead">Exportas lo que ya tienes de tu ERP (Siigo, World Office, SAP Business One o Excel). Nosotros limpiamos, cargamos y etiquetamos. No cambias de sistema.</p>
+      <div class="rejilla r3" style="margin-top:2rem">
+        <div class="tarjeta">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Conteo ciego <span class="piloto">en piloto</span></h3>
+          <p>Tu gente cuenta con su celular, en parejas, sin ver la cantidad del libro. Así cuenta lo que hay, no lo que espera encontrar. Otra pareja recuenta las diferencias.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Funciona sin señal <span class="piloto">en piloto</span></h3>
+          <p>Pensado para contar en obra o en bodega sin conexión: el conteo se guarda en el celular y se envía cuando vuelve la señal. No se instala nada. Lo probamos en una obra antes del primer arranque.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Cuadre contra el libro <span class="piloto">en piloto</span></h3>
+          <p>Cruzamos el físico contra tu contabilidad, por cuenta. Faltantes y sobrantes en pesos, cada uno con su ubicación, su responsable y su explicación.</p>
+        </div>
+      </div>
+      <p class="aviso" style="margin-top:1.5rem"><strong>Con toda franqueza:</strong> estas funciones se están construyendo y probando con los primeros pilotos. En el piloto, nuestro equipo te acompaña en cada paso para que el informe del día 15 salga completo.</p>
+
+      <h3 style="margin-top:2.5rem">Qué recibes el día 15</h3>
+      <div class="rejilla r2">
+        <ul class="chulos">
+          <li>Libro contra físico, por cuenta, con faltantes y sobrantes en pesos.</li>
+          <li>Cada diferencia con su ubicación, su responsable y su explicación.</li>
+          <li>Tus activos por responsable, con acta para firmar.</li>
+        </ul>
+        <ul class="chulos">
+          <li>Un borrador de ajustes. Tu contador decide.</li>
+          <li>El registro de cada conteo, para tu revisor fiscal.</li>
+          <li>Toda tu base en Excel. Es tuya.</li>
+        </ul>
+      </div>
+      <p>Desde el día 16, cada mes lo mantenemos cuadrado: traslados entre obras, asignaciones y un conteo cíclico.</p>
+    </div>
+  </section>
+
+  <!-- Para quién -->
+  <section id="para-quien" class="fondo-blanco" aria-labelledby="titulo-quien">
+    <div class="contenedor">
+      <span class="etiqueta-sec">Para quién</span>
+      <h2 id="titulo-quien">Para la empresa que ya tuvo un susto con su inventario</h2>
+      <div class="rejilla r2" style="margin-top:1.5rem">
+        <div class="tarjeta">
+          <h3>Constructoras</h3>
+          <p>Materiales de obra, herramienta y equipo repartidos entre obras y bodega, que se trasladan todo el tiempo. Cubrimos tanto el inventario de obra como los activos fijos.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Pymes medianas</h3>
+          <p>Empresas de Bogotá que llevan inventario o activos en Excel y no quieren cambiar de ERP para tenerlos en orden.</p>
+        </div>
+      </div>
+      <h3 style="margin-top:2rem">Es para ti si…</h3>
+      <ul class="chulos">
+        <li>Tuviste un faltante y no supiste explicarlo.</li>
+        <li>Tu revisor fiscal dejó un hallazgo por diferencias entre libros y físico.</li>
+        <li>El último cierre te costó semanas cuadrando a mano.</li>
+      </ul>
+
+      <h3 style="margin-top:2rem">En qué nos diferenciamos</h3>
+      <div class="rejilla r3">
+        <div class="tarjeta"><p><strong>No te toca contar ni cargar solo.</strong> Cargamos tu Excel y acompañamos el primer conteo en tu obra.</p></div>
+        <div class="tarjeta"><p><strong>No es una foto de una vez.</strong> El cuadre sigue cada mes, no solo en el cierre.</p></div>
+        <div class="tarjeta"><p><strong>Sin cambiar de sistema.</strong> Trabajamos con lo que exporta tu ERP actual.</p></div>
+      </div>
+
+      <h3 style="margin-top:2rem">Lo que no hacemos</h3>
+      <p>No hacemos avalúos ni depreciación, ni registramos tus asientos contables. Nuestro informe no es un dictamen: tu revisor fiscal decide qué usa.</p>
+    </div>
+  </section>
+
+  <!-- Contadores -->
+  <section id="contadores" class="contadores" aria-labelledby="titulo-contadores">
+    <div class="contenedor">
+      <span class="etiqueta-sec">Para contadores y revisores fiscales</span>
+      <h2 id="titulo-contadores">Tú ves el problema primero. Te ayudamos a resolverlo.</h2>
+      <p class="lead">Cuando el auxiliar no cuadra o aparece una diferencia libro-físico en un cliente, puedes presentarnos. Estás invitado al arranque, al borrador y a la entrega.</p>
+      <div class="rejilla r2" style="margin-top:1.5rem">
+        <div class="tarjeta">
+          <h3>Lo que recibe tu cliente</h3>
+          <ul class="chulos">
+            <li>El registro de cada conteo: quién contó, cuándo, y el reconteo de otra pareja.</li>
+            <li>Un borrador de ajustes que tú revisas y decides.</li>
+            <li>«Tu radiografía antes de firmar»: si tú nos presentas, llegamos a la primera reunión con una página sobre la empresa hecha con los estados financieros que reportó a Supersociedades. Es suya aunque no compre. No es una auditoría: son preguntas.</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <span class="proximamente">Programa para contadores — próximamente</span>
+          <p>Estamos preparando los términos del programa con revisión legal. Cuando estén aprobados los publicaremos aquí, completos y por escrito.</p>
+          <p>Desde ya: el revisor fiscal de una empresa nunca recibe nada de valor de FREISDOM por presentarla. Su independencia va primero.</p>
+          <a class="boton sec" href="mailto:contacto@freisdom.com?subject=Soy%20contador%20o%20revisor%20fiscal">Quiero saber cuando salga</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Garantía -->
+  <section id="garantia" class="garantia" aria-labelledby="titulo-garantia">
+    <div class="contenedor">
+      <div class="caja">
+        <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+          <circle cx="48" cy="48" r="44" fill="#F1ECFB" stroke="#6C2BD9" stroke-width="4"/>
+          <text x="48" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="800" fill="#6C2BD9">15</text>
+        </svg>
+        <div>
+          <span class="etiqueta-sec">Garantía del día 15</span>
+          <h2 id="titulo-garantia">Si el día 15 no te entregamos, te devolvemos el arranque.</h2>
+          <ul class="chulos">
+            <li>Si el día 15 no te entregamos los 6 puntos del informe, te devolvemos el 100 % de la tarifa de arranque.</li>
+            <li>La primera mensualidad se cobra solo después de la entrega. Si la garantía se activa, no pagas mensualidad.</li>
+            <li>Te quedas con el Excel limpio y las etiquetas puestas.</li>
+          </ul>
+          <p class="letra-chica">El reloj corre desde que nos llegan tus archivos completos y el acceso a tu bodega u obra. Si los archivos, el acceso o el conteo se demoran, la fecha se corre esos mismos días, por escrito. La garantía no cubre que el revisor fiscal use o no el informe: eso lo decide él.</p>
+          <p class="precio-linea">Mensualidad <strong>desde 600.000 COP</strong> + IVA, mes a mes, sin permanencia. El arranque se cotiza según tus activos y sedes, y te lo decimos en la primera llamada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section id="preguntas" class="fondo-blanco" aria-labelledby="titulo-preguntas">
+    <div class="contenedor">
+      <span class="etiqueta-sec">Preguntas frecuentes</span>
+      <h2 id="titulo-preguntas">Lo que nos preguntan antes de empezar</h2>
+      <div style="margin-top:1.5rem">
+        <details>
+          <summary>¿Tengo que cambiar de ERP o de software contable?</summary>
+          <div><p>No. Exportas lo que ya tienes (Siigo, World Office, SAP Business One o Excel) y nosotros lo limpiamos y lo cargamos.</p></div>
+        </details>
+        <details>
+          <summary>¿Mi gente tiene que digitar?</summary>
+          <div><p>No para empezar. Nosotros cargamos la base. Tu gente solo cuenta con el celular, en parejas.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué tengo que poner yo?</summary>
+          <div><p>Unas 2 horas para exportar tus archivos, una reunión de 45 minutos el día 1, parejas para contar y dos reuniones de 1 hora: el borrador y la entrega. Te decimos el estimado de horas de conteo antes de firmar.</p></div>
+        </details>
+        <details>
+          <summary>¿Funciona en obra, sin señal?</summary>
+          <div><p>Está pensado para eso, y está en piloto: lo probamos en una obra antes del primer arranque. Si algo falla en tu conteo, nuestro equipo está contigo ese día.</p></div>
+        </details>
+        <details>
+          <summary>¿El informe reemplaza al revisor fiscal?</summary>
+          <div><p>No. Es un registro de cada conteo y una conciliación libro-físico. El revisor fiscal decide qué usa. No es un dictamen ni una auditoría.</p></div>
+        </details>
+        <details>
+          <summary>¿Hacen depreciación, avalúos o asientos?</summary>
+          <div><p>No. Te entregamos un borrador de ajustes y tu contador decide y registra.</p></div>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta?</summary>
+          <div><p>Mensualidad desde 600.000 COP más IVA, mes a mes y sin permanencia, más una tarifa de arranque que se cotiza según tus activos y sedes. Te lo decimos en la primera llamada.</p></div>
+        </details>
+        <details>
+          <summary>¿Quiénes son? ¿Quién más lo usa?</summary>
+          <div><p>Somos una empresa colombiana nueva. Todavía no tenemos clientes con caso publicado: buscamos las primeras 5 empresas fundadoras. Por eso existe la garantía del día 15.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué pasa con mis datos?</summary>
+          <div><p>La base es tuya y te la entregamos en Excel. Tratamos los datos personales conforme a la Ley 1581 de 2012; consulta la política en el pie de esta página.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="cierre" aria-labelledby="titulo-cierre">
+    <div class="contenedor">
+      <h2 id="titulo-cierre">Hablemos 30 minutos, con tu contador si quieres</h2>
+      <p class="lead">Te mostramos el informe de ejemplo y fijamos tu quincena de arranque.</p>
+      <a class="boton" href="mailto:contacto@freisdom.com?subject=Quiero%20el%20piloto%20Cuadre%20en%2015">Quiero el piloto sin digitar</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p><strong>FREISDOM</strong> · Toma física y conciliación de inventarios y activos fijos. Bogotá, Colombia.</p>
+    <p><strong>Tratamiento de datos personales.</strong> En cumplimiento de la Ley 1581 de 2012 y sus decretos reglamentarios, FREISDOM trata los datos personales que recibe solo para las finalidades informadas. Puedes conocer, actualizar, rectificar o pedir que se supriman tus datos. Consulta nuestra <a href="politica-datos">política de tratamiento de datos personales</a>.</p>
+    <p>Contacto: <a href="mailto:contacto@freisdom.com">contacto@freisdom.com</a></p>
+    <p>© 2026 FREISDOM.</p>
+  </div>
+</footer>
+</body>
+</html>
