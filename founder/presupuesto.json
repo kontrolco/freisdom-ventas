@@ -1,0 +1,285 @@
+{
+ "version": "3",
+ "fecha": "2026-12-14",
+ "moneda": "COP",
+ "fuente": "founder/presupuesto.md",
+ "nota": "Flujo de caja mensual 2027. costos = costos directos + comisiones de referidos. gastos = nómina, herramientas, legales, equipo, mercadeo e impuestos (ICA, retención que le practican a FREISDOM, GMF). caja_fin incluye el Fondo Emprender en julio (SUPUESTO) y el aporte de capital propio en enero. Clientes y fechas del fondo son SUPUESTOS.",
+ "escenarios": {
+  "conservador": {
+   "caja_inicial": 0,
+   "aporte_capital_propio_enero": 14081296,
+   "fondo_emprender_julio": 73538010,
+   "clientes_pagando_dic": 4,
+   "meses": [
+    {
+     "mes": "ene-2027",
+     "ingresos": 0,
+     "costos": 0,
+     "gastos": 4056160,
+     "caja_fin": 10025136
+    },
+    {
+     "mes": "feb-2027",
+     "ingresos": 1000000,
+     "costos": 530000,
+     "gastos": 1277200,
+     "caja_fin": 9217936
+    },
+    {
+     "mes": "mar-2027",
+     "ingresos": 600000,
+     "costos": 588000,
+     "gastos": 1010352,
+     "caja_fin": 8219584
+    },
+    {
+     "mes": "abr-2027",
+     "ingresos": 600000,
+     "costos": 58000,
+     "gastos": 2460032,
+     "caja_fin": 6301552
+    },
+    {
+     "mes": "may-2027",
+     "ingresos": 1600000,
+     "costos": 588000,
+     "gastos": 2813552,
+     "caja_fin": 4500000
+    },
+    {
+     "mes": "jun-2027",
+     "ingresos": 1200000,
+     "costos": 116000,
+     "gastos": 984384,
+     "caja_fin": 4599616
+    },
+    {
+     "mes": "jul-2027",
+     "ingresos": 2200000,
+     "costos": 706000,
+     "gastos": 14370666,
+     "caja_fin": 65260960
+    },
+    {
+     "mes": "ago-2027",
+     "ingresos": 1800000,
+     "costos": 234000,
+     "gastos": 11135898,
+     "caja_fin": 55691062
+    },
+    {
+     "mes": "sep-2027",
+     "ingresos": 2200000,
+     "costos": 766000,
+     "gastos": 10856906,
+     "caja_fin": 46268156
+    },
+    {
+     "mes": "oct-2027",
+     "ingresos": 1800000,
+     "costos": 294000,
+     "gastos": 10834938,
+     "caja_fin": 36939218
+    },
+    {
+     "mes": "nov-2027",
+     "ingresos": 2800000,
+     "costos": 884000,
+     "gastos": 11188698,
+     "caja_fin": 27666520
+    },
+    {
+     "mes": "dic-2027",
+     "ingresos": 2400000,
+     "costos": 412000,
+     "gastos": 10865530,
+     "caja_fin": 18788990
+    }
+   ]
+  },
+  "base": {
+   "caja_inicial": 0,
+   "aporte_capital_propio_enero": 11710992,
+   "fondo_emprender_julio": 73538010,
+   "clientes_pagando_dic": 10,
+   "meses": [
+    {
+     "mes": "ene-2027",
+     "ingresos": 0,
+     "costos": 0,
+     "gastos": 4056160,
+     "caja_fin": 7654832
+    },
+    {
+     "mes": "feb-2027",
+     "ingresos": 1000000,
+     "costos": 1060000,
+     "gastos": 1333520,
+     "caja_fin": 6261312
+    },
+    {
+     "mes": "mar-2027",
+     "ingresos": 1600000,
+     "costos": 588000,
+     "gastos": 1006352,
+     "caja_fin": 6266960
+    },
+    {
+     "mes": "abr-2027",
+     "ingresos": 2200000,
+     "costos": 646000,
+     "gastos": 2542704,
+     "caja_fin": 5278256
+    },
+    {
+     "mes": "may-2027",
+     "ingresos": 2800000,
+     "costos": 704000,
+     "gastos": 2874256,
+     "caja_fin": 4500000
+    },
+    {
+     "mes": "jun-2027",
+     "ingresos": 3400000,
+     "costos": 822000,
+     "gastos": 1097648,
+     "caja_fin": 5980352
+    },
+    {
+     "mes": "jul-2027",
+     "ingresos": 4000000,
+     "costos": 940000,
+     "gastos": 14461962,
+     "caja_fin": 68116400
+    },
+    {
+     "mes": "ago-2027",
+     "ingresos": 4600000,
+     "costos": 1058000,
+     "gastos": 11279754,
+     "caja_fin": 60378646
+    },
+    {
+     "mes": "sep-2027",
+     "ingresos": 5200000,
+     "costos": 1176000,
+     "gastos": 11009146,
+     "caja_fin": 53393500
+    },
+    {
+     "mes": "oct-2027",
+     "ingresos": 5800000,
+     "costos": 1294000,
+     "gastos": 11039738,
+     "caja_fin": 46859762
+    },
+    {
+     "mes": "nov-2027",
+     "ingresos": 6400000,
+     "costos": 1412000,
+     "gastos": 11371530,
+     "caja_fin": 40476232
+    },
+    {
+     "mes": "dic-2027",
+     "ingresos": 7000000,
+     "costos": 1530000,
+     "gastos": 11100922,
+     "caja_fin": 34845310
+    }
+   ]
+  },
+  "optimista": {
+   "caja_inicial": 0,
+   "aporte_capital_propio_enero": 8556160,
+   "fondo_emprender_julio": 73538010,
+   "clientes_pagando_dic": 19,
+   "meses": [
+    {
+     "mes": "ene-2027",
+     "ingresos": 0,
+     "costos": 0,
+     "gastos": 4056160,
+     "caja_fin": 4500000
+    },
+    {
+     "mes": "feb-2027",
+     "ingresos": 3000000,
+     "costos": 1090000,
+     "gastos": 1379840,
+     "caja_fin": 5030160
+    },
+    {
+     "mes": "mar-2027",
+     "ingresos": 2700000,
+     "costos": 661000,
+     "gastos": 1061864,
+     "caja_fin": 6007296
+    },
+    {
+     "mes": "abr-2027",
+     "ingresos": 4800000,
+     "costos": 1264000,
+     "gastos": 2675696,
+     "caja_fin": 6867600
+    },
+    {
+     "mes": "may-2027",
+     "ingresos": 6000000,
+     "costos": 1380000,
+     "gastos": 3037600,
+     "caja_fin": 8450000
+    },
+    {
+     "mes": "jun-2027",
+     "ingresos": 7200000,
+     "costos": 1616000,
+     "gastos": 1291584,
+     "caja_fin": 12742416
+    },
+    {
+     "mes": "jul-2027",
+     "ingresos": 8400000,
+     "costos": 1852000,
+     "gastos": 14686490,
+     "caja_fin": 78141936
+    },
+    {
+     "mes": "ago-2027",
+     "ingresos": 9600000,
+     "costos": 2088000,
+     "gastos": 11534874,
+     "caja_fin": 74119062
+    },
+    {
+     "mes": "sep-2027",
+     "ingresos": 10800000,
+     "costos": 5624000,
+     "gastos": 11308058,
+     "caja_fin": 67987004
+    },
+    {
+     "mes": "oct-2027",
+     "ingresos": 12000000,
+     "costos": 6060000,
+     "gastos": 11370042,
+     "caja_fin": 62556962
+    },
+    {
+     "mes": "nov-2027",
+     "ingresos": 13200000,
+     "costos": 6496000,
+     "gastos": 11733226,
+     "caja_fin": 57527736
+    },
+    {
+     "mes": "dic-2027",
+     "ingresos": 14400000,
+     "costos": 6932000,
+     "gastos": 11494010,
+     "caja_fin": 53501726
+    }
+   ]
+  }
+ }
+}
