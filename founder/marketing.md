@@ -95,6 +95,21 @@ Tres versiones:
 8. Con la primera mensualidad pagada (día 30) empieza la comisión.
 9. Validez: 90 días desde la fecha del paso 3. Si dos contadores refieren la misma empresa, cuenta el primero anotado.
 
+### Términos del programa de referidos (A6)
+
+14 de diciembre de 2026. Orden 14 de `ceo.md` (H4 / A6). Texto completo, en borrador para el abogado: `legal/terminos-referidos.md`. **Si algo de esta sección 3 dice distinto, mandan estos términos** (en particular, la «prioridad en los cupos» y el caso de éxito ya no se le dan al revisor fiscal de la empresa referida).
+
+- **Cuándo rige:** para los 3 pilotos no hay comisión, solo el trato simple de presentación (`junta-3.md`, `plan-contadores.md` §5.7). Rige desde que el fundador lo active por escrito, tras revisión del abogado y del contador externo, y con el ajuste del CRM de abajo.
+- **Quién puede referir:** contadores públicos con tarjeta vigente; revisores fiscales solo por empresas que **no** auditan; otros, con las mismas reglas.
+- **Nunca cobra:** el revisor fiscal de la empresa referida (principal, suplente, quien lo fue en los últimos 12 meses, o la firma que ejerce la revisoría y su equipo); socios, administradores, empleados o parientes de la empresa; el contador externo de FREISDOM; el fundador. Al revisor de la empresa referida: **nada de valor**, ni plata, ni descuentos, ni prioridad en cupos, ni caso de éxito sin aceptación escrita de la empresa.
+- **Qué cuenta como referido:** empresa nueva (sin negocio abierto ni contacto en 12 meses), presentada con su permiso anotado (Ley 1581), registrada primero en el CRM, que paga el arranque en 90 días y la primera mensualidad.
+- **Comisión:** 10 % de cada mensualidad pagada, antes de IVA, los primeros 12 meses: **60.000 al mes, máximo 720.000** a precio de lista. Sin arranque ni IVA.
+- **Cuándo se paga:** mes a mes, dentro de los 10 días hábiles (propuesta) siguientes al mes en que la empresa paga, contra cuenta de cobro o factura, con retenciones por verificar con el contador externo. Para si la empresa se va, no paga, se activa la garantía o el referidor pasa a ser su revisor.
+- **Declaración firmada del referidor, una por empresa, antes del arranque:** no es su revisor fiscal (ni lo fue en 12 meses), no es socio, administrador, empleado ni pariente, no tiene otro vínculo que le impida recibirla, dice si es el contador de la empresa y avisa si algo cambia. Si es falsa, devuelve lo recibido.
+- **Revelación a la empresa:** firmada antes del arranque, con el nombre del referidor, el monto y, si es su contador, el aviso de que revisará el borrador de ajustes.
+- **Norma:** Ley 43 de 1990 arts. 48, 49 (no aceptar comisiones que comprometan la independencia) y 50 (vínculos económicos), leídos en el texto publicado; su alcance vigente, el código de ética del Decreto 2420 de 2015 y el art. 205 del Código de Comercio: **por verificar** con el abogado.
+- **CRM (pantalla Referidores, `sql/10`):** `cobra_comision` solo con los términos aceptados (por defecto no; el contador de FREISDOM, nunca); en cada negocio, fuente Referido, referidor, permiso, `referidor_no_es_revisor` con la declaración guardada y `comision_revelada_fecha`; el trigger frena el Piloto pagado si faltan. **Falta antes de activar:** (1) un `comision_aplica` por negocio, porque hoy, si quien cobra comisión es el revisor de esa empresa, el trigger frena la venta y no solo la comisión; (2) un registro de pagos de comisión con soporte (A6 punto 5); mientras tanto, una hoja. Hasta (1), nadie se marca `cobra_comision`.
+
 ---
 
 ## 4. Plan de 30 días: febrero de 2027
@@ -135,7 +150,7 @@ Tres versiones:
 **Antes del 1 de febrero (preparación, sin contactar a nadie todavía):**
 - Lista de 60 contadores y revisores de la red propia, en una hoja: nombre, cómo lo conoce, a qué sector atiende. Primero los que atienden constructoras.
 - Kit de una página e informe de ejemplo (datos inventados, marcado «EJEMPLO»).
-- Términos del programa de referidos por escrito, revisados por `/auditoria-interna`.
+- Términos del programa de referidos por escrito (borrador listo: `legal/terminos-referidos.md`), revisados por el abogado y `/auditoria-interna`.
 - Hoja de seguimiento del embudo (sección 6).
 - Condición de `ops.md`: el software «Piloto 1» listo y probado en una obra.
 
