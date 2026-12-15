@@ -25,9 +25,9 @@ Regla: no rehacer lo que ya existe (firma, consecutivo, huella del acta, bandeja
 
 | # | Módulo / brecha | Prueba de «listo» (resumen) | Estado |
 |---|---|---|---|
-| 0 | Seguridad de ingreso: hoy `/legalizaciones` deja entrar como cualquier usuario sin contraseña, y las pantallas no revisan el rol | Nadie entra sin contraseña; quien cuenta no abre por dirección las pantallas de supervisor (faltantes, informe, activos fijos) | En construcción |
-| 1 | Conteo ciego y sin señal (`app/moviles/[id]/inventario`) | Ver informes `bucle/vuelta-1-*` | 3 intentos: pasa salvo pantallas por dirección → se cierra con la vuelta 0 |
-| 2 | Importador con cuadre libro-balance por cuenta (`app/moviles/importar/contable`) | Diferencia sembrada de 150.000 aparece aparte, por cuenta; archivo con 5 errores muestra los 5 | Pendiente |
+| 0 | Seguridad de ingreso: hoy `/legalizaciones` deja entrar como cualquier usuario sin contraseña, y las pantallas no revisan el rol | Nadie entra sin contraseña; quien cuenta no abre por dirección las pantallas de supervisor (faltantes, informe, activos fijos) | **Cerrada** (intento 3, 38e7108). Pendientes fechados en `freisdom-copia/docs/plan-auth.md` |
+| 1 | Conteo ciego y sin señal (`app/moviles/[id]/inventario`) | Ver informes `bucle/vuelta-1-*` | **Cerrada** con la vuelta 0 (la guardia de rol cerró lo que faltaba; conteo sin señal 51/51 reverificado) |
+| 2 | Importador con cuadre libro-balance por cuenta (`app/moviles/importar/contable`) | Diferencia sembrada de 150.000 aparece aparte, por cuenta; archivo con 5 errores muestra los 5 | En construcción |
 | 3 | Conciliación sobre la lista de faltantes (valor neto, no costo × cantidad total) | Ver Función 2 de `plan-producto.md` | Pendiente |
 | 4 | Informe de 6 puntos (`app/moviles/informe`) | El informe de ejemplo sale igual desde la app | Pendiente |
 | 5 | Ubicación (C8) y movimientos después del corte (C1) | Ver `plan-producto.md` | Pendiente |
@@ -39,3 +39,6 @@ Regla: no rehacer lo que ya existe (firma, consecutivo, huella del acta, bandeja
 | 14 dic 2026 | 1 | 1 | 5f1e8d0 · FALLA en los 3 (sin señal, ciego, anon, C4, trazabilidad) |
 | 15 dic 2026 | 1 | 2 | f315f8e + 3a8430c · contable y seguridad PASAN con arreglos; verificador FALLA (Kardex) |
 | 15 dic 2026 | 1 | 3 | 1b07d0d · seguridad PASA, contable PASA; verificador FALLA: /moviles/faltantes, /moviles/informe y /activos-fijos muestran o reciben la cantidad del libro por URL directa (no revisan el rol). **Bucle detenido: decide el fundador.** |
+| 15 dic 2026 | 0 | 1 | 78d4775 · verificador FALLA (7 pantallas viejas aceptan id sin token); seguridad FALLA (auditoría expone hashes, anon cambia claves) |
+| 15 dic 2026 | 0 | 2 | 52823cf · ambos FALLAN: cuenta gratis se pone de dueño de otra empresa (empresas sin RLS); redirect abierto |
+| 15 dic 2026 | 0 | 3 | 38e7108 · verificador PASA, seguridad PASA (R1, R2 bajos). **Vuelta 0 y vuelta 1 cerradas.** Antes de producción: correr sql/63→69 en orden, todos los sub-usuarios vuelven a entrar, revisar empresa_id huérfanos (consulta en vuelta-0-verificacion-3.md) |
