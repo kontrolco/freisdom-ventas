@@ -484,7 +484,7 @@ function bloqueos(){
 function renderRevisar(){
   var r=calc();
   $('#h-revisar').textContent=S.acta?('Acta '+S.acta.num):'Revisar';
-  $('#rev-sub').textContent=S.acta?('Cerrada el '+S.acta.en+'. Ya no cambia.'):'Aquí sí se ve el libro. Lo revisa el supervisor o el contador.';
+  $('#rev-sub').textContent=S.acta?('Cerrada el '+S.acta.en+' · ya no cambia'):'Aquí sí se ve el libro. Lo revisa el supervisor o el contador.';
   $('#tres').innerHTML=
     '<div class="grande g-ok"><div class="n">'+r.cuadra+'</div><div class="t">Cuadran</div><div class="v">'+cop(r.cuadraV)+'</div></div>'+
     '<div class="grande g-mal"><div class="n">'+r.falta+'</div><div class="t">Faltan</div><div class="v">'+cop(r.faltaV)+'</div></div>'+
