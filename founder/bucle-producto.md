@@ -20,13 +20,18 @@ Desde el 14 dic 2026. Código: repositorio privado `kontrolco/freisdom`, carpeta
 5. Si algo FALLA, vuelve al paso 1 con el informe. Máximo 3 intentos por vuelta; si no pasa, se le avisa al fundador.
 6. **El fundador mira** el enlace de prueba y aprueba. Solo él decide pasar a `main` y a freisdom.com.
 
-## Vueltas
-| # | Brecha | Prueba de «listo» (resumen) | Estado |
+## Vueltas (orden nuevo, 15 dic 2026, tras revisar módulo por módulo: `paso-0/modulos-freisdom.md`)
+Regla: no rehacer lo que ya existe (firma, consecutivo, huella del acta, bandeja del supervisor, QR/RFID, fotos, auditoría, validaciones del importador).
+
+| # | Módulo / brecha | Prueba de «listo» (resumen) | Estado |
 |---|---|---|---|
-| 1 | Conteo ciego y sin señal en el inventario de muebles (`app/moviles/[id]/inventario`) | Nunca muestra la cantidad del libro; modo avión, 50 conteos, cerrar y abrir, reconectar: llegan 50 sin duplicados; estados C4; «no está en el libro» | En construcción (local, sin subir) |
-| 2 | Cuadre libro-balance por cuenta (`app/moviles/importar/contable`) | Diferencia sembrada de 150.000 aparece aparte, por cuenta; archivo con 5 errores muestra los 5 | Pendiente |
-| 3 | Informe de 6 puntos con C1–C8 (`app/moviles/informe`) | El informe de ejemplo (`plantillas/informe-ejemplo.xlsx`) sale igual desde la app | Pendiente |
-| 4 | Cerrar ubicación (C8), reconteo por otra pareja, movimientos posteriores al corte (C1) | Ver Función 2 de `plan-producto.md` | Pendiente |
+| 0 | Seguridad de ingreso: hoy `/legalizaciones` deja entrar como cualquier usuario sin contraseña, y las pantallas no revisan el rol | Nadie entra sin contraseña; quien cuenta no abre por dirección las pantallas de supervisor (faltantes, informe, activos fijos) | En construcción |
+| 1 | Conteo ciego y sin señal (`app/moviles/[id]/inventario`) | Ver informes `bucle/vuelta-1-*` | 3 intentos: pasa salvo pantallas por dirección → se cierra con la vuelta 0 |
+| 2 | Importador con cuadre libro-balance por cuenta (`app/moviles/importar/contable`) | Diferencia sembrada de 150.000 aparece aparte, por cuenta; archivo con 5 errores muestra los 5 | Pendiente |
+| 3 | Conciliación sobre la lista de faltantes (valor neto, no costo × cantidad total) | Ver Función 2 de `plan-producto.md` | Pendiente |
+| 4 | Informe de 6 puntos (`app/moviles/informe`) | El informe de ejemplo sale igual desde la app | Pendiente |
+| 5 | Ubicación (C8) y movimientos después del corte (C1) | Ver `plan-producto.md` | Pendiente |
+| 6 | Bodega de materiales (WMS): decidir si entra al piloto | Decisión del fundador | Pendiente |
 
 ## Registro
 | Fecha | Vuelta | Intento | Resultado |
