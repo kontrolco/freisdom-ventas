@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FREISDOM · Cuadre en 15 · Demo</title>
+<style>
+  :root{
+    --morado:#6C2BD9; --morado-osc:#5320B0; --morado-claro:#F1EAFD;
+    --azul:#1E40AF; --azul-claro:#E8EEFB;
+    --tinta:#1A1626; --tinta-2:#4A4458; --fondo:#FAF9FC; --linea:#E2DDEA;
+    --ok:#166534; --ok-f:#DCFCE7; --mal:#B91C1C; --mal-f:#FEE2E2; --ojo:#92400E; --ojo-f:#FEF3C7; --gris-f:#EEECF2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:Inter,"Segoe UI",Roboto,system-ui,-apple-system,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.45;font-size:16px;padding-bottom:52px}
+  button,input,select{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .env{max-width:640px;margin:0 auto;padding:0 16px}
+  .oculto{display:none !important}
+
+  /* Barra superior */
+  header{background:var(--morado);color:#fff}
+  header .env{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;padding-bottom:10px}
+  .marca b{font-size:1.1rem;letter-spacing:.04em;display:block}
+  .marca small{font-size:.78rem;opacity:.95}
+  .senal{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .senal input{appearance:none;-webkit-appearance:none;width:36px;height:22px;border-radius:999px;background:rgba(255,255,255,.35);position:relative;margin:0;cursor:pointer;flex:0 0 auto}
+  .senal input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+  .senal input:checked{background:#F87171}
+  .senal input:checked::after{left:17px}
+  .estado-red{display:block;text-align:center;font-size:.85rem;font-weight:700;padding:6px 12px}
+  .estado-red.ok{background:var(--ok-f);color:var(--ok)}
+  .estado-red.off{background:var(--mal-f);color:var(--mal)}
+  .estado-red.env2{background:var(--ojo-f);color:var(--ojo)}
+
+  /* Pasos */
+  nav{background:#fff;border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:20}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr)}
+  .paso{background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px;font-weight:700;color:var(--tinta-2);cursor:pointer;min-height:52px;font-size:1rem}
+  .paso[aria-current="step"]{color:var(--morado);border-bottom-color:var(--morado)}
+
+  main{padding:20px 0 24px}
+  h1{font-size:1.4rem;margin:0 0 14px;line-height:1.2}
+  h2{font-size:1.05rem;margin:24px 0 10px}
+  p{margin:0 0 10px}
+  .sub{color:var(--tinta-2);font-size:.92rem}
+  .tarjeta{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;border-radius:14px;border:2px solid transparent;padding:14px;font-weight:700;font-size:1.05rem;cursor:pointer;min-height:56px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .prim{background:var(--morado);color:#fff}
+  .prim:not([disabled]):hover{background:var(--morado-osc)}
+  .sec{background:#fff;color:var(--morado);border-color:var(--morado)}
+  .enlace{background:none;border:0;color:var(--azul);text-decoration:underline;cursor:pointer;padding:10px 4px;font-size:.92rem;min-height:44px}
+
+  /* Contar */
+  .buscar{display:flex;gap:8px}
+  .buscar input{flex:1;min-width:0;min-height:60px;font-size:1.15rem;border:2px solid #BDB6CA;border-radius:14px;padding:10px 16px;background:#fff}
+  .buscar input:focus{border-color:var(--morado);outline:none;box-shadow:0 0 0 3px var(--morado-claro)}
+  .buscar .btn{width:auto;padding:0 16px;flex:0 0 auto}
+  .progreso{display:flex;align-items:center;gap:10px;margin:14px 0 6px;font-size:.92rem;color:var(--tinta-2)}
+  .barra{flex:1;height:8px;background:var(--gris-f);border-radius:999px;overflow:hidden}
+  .barra i{display:block;height:100%;background:var(--morado);width:0;transition:width .25s}
+  .resultados{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  .resultados button{width:100%;text-align:left;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+  .resultados button:hover{border-color:var(--morado)}
+  .resultados .d{font-weight:600}
+  .resultados .c{font-size:.82rem;color:var(--tinta-2)}
+  .marca-ok{font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .m-env{background:var(--ok-f);color:var(--ok)}
+  .m-tel{background:var(--ojo-f);color:var(--ojo)}
+  .item-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .item-cab .c{font-size:.85rem;color:var(--tinta-2);font-weight:600}
+  .item-cab .d{font-size:1.2rem;font-weight:700;line-height:1.25}
+  .cantidad label{display:block;font-weight:700;margin:16px 0 6px}
+  .cantidad input{width:100%;min-height:68px;font-size:2rem;text-align:center;font-weight:700;border:2px solid #BDB6CA;border-radius:14px;background:#fff}
+  .cantidad input:focus{border-color:var(--morado);outline:none;box-shadow:0 0 0 3px var(--morado-claro)}
+  .estados{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .estados .btn{min-height:60px}
+  .e-ok{background:var(--ok);color:#fff}
+  .e-dan,.e-obs,.e-sin{background:#fff;color:var(--ojo);border-color:#D9A35B}
+  .e-fal{background:#fff;color:var(--mal);border-color:var(--mal);grid-column:1/-1}
+  .error{color:var(--mal);font-weight:600;font-size:.92rem;min-height:1.3em;margin-top:8px}
+  .peq-acc{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-top:8px}
+
+  /* Revisar */
+  .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .grande{border-radius:14px;padding:14px 8px;text-align:center}
+  .grande .n{font-size:2.1rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .grande .t{font-weight:700;font-size:.95rem}
+  .grande .v{font-size:.78rem;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .g-ok{background:var(--ok-f);color:var(--ok)}
+  .g-mal{background:var(--mal-f);color:var(--mal)}
+  .g-azul{background:var(--azul-claro);color:var(--azul)}
+  .neto{text-align:center;margin:12px 0 0;font-size:1rem}
+  .neto b{font-size:1.15rem}
+  .cuentas{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--linea);border-radius:14px}
+  .cuentas li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--linea)}
+  .cuentas li:first-child{border-top:0}
+  .cuentas .nom{font-weight:600}
+  .cuentas .det{font-size:.8rem;color:var(--tinta-2)}
+  .cuentas li>div:first-child{min-width:0}
+  .cuentas .det.num{white-space:normal}
+  .cuentas .dif{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .aviso{border-radius:12px;padding:12px 14px;margin:16px 0 10px;font-weight:600}
+  .aviso.ojo{background:var(--ojo-f);color:var(--ojo)}
+  .aviso.bien{background:var(--ok-f);color:var(--ok)}
+  details{background:#fff;border:1px solid var(--linea);border-radius:14px;margin-top:12px}
+  summary{cursor:pointer;padding:14px;font-weight:700;min-height:52px;list-style-position:inside}
+  .detalle{display:grid;gap:8px;padding:0 12px 12px}
+  .fila{border:1px solid var(--linea);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px}
+  .fila>div:first-child{min-width:0}
+  .fila .d{font-weight:600}
+  .fila .c{font-size:.82rem;color:var(--tinta-2)}
+  .fila .r{text-align:right;font-size:.85rem;white-space:nowrap}
+  .chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .c-ok{background:var(--ok-f);color:var(--ok)} .c-mal{background:var(--mal-f);color:var(--mal)}
+  .c-ojo{background:var(--ojo-f);color:var(--ojo)} .c-azul{background:var(--azul-claro);color:var(--azul)} .c-gris{background:var(--gris-f);color:var(--tinta-2)}
+  .acc{display:grid;gap:10px;margin-top:16px}
+
+  /* Informe */
+  .puntos{display:grid;gap:10px}
+  .punto{display:flex;gap:12px;align-items:flex-start}
+  .punto .nn{flex:0 0 32px;height:32px;border-radius:50%;background:var(--morado);color:#fff;display:grid;place-items:center;font-weight:700}
+  .punto h3{margin:0 0 4px;font-size:1rem}
+  .punto p{margin:0;color:var(--tinta-2);font-size:.92rem}
+
+  dialog{border:0;border-radius:16px;padding:0;max-width:420px;width:calc(100% - 24px)}
+  dialog::backdrop{background:rgba(26,22,38,.55)}
+  dialog form{padding:18px}
+  .campo{margin-top:12px}
+  .campo label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+  .campo input{width:100%;min-height:50px;border:2px solid #BDB6CA;border-radius:12px;padding:8px 12px;background:#fff}
+
+  .banner{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(26,22,38,.92);color:#fff;font-size:.82rem;text-align:center;padding:8px 12px}
+  .toast{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:12px;font-size:.92rem;z-index:60;max-width:calc(100% - 24px)}
+  .solo-print{display:none}
+
+  @media(min-width:900px){
+    .env{max-width:760px}
+    .estados{grid-template-columns:repeat(4,1fr)}
+    .e-fal{grid-column:auto}
+    .estados .btn:nth-child(5){grid-column:1/-1}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    header,nav,.banner,.toast,.no-print,[data-panel]:not(#p-revisar){display:none !important}
+    #p-revisar{display:block !important}
+    details{border:0} details>summary{display:none} details .detalle{display:grid !important;padding:0}
+    .solo-print{display:block !important}
+    .firmas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+    .firmas div{border-top:1px solid #000;padding-top:6px;font-size:10pt}
+    .fila{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="env">
+    <div class="marca"><b>FREISDOM</b><small>Constructora Demo SAS (ficticia) · Torre Ejemplo</small></div>
+    <label class="senal"><input type="checkbox" id="sw" role="switch"> Sin señal</label>
+  </div>
+</header>
+<div id="red" class="estado-red ok" role="status" aria-live="polite">Sincronizado</div>
+<nav aria-label="Pasos">
+  <div class="env pasos">
+    <button class="paso" data-ir="contar">1 Contar</button>
+    <button class="paso" data-ir="revisar">2 Revisar</button>
+    <button class="paso" data-ir="informe">3 Informe</button>
+  </div>
+</nav>
+
+<main class="env" id="contenido">
+
+<!-- 1 CONTAR -->
+<section id="p-contar" data-panel="contar" aria-labelledby="h-contar">
+  <div id="vista-buscar">
+    <h1 id="h-contar">¿Qué estás contando?</h1>
+    <div class="buscar">
+      <label class="sr" for="q">Busca o escanea el código</label>
+      <input id="q" type="search" placeholder="Código o nombre" autocomplete="off">
+      <button type="button" class="btn sec" id="btn-scan" aria-label="Escanear código (simulado)">Escanear</button>
+    </div>
+    <div class="progreso"><span id="prog-t">0 de 25 contados</span><div class="barra" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="prog"><i></i></div></div>
+    <p id="cerrado" class="aviso bien oculto">El acta ya se cerró. Para volver a contar, reinicia la demo.</p>
+    <ul class="resultados" id="res" aria-label="Ítems"></ul>
+    <div class="peq-acc">
+      <button type="button" class="enlace" id="btn-sob">No está en el libro</button>
+      <button type="button" class="enlace" id="btn-ej">Contar todo con datos de ejemplo</button>
+    </div>
+  </div>
+
+  <div id="vista-item" class="oculto">
+    <div class="tarjeta">
+      <div class="item-cab"><div><div class="c" id="it-cod"></div><div class="d" id="it-desc" tabindex="-1"></div><div class="c" id="it-ubi"></div></div></div>
+      <div class="cantidad"><label for="cant">¿Cuántos hay?</label><input id="cant" type="number" inputmode="numeric" min="0" step="1" aria-describedby="err"></div>
+      <p style="font-weight:700;margin:16px 0 6px" id="lbl-estado">¿Cómo está?</p>
+      <div class="estados" role="group" aria-labelledby="lbl-estado">
+        <button type="button" class="btn e-ok" data-e="ok">Bueno</button>
+        <button type="button" class="btn e-dan" data-e="dañado">Dañado</button>
+        <button type="button" class="btn e-obs" data-e="obsoleto">Obsoleto</button>
+        <button type="button" class="btn e-sin" data-e="sin_uso">Sin uso</button>
+        <button type="button" class="btn e-fal" data-e="faltante">No lo encontré (faltante)</button>
+      </div>
+      <div class="error" id="err" role="alert"></div>
+    </div>
+    <button type="button" class="enlace" id="btn-volver">← Volver</button>
+  </div>
+</section>
+
+<!-- 2 REVISAR -->
+<section id="p-revisar" data-panel="revisar" aria-labelledby="h-revisar">
+  <div class="solo-print"><strong>FREISDOM · Demo con datos ficticios. No es el sistema en producción.</strong><br>Constructora Demo SAS (ficticia) · Obra Torre Ejemplo · Corte 15 dic 2026</div>
+  <h1 id="h-revisar" tabindex="-1">Revisar</h1>
+  <p class="sub" id="rev-sub">Aquí sí se ve el libro. Lo revisa el supervisor o el contador.</p>
+  <div class="tres" id="tres"></div>
+  <p class="neto" id="neto"></p>
+
+  <h2>Por cuenta</h2>
+  <ul class="cuentas" id="cuentas"></ul>
+
+  <div id="bloqueo" class="aviso ojo" role="status"></div>
+  <div class="acc no-print">
+    <button type="button" class="btn prim" id="btn-cerrar">Cerrar acta</button>
+    <button type="button" class="btn sec" id="btn-print">Imprimir acta</button>
+  </div>
+
+  <details id="det">
+    <summary>Ver detalle por ítem</summary>
+    <div class="detalle" id="detalle"></div>
+  </details>
+  <div class="firmas solo-print"><div>Quien contó</div><div>Supervisor</div><div>Contador</div></div>
+</section>
+
+<!-- 3 INFORME -->
+<section id="p-informe" data-panel="informe" aria-labelledby="h-informe">
+  <h1 id="h-informe">Informe del día 15 <span class="chip c-ojo" style="vertical-align:middle">En piloto</span></h1>
+  <p class="sub" id="inf-sub"></p>
+  <div class="puntos" id="puntos"></div>
+</section>
+
+<div style="text-align:center;margin-top:24px"><button type="button" class="enlace" id="btn-reset">Reiniciar demo</button></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <form method="dialog" id="f-sob" novalidate>
+    <h2 id="dlg-t" style="margin-top:0">No está en el libro</h2>
+    <div class="campo"><label for="s-desc">¿Qué es?</label><input id="s-desc" autocomplete="off"></div>
+    <div class="campo"><label for="s-ubi">¿Dónde está?</label><input id="s-ubi" autocomplete="off"></div>
+    <div class="campo"><label for="s-cant">¿Cuántos?</label><input id="s-cant" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+    <div class="error" id="s-err" role="alert"></div>
+    <div class="acc" style="margin-top:8px">
+      <button type="submit" class="btn prim">Guardar</button>
+      <button type="button" class="btn sec" id="s-no">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="banner" role="note">Demo con datos ficticios. No es el sistema en producción.</div>
+<div id="toast" class="toast oculto" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+// ---------- Datos de ejemplo (todos ficticios) ----------
+var CUENTAS={'1524':'Maquinaria y equipo','1528':'Equipo de computación','1435':'Inventario de materiales'};
+// código, descripción, ubicación, cuenta, cantidad del libro, costo unitario, conteo de ejemplo, estado de ejemplo
+var FILAS=[
+ ['HE-001','Taladro percutor 1/2"','Almacén de obra','1524',4,450000,4,'ok'],
+ ['HE-002','Pulidora angular 4 1/2"','Piso 3','1524',3,380000,2,'ok'],
+ ['HE-003','Rotomartillo','Almacén de obra','1524',2,1850000,2,'ok'],
+ ['HE-004','Mezcladora de concreto','Patio','1524',1,6500000,1,'ok'],
+ ['HE-005','Vibrador de concreto','Patio','1524',2,2300000,2,'dañado'],
+ ['HE-006','Planta eléctrica 7 kVA','Patio','1524',1,5200000,1,'sin_uso'],
+ ['HE-007','Cortadora de ladrillo','Piso 2','1524',1,2900000,0,'faltante'],
+ ['HE-008','Andamio certificado (sección)','Fachada norte','1524',40,320000,44,'ok'],
+ ['HE-009','Estación total','Oficina de obra','1524',1,18500000,1,'ok'],
+ ['HE-010','Nivel láser','Oficina de obra','1524',2,1400000,2,'ok'],
+ ['HE-011','Compresor de aire 50 L','Almacén de obra','1524',1,1650000,1,'obsoleto'],
+ ['HE-012','Carretilla buggy','Patio','1524',8,290000,8,'ok'],
+ ['HE-013','Pluma grúa 500 kg','Cubierta','1524',1,9800000,1,'ok'],
+ ['HE-014','Formaleta metálica (juego)','Piso 4','1524',12,750000,12,'ok'],
+ ['TI-001','Portátil del residente','Oficina de obra','1528',2,3200000,2,'ok'],
+ ['TI-002','Impresora multifuncional','Oficina de obra','1528',1,1100000,1,'dañado'],
+ ['TI-003','Tableta para conteo','Almacén de obra','1528',3,950000,3,'ok'],
+ ['TI-004','Cámara de seguridad','Portería','1528',6,420000,5,'ok'],
+ ['TI-005','Radio de comunicación','Portería','1528',6,380000,6,'ok'],
+ ['MA-001','Cemento gris (bulto 50 kg)','Bodega de materiales','1435',120,32000,112,'ok'],
+ ['MA-002','Varilla corrugada 1/2" (6 m)','Patio','1435',300,28500,300,'ok'],
+ ['MA-003','Tubo PVC sanitario 4"','Bodega de materiales','1435',45,96000,45,'ok'],
+ ['MA-004','Cable eléctrico 12 (rollo 100 m)','Bodega de materiales','1435',18,265000,16,'ok'],
+ ['MA-005','Bloque de concreto 15 cm','Patio','1435',2000,2900,2000,'ok'],
+ ['MA-006','Malla electrosoldada (panel)','Patio','1435',25,210000,25,'ok']
+];
+var ITEMS=FILAS.map(function(f){return {cod:f[0],desc:f[1],ubi:f[2],cta:f[3],libro:f[4],costo:f[5],ejC:f[6],ejE:f[7]};});
+var SOB_EJ={desc:'Pulidora angular 7" sin placa',ubi:'Piso 3',cantidad:1,cta:'1524',costo:520000};
+var ESTADOS={ok:'Bueno','dañado':'Dañado',obsoleto:'Obsoleto',sin_uso:'Sin uso',faltante:'Faltante'};
+
+// ---------- Estado: este navegador hace de teléfono y de servidor ----------
+var LS='freisdom-demo-v2',S,mem=null;
+function inicial(){return {sinSenal:false,cola:[],srv:{conteos:{},sob:{}},acta:null,paso:'contar',registro:[]};}
+function cargar(){try{var t=localStorage.getItem(LS);return t?JSON.parse(t):null;}catch(e){return mem;}}
+function guardar(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){mem=JSON.parse(JSON.stringify(S));}}
+S=cargar()||inicial(); if(!S.srv) S=inicial();
+
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var fmt=new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0});
+function cop(n){return fmt.format(Math.round(n));}
+function copS(n){return n>0?'+'+cop(n):cop(n);}
+function ent(n){return new Intl.NumberFormat('es-CO').format(n);}
+function ahora(){return new Date().toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'});}
+function nuevoId(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():'id-'+Date.now().toString(36)+Math.random().toString(36).slice(2);}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.remove('oculto');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.add('oculto');},2400);}
+
+// ---------- Pasos ----------
+function ir(p,foco){
+  S.paso=p;guardar();
+  document.querySelectorAll('[data-panel]').forEach(function(x){x.classList.toggle('oculto',x.dataset.panel!==p);});
+  document.querySelectorAll('.paso').forEach(function(b){if(b.dataset.ir===p)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  if(p!=='contar') cerrarItem(false);
+  render();window.scrollTo(0,0);
+  if(foco){var h=$('#p-'+p+' h1');if(h){h.setAttribute('tabindex','-1');h.focus();}}
+}
+document.querySelectorAll('.paso').forEach(function(b){b.addEventListener('click',function(){ir(b.dataset.ir,true);});});
+
+// ---------- Cola sin señal ----------
+var enviando=false;
+function encolar(r){
+  if(r.tipo==='conteo') S.cola=S.cola.filter(function(c){return !(c.tipo==='conteo'&&c.cod===r.cod);}); // un pendiente por ítem
+  S.cola.push(r);guardar();render();enviar();
+}
+function aplicar(c){ // idempotente por id: el mismo conteo dos veces deja uno
+  if(c.tipo==='conteo'){var p=S.srv.conteos[c.cod];if(p&&p.id===c.id)return;S.srv.conteos[c.cod]=c;}
+  else {if(S.srv.sob[c.id])return;S.srv.sob[c.id]=c;}
+  S.registro.push({id:c.id,sinSenal:!!c.sinSenal,llego:ahora()});
+}
+function esperar(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function enviar(){
+  if(enviando)return;enviando=true;render();
+  try{while(!S.sinSenal&&S.cola.length){await esperar(500);if(S.sinSenal)break;aplicar(S.cola[0]);S.cola.shift();guardar();render();}}
+  finally{enviando=false;render();}
+}
+function renderRed(){
+  var n=S.cola.length,el=$('#red');
+  el.className='estado-red '+(S.sinSenal?'off':(n?'env2':'ok'));
+  el.textContent=S.sinSenal?('Sin señal: '+n+' pendiente'+(n===1?'':'s')):(n?('Enviando… '+n+' pendiente'+(n===1?'':'s')):'Sincronizado');
+  $('#sw').checked=S.sinSenal;
+}
+$('#sw').addEventListener('change',function(e){
+  S.sinSenal=e.target.checked;guardar();render();
+  if(S.sinSenal)toast('Sin señal: lo que cuentes queda guardado en el teléfono.');else{toast('Volvió la señal. Enviando…');enviar();}
+});
+
+// ---------- Contar ----------
+function visto(cod){
+  for(var i=S.cola.length-1;i>=0;i--){if(S.cola[i].tipo==='conteo'&&S.cola[i].cod===cod)return {c:S.cola[i],pend:true};}
+  return S.srv.conteos[cod]?{c:S.srv.conteos[cod],pend:false}:null;
+}
+function nContados(){return ITEMS.filter(function(i){return visto(i.cod);}).length;}
+var actual=null;
+function renderContar(){
+  var n=nContados();
+  $('#prog-t').textContent=n+' de '+ITEMS.length+' contados';
+  $('#prog').setAttribute('aria-valuenow',n);$('#prog i').style.width=(n/ITEMS.length*100)+'%';
+  $('#cerrado').classList.toggle('oculto',!S.acta);
+  ['#q','#btn-scan','#btn-sob','#btn-ej'].forEach(function(s){$(s).disabled=!!S.acta;});
+  if(!S.acta&&n===ITEMS.length)$('#btn-ej').disabled=true;
+  var q=$('#q').value.toLowerCase().trim();
+  var lista=ITEMS.filter(function(i){return !q||(i.cod+' '+i.desc+' '+i.ubi).toLowerCase().indexOf(q)>=0;});
+  if(!q) lista=lista.filter(function(i){return !visto(i.cod);}).slice(0,5);
+  var html=lista.map(function(i){
+    var v=visto(i.cod);
+    return '<li><button type="button" data-cod="'+i.cod+'"'+(S.acta?' disabled':'')+'><span><span class="d">'+esc(i.desc)+'</span><br><span class="c">'+esc(i.cod)+' · '+esc(i.ubi)+'</span></span>'+
+      (v?(v.pend?'<span class="marca-ok m-tel">En el teléfono</span>':'<span class="marca-ok m-env">Contado</span>'):'')+'</button></li>';
+  }).join('');
+  $('#res').innerHTML=html||(q?'<li class="sub">No hay nada con «'+esc(q)+'». ¿Lo encontraste y no está? Usa «No está en el libro».</li>':'<li class="sub">Ya contaste todo. Sigue en «2 Revisar».</li>');
+  var sob=todosSob();
+  if(!q&&sob.length) $('#res').insertAdjacentHTML('beforeend','<li class="sub">'+sob.length+' encontrado'+(sob.length===1?'':'s')+' fuera del libro.</li>');
+}
+function abrirItem(cod){
+  if(S.acta)return;
+  var it=ITEMS.find(function(i){return i.cod===cod;});if(!it)return;actual=it;
+  var v=visto(cod);
+  $('#it-cod').textContent=it.cod;$('#it-desc').textContent=it.desc;$('#it-ubi').textContent=it.ubi;
+  $('#cant').value=v?v.c.cantidad:'';$('#err').textContent='';
+  $('#vista-buscar').classList.add('oculto');$('#vista-item').classList.remove('oculto');
+  window.scrollTo(0,0);$('#cant').focus();
+}
+function cerrarItem(foco){
+  actual=null;$('#vista-item').classList.add('oculto');$('#vista-buscar').classList.remove('oculto');
+  if(foco){$('#q').value='';renderContar();$('#q').focus();}
+}
+$('#res').addEventListener('click',function(e){var b=e.target.closest('button[data-cod]');if(b)abrirItem(b.dataset.cod);});
+$('#q').addEventListener('input',renderContar);
+$('#q').addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;var q=$('#q').value.trim().toUpperCase();
+  var exact=ITEMS.find(function(i){return i.cod===q;});
+  if(exact){abrirItem(exact.cod);return;}
+  var b=$('#res button[data-cod]');if(b)abrirItem(b.dataset.cod);
+});
+$('#btn-scan').addEventListener('click',function(){ // simulado: "lee" la etiqueta del siguiente ítem sin contar
+  var it=ITEMS.find(function(i){return !visto(i.cod);});
+  if(!it){toast('Ya contaste todo.');return;}
+  toast('Etiqueta leída: '+it.cod+' (simulado)');abrirItem(it.cod);
+});
+$('#btn-volver').addEventListener('click',function(){cerrarItem(true);});
+document.querySelector('.estados').addEventListener('click',function(e){
+  var b=e.target.closest('[data-e]');if(!b||!actual)return;
+  var est=b.dataset.e,t=$('#cant').value.trim();
+  if(est==='faltante')t='0';
+  if(t===''){$('#err').textContent='Escribe cuántos hay.';$('#cant').focus();return;}
+  if(!/^\d+$/.test(t)){$('#err').textContent='Escribe un número entero.';$('#cant').focus();return;}
+  if(Number(t)===0&&est!=='faltante'){$('#err').textContent='Si no hay ninguno, toca «No lo encontré».';return;}
+  var cod=actual.cod;
+  encolar({tipo:'conteo',id:nuevoId(),cod:cod,cantidad:Number(t),estado:est,en:ahora(),sinSenal:S.sinSenal});
+  toast(cod+' guardado'+(S.sinSenal?' en el teléfono.':'.'));
+  cerrarItem(true);
+});
+$('#btn-ej').addEventListener('click',function(){
+  ITEMS.forEach(function(i){
+    if(visto(i.cod))return;
+    S.cola.push({tipo:'conteo',id:nuevoId(),cod:i.cod,cantidad:i.ejC,estado:i.ejE,en:ahora(),sinSenal:S.sinSenal});
+  });
+  if(!todosSob().length)S.cola.push({tipo:'sobrante',id:nuevoId(),desc:SOB_EJ.desc,ubi:SOB_EJ.ubi,cantidad:SOB_EJ.cantidad,cta:SOB_EJ.cta,costo:SOB_EJ.costo,en:ahora(),sinSenal:S.sinSenal});
+  guardar();render();enviar();toast('Conteo de ejemplo listo.');
+});
+function todosSob(){
+  var o=Object.keys(S.srv.sob).map(function(k){return S.srv.sob[k];});
+  S.cola.forEach(function(c){if(c.tipo==='sobrante')o.push(c);});return o;
+}
+var dlg=$('#dlg');
+$('#btn-sob').addEventListener('click',function(){$('#f-sob').reset();$('#s-err').textContent='';dlg.showModal();$('#s-desc').focus();});
+$('#s-no').addEventListener('click',function(){dlg.close();});
+$('#f-sob').addEventListener('submit',function(e){
+  var d=$('#s-desc').value.trim(),u=$('#s-ubi').value.trim(),c=$('#s-cant').value.trim();
+  var err=!d?'Escribe qué es.':!u?'Escribe dónde está.':(!/^\d+$/.test(c)||+c<1)?'La cantidad debe ser 1 o más.':'';
+  if(err){e.preventDefault();$('#s-err').textContent=err;return;}
+  encolar({tipo:'sobrante',id:nuevoId(),desc:d,ubi:u,cantidad:+c,cta:'1524',costo:0,en:ahora(),sinSenal:S.sinSenal});
+  toast('Guardado como «no está en el libro».');
+});
+
+// ---------- Revisar ----------
+function clasif(it,c){
+  if(!c)return ['sin','Sin contar','c-gris'];
+  var d=c.cantidad-it.libro;
+  if(c.estado==='faltante'||c.cantidad===0)return ['falta','Faltante total','c-mal'];
+  if(d<0)return ['falta','Faltante parcial','c-mal'];
+  if(d>0)return ['sobra','Sobrante','c-azul'];
+  if(c.estado==='obsoleto')return ['cuadra','Obsoleto','c-ojo'];
+  if(c.estado==='sin_uso')return ['cuadra','Sin uso','c-ojo'];
+  if(c.estado==='dañado')return ['cuadra','Dañado','c-ojo'];
+  return ['cuadra','OK','c-ok'];
+}
+function calc(){
+  var f=ITEMS.map(function(it){var c=S.srv.conteos[it.cod]||null,k=clasif(it,c);return {it:it,c:c,k:k,dif:c?(c.cantidad-it.libro)*it.costo:0};});
+  var sob=Object.keys(S.srv.sob).map(function(k){return S.srv.sob[k];});
+  var r={f:f,sob:sob,cuadra:0,cuadraV:0,falta:0,faltaV:0,sobra:sob.length,sobraV:0,mal:0,libro:0,fis:0};
+  f.forEach(function(x){
+    r.libro+=x.it.libro*x.it.costo; if(x.c) r.fis+=x.c.cantidad*x.it.costo;
+    if(x.k[0]==='cuadra'){r.cuadra++;r.cuadraV+=x.it.libro*x.it.costo;}
+    if(x.k[0]==='falta'){r.falta++;r.faltaV+=x.dif;}
+    if(x.k[0]==='sobra'){r.sobra++;r.sobraV+=x.dif;}
+    if(x.c&&['dañado','obsoleto','sin_uso'].indexOf(x.c.estado)>=0)r.mal++;
+  });
+  sob.forEach(function(s){r.sobraV+=s.cantidad*(s.costo||0);r.fis+=s.cantidad*(s.costo||0);});
+  r.cuentas=Object.keys(CUENTAS).map(function(cta){
+    var L=0,F=0;f.forEach(function(x){if(x.it.cta===cta){L+=x.it.libro*x.it.costo;if(x.c)F+=x.c.cantidad*x.it.costo;}});
+    sob.forEach(function(s){if(s.cta===cta)F+=s.cantidad*(s.costo||0);});
+    return {cta:cta,nom:CUENTAS[cta],L:L,F:F,d:F-L};
+  });
+  r.neto=r.fis-r.libro;
+  return r;
+}
+function bloqueos(){
+  var b=[];if(S.cola.length)b.push(S.cola.length+' conteo'+(S.cola.length===1?'':'s')+' sin enviar'+(S.sinSenal?' (no hay señal)':''));
+  var falt=ITEMS.filter(function(i){return !visto(i.cod);}).length;if(falt)b.push('faltan '+falt+' ítem'+(falt===1?'':'s')+' por contar');
+  return b;
+}
+function renderRevisar(){
+  var r=calc();
+  $('#h-revisar').textContent=S.acta?('Acta '+S.acta.num):'Revisar';
+  $('#rev-sub').textContent=S.acta?('Cerrada el '+S.acta.en+'. Ya no cambia.'):'Aquí sí se ve el libro. Lo revisa el supervisor o el contador.';
+  $('#tres').innerHTML=
+    '<div class="grande g-ok"><div class="n">'+r.cuadra+'</div><div class="t">Cuadran</div><div class="v">'+cop(r.cuadraV)+'</div></div>'+
+    '<div class="grande g-mal"><div class="n">'+r.falta+'</div><div class="t">Faltan</div><div class="v">'+cop(r.faltaV)+'</div></div>'+
+    '<div class="grande g-azul"><div class="n">'+r.sobra+'</div><div class="t">Sobran</div><div class="v">+'+cop(r.sobraV)+'</div></div>';
+  $('#neto').innerHTML='Diferencia neta: <b class="num">'+copS(r.neto)+'</b>'+(r.mal?'<br><span class="sub">'+r.mal+' en mal estado o sin uso (cuadran en cantidad)</span>':'');
+  $('#cuentas').innerHTML=r.cuentas.map(function(c){
+    return '<li><div><div class="nom">'+c.cta+' '+esc(c.nom)+'</div><div class="det num">Libro '+cop(c.L)+' · Físico '+cop(c.F)+'</div></div><div class="dif" style="color:'+(c.d<0?'var(--mal)':c.d>0?'var(--azul)':'var(--ok)')+'">'+(c.d===0?'Cuadra':copS(c.d))+'</div></li>';
+  }).join('');
+  var b=bloqueos(),bx=$('#bloqueo');
+  if(S.acta){bx.className='aviso bien';bx.textContent='Acta cerrada.';}
+  else if(b.length){bx.className='aviso ojo';bx.textContent='Aún no se puede cerrar: '+b.join(' y ')+'.';}
+  else{bx.className='aviso bien';bx.textContent='Todo llegó. Ya puedes cerrar el acta.';}
+  $('#btn-cerrar').disabled=!!S.acta||b.length>0;$('#btn-cerrar').textContent=S.acta?'Acta cerrada':'Cerrar acta';
+  var orden={falta:0,sobra:1,cuadra:2,sin:3};
+  var filas=r.f.slice().sort(function(a,b){return orden[a.k[0]]-orden[b.k[0]];});
+  $('#detalle').innerHTML=filas.map(function(x){
+    return '<div class="fila"><div><div class="d">'+esc(x.it.desc)+'</div><div class="c">'+esc(x.it.cod)+' · '+esc(x.it.ubi)+'</div><span class="chip '+x.k[2]+'">'+x.k[1]+'</span></div>'+
+      '<div class="r">Libro <b class="num">'+ent(x.it.libro)+'</b><br>Contado <b class="num">'+(x.c?ent(x.c.cantidad):'—')+'</b>'+(x.dif?'<br><b class="num" style="color:'+(x.dif<0?'var(--mal)':'var(--azul)')+'">'+copS(x.dif)+'</b>':'')+'</div></div>';
+  }).join('')+r.sob.map(function(s){
+    return '<div class="fila"><div><div class="d">'+esc(s.desc)+'</div><div class="c">'+esc(s.ubi)+'</div><span class="chip c-azul">No está en el libro</span></div><div class="r">Contado <b class="num">'+ent(s.cantidad)+'</b><br>'+(s.costo?'<b class="num" style="color:var(--azul)">+'+cop(s.cantidad*s.costo)+'</b>':'Valor: lo define el contador')+'</div></div>';
+  }).join('');
+}
+$('#btn-cerrar').addEventListener('click',function(){
+  if(S.acta||bloqueos().length)return;
+  S.acta={num:'ACT-TE-0001',en:ahora()};guardar();render();toast('Acta cerrada.');$('#h-revisar').focus();
+});
+$('#btn-print').addEventListener('click',function(){window.print();});
+var detAbierto=false;
+window.addEventListener('beforeprint',function(){if(S.paso!=='revisar')ir('revisar',false);detAbierto=$('#det').open;$('#det').open=true;});
+window.addEventListener('afterprint',function(){$('#det').open=detAbierto;});
+
+// ---------- Informe ----------
+function renderInforme(){
+  var r=calc(),deSinSenal=S.registro.filter(function(x){return x.sinSenal;}).length;
+  var exact=Math.round(r.f.filter(function(x){return x.c&&x.c.cantidad===x.it.libro&&x.c.estado!=='faltante';}).length/ITEMS.length*100);
+  $('#inf-sub').textContent=S.acta?('Con el acta '+S.acta.num+'. Es un resumen de ejemplo; el informe completo se prueba en los pilotos.'):'Borrador: todavía no se ha cerrado el acta. Es un resumen de ejemplo; el informe completo se prueba en los pilotos.';
+  var P=[
+    ['Resumen en una página','Libro '+cop(r.libro)+' · físico '+cop(r.fis)+' · diferencia '+copS(r.neto)+'. Exactitud: '+exact+' % de los ítems cuadran.'],
+    ['Cada diferencia con su valor',r.falta+' faltan ('+cop(r.faltaV)+') y '+r.sobra+' sobran (+'+cop(r.sobraV)+'), cada una con la explicación del responsable.'],
+    ['Activos por responsable','Un listado por persona, con acta para firmar. Dice «responsable asignado», no «culpable».'],
+    ['Borrador de ajustes','La diferencia por cuenta, para que su contador decida. FREISDOM no hace asientos.'],
+    ['Registro de cada conteo',S.registro.length+' conteos recibidos; '+deSinSenal+' se hicieron sin señal y llegaron después, sin perder ninguno.'],
+    ['Toda la base en Excel','Limpia y suya, para siempre.']
+  ];
+  $('#puntos').innerHTML=P.map(function(p,i){return '<div class="tarjeta punto"><div class="nn" aria-hidden="true">'+(i+1)+'</div><div><h3>'+p[0]+'</h3><p>'+esc(p[1])+'</p></div></div>';}).join('');
+}
+
+// ---------- Reiniciar ----------
+$('#btn-reset').addEventListener('click',function(){
+  if(!confirm('¿Reiniciar la demo? Se borra todo lo contado en este navegador.'))return;
+  try{localStorage.removeItem(LS);}catch(e){}
+  mem=null;S=inicial();guardar();$('#q').value='';$('#det').open=false;ir('contar',true);toast('Demo reiniciada.');
+});
+
+function render(){
+  renderRed();
+  if(S.paso==='contar')renderContar();
+  if(S.paso==='revisar')renderRevisar();
+  if(S.paso==='informe')renderInforme();
+}
+ir(['contar','revisar','informe'].indexOf(S.paso)>=0?S.paso:'contar',false);
+if(!S.sinSenal&&S.cola.length)enviar();
+})();
+</script>
+</body>
+</html>
