@@ -4,6 +4,14 @@ Desde el 14 dic 2026. Código: repositorio privado `kontrolco/freisdom`, carpeta
 
 **Regla del fundador (14 dic):** un módulo a la vez. No se abre la vuelta siguiente hasta cerrar la anterior.
 
+## Regla de simplicidad (fundador, 15 dic 2026)
+«Que sea simple, como Croma: no es un sistema complejo de manejar». Toda vuelta cumple esto:
+- **Una cosa por pantalla:** máximo 3 pasos visibles (Contar → Revisar → Informe).
+- **Botones grandes y pocos.** Quien cuenta no ve menús ni pestañas extra.
+- **Textos cortos y sin jerga técnica.**
+- **En celular, tarjetas y no tablas.** Los números importantes van arriba y el detalle va plegado.
+- **El verificador revisa esta regla.** Si una pantalla necesita instrucciones para usarse, falla.
+
 ## Cómo es una vuelta
 1. **Construir** (`constructor-producto`): una sola brecha, en la rama `copia/bucle-producto` del repositorio del producto (copia aparte, pedida por el fundador). Nunca en `main`.
 2. **Verificar** (`verificador-producto`): contra la «prueba de listo» de `plan-producto.md`.
