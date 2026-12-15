@@ -31,4 +31,6 @@ Desde el 14 dic 2026. Código: repositorio privado `kontrolco/freisdom`, carpeta
 ## Registro
 | Fecha | Vuelta | Intento | Resultado |
 |---|---|---|---|
-| 14 dic 2026 | 1 | 1 | Constructor trabajando en copia local |
+| 14 dic 2026 | 1 | 1 | 5f1e8d0 · FALLA en los 3 (sin señal, ciego, anon, C4, trazabilidad) |
+| 15 dic 2026 | 1 | 2 | f315f8e + 3a8430c · contable y seguridad PASAN con arreglos; verificador FALLA (Kardex) |
+| 15 dic 2026 | 1 | 3 | 1b07d0d · seguridad PASA, contable PASA; verificador FALLA: /moviles/faltantes, /moviles/informe y /activos-fijos muestran o reciben la cantidad del libro por URL directa (no revisan el rol). **Bucle detenido: decide el fundador.** |
